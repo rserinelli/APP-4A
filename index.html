@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- pagina 13.3 · 30 novembre 2026 pomeriggio (Rossana: «l'icona dei moduli è lentissima rispetto ai sondaggi»): la pagina Moduli si apre subito con i moduli già letti dalla Home e intanto li rilegge; se è cambiato qualcosa si ridisegna. Dopo una firma o una modifica lo script si chiama una volta sola (prima due). Va con lo script 13.0 (nessun cambio). -->
 <!-- pagina 13.2 · 30 novembre 2026 mattina (Rossana, tela «Sondaggi «quanti siamo»: pallini colorati in ADESSO»): nella copia «· quanti siamo», «Mostra tutti insieme» ha in ADESSO il pallino di ogni famiglia, pieno (verde ✓ / grigio ✕, nella pillola) per chi ha votato nella copia e bianco per il voto solo copiato, la testa azzurra con la riga d'oro, i totali in blu e la pillola dorata «N conferme»; «Vuoi partecipare?» con i colori della scuola (giallino e oro, Sì blu, No bianco con bordo azzurro; scelta A). I pallini vogliono lo script 13.2 (votatiQui); con lo script 13.0 la tabella resta com'era. -->
 <!-- pagina 13.0 · 30 novembre 2026: LA BETA DIVENTA L'APP DELLA CLASSE (uguale alla BETA 12.47: contabilità e moduli dall'app, Home «DA FARE / IN CORSO», pillole nei sondaggi e nei moduli). Va con lo script 13.0. La stessa pagina serve APP-4A e BETA. -->
 <!-- pagina 12.47 · 29 novembre 2026 sera (Rossana): SONDAGGI per Rossana e le rappresentanti con quattro pillole «Vota» (si apre su questa), «Risultati», «Chi manca», «Azioni»: dentro «Vota» c'è anche la conferma di «quanti siamo» e «Vuoi partecipare?» come per tutte le famiglie. MODULI per Rossana con le pillole «Firma» (si apre su questa), «Risultati», «Azioni». Il pulsante blu accanto a «PDF unico» si chiama «Chiudi» e chiude la pagina: «Chiudi modulo» resta solo tra le Azioni. Contiene la 12.46. Va con lo script 12.46 (non cambia). -->
@@ -3699,7 +3700,7 @@
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '13.2', SCRIPT_NECESSARIO = '13.0';   // v13.0: release della classe (BETA 12.47 + script 13.0 sui fogli nuovi veri); v12.47: pillole Vota / Risultati / Chi manca / Azioni nei sondaggi (Rossana e rappresentanti) e Firma / Risultati / Azioni nei moduli (Rossana), «Chiudi» blu che chiude la pagina; v12.46: circolare da tutti i Documenti, la foto non si salva; v12.44: lettura della circolare più veloce (foto rimpicciolita) e messaggio giusto quando si interrompe; v12.43: in Visualizza come → Rappresentante c'è il pulsante grigio «🗳️ Vota per …» sotto i risultati del sondaggio; v12.42: tela «Moduli: novità dal confronto» (chiude solo Rossana, PAGA al posto di Autorizzo, domanda in più, si pubblica se i fondi coprono, calendario dopo la pubblicazione); v12.41: modulo chiuso con «Da ricevere» (foglio e contanti, maestra principale e Rossana) e quote dal fondo cassa a mano fino a «Ho pagato la scuola»; v12.40: situazione del modulo con l'elenco degli alunni chiuso in fondo («Mostra tutti gli alunni»); v12.39: correzioni di Rossana del 28/11 sera (moduli, contabilità, classe); v12.38: Classe in Gestione accessi (alunni anche a metà anno, chi esce, persone, insegnanti), operazioni salvate nelle caselle, Da versare che aggiorna le richieste, pulsanti a pillola, MANCA LA QUOTA; v12.37: moduli come i sondaggi (bozze, cartaceo, Resetta, situazione a tre colonne, sollecito), matita e «Elimina» con «Sei sicura?» in contabilità; v12.32: scene più grandi accanto al titolo; v12.31: ogni pagina con l'illustrazione della Home accanto al titolo; v12.30: sondaggi, «📸 Continua solo per i numeri» (copia con i voti, «Vuoi partecipare?», Tutti insieme a confronto, cambi dopo la chiusura; script 12.16); v12.29: in «Tutti insieme» i totali in alto, poi la distinta; v12.28: «Tutti insieme» dei sondaggi contato a parte nelle statistiche (script 12.15); v12.27: nei sondaggi le date in ordine di giorno e ora (anche le proposte delle famiglie); v12.26: «Tutti insieme» in fondo ai risultati dei sondaggi; v12.21: apertura istantanea (copia dell'ultimo avvio sul telefono); v12.20: accesso più veloce (l'accesso si conta a parte, segnaAccesso); v12.19: Home più veloce (sondaggi in parallelo, dati e illustrazioni insieme all'accesso); v12.18: chi ha già votato vede sempre i risultati (tutti i sondaggi), «Comunicazioni & Moduli» → «Documenti» nelle statistiche; v12.17: statistiche di uso (In breve, pillole Visite / Famiglie, dettaglio del genitore; Sondaggi contato una volta per visita); v12.16: matrice in una sola schermata, Mi adeguo; v12.15: classifica e chi manca su WhatsApp; v12.14: profilo Rappresentante che gestisce i sondaggi, Visualizza come → Rappresentante (script 12.10); v12.13: chi ha già votato vede subito i risultati; v12.12: Flipper della festa, gioco del compleanno di Francesco Lotti; v12.11: Torta golosa, gioco del compleanno di Ludovica; v12.10: numero rosso di Documenti e Sondaggi dentro il riquadro, in alto a destra; v12.9: sondaggi per la maestra principale, foto nelle proposte, numero rosso dei sondaggi da votare; v12.8: Classe e ricevute nascosta al profilo docente; v12.7: avvisi dei colloqui tolti; v12.6: Esci non fa più sparire le cassette dei sondaggi; v12.5: Quanti siete per data e voto a tabella; v12.4: stelle a ogni risposta, proposte senza approvazione, orari 8–21; v12.3: bordo dorato su Avvisi, Fondo cassa e Prossimi 7 giorni; v12.2: sondaggi, step 2; v12.0: sondaggi (n. 8)                          // v11.24: in Il mio profilo, solo per Rossana
+  var VERSIONE_PAGINA = '13.3', SCRIPT_NECESSARIO = '13.0';   // v13.3: la pagina Moduli si apre subito (dati già letti, riletti intanto); v13.0: release della classe (BETA 12.47 + script 13.0 sui fogli nuovi veri); v12.47: pillole Vota / Risultati / Chi manca / Azioni nei sondaggi (Rossana e rappresentanti) e Firma / Risultati / Azioni nei moduli (Rossana), «Chiudi» blu che chiude la pagina; v12.46: circolare da tutti i Documenti, la foto non si salva; v12.44: lettura della circolare più veloce (foto rimpicciolita) e messaggio giusto quando si interrompe; v12.43: in Visualizza come → Rappresentante c'è il pulsante grigio «🗳️ Vota per …» sotto i risultati del sondaggio; v12.42: tela «Moduli: novità dal confronto» (chiude solo Rossana, PAGA al posto di Autorizzo, domanda in più, si pubblica se i fondi coprono, calendario dopo la pubblicazione); v12.41: modulo chiuso con «Da ricevere» (foglio e contanti, maestra principale e Rossana) e quote dal fondo cassa a mano fino a «Ho pagato la scuola»; v12.40: situazione del modulo con l'elenco degli alunni chiuso in fondo («Mostra tutti gli alunni»); v12.39: correzioni di Rossana del 28/11 sera (moduli, contabilità, classe); v12.38: Classe in Gestione accessi (alunni anche a metà anno, chi esce, persone, insegnanti), operazioni salvate nelle caselle, Da versare che aggiorna le richieste, pulsanti a pillola, MANCA LA QUOTA; v12.37: moduli come i sondaggi (bozze, cartaceo, Resetta, situazione a tre colonne, sollecito), matita e «Elimina» con «Sei sicura?» in contabilità; v12.32: scene più grandi accanto al titolo; v12.31: ogni pagina con l'illustrazione della Home accanto al titolo; v12.30: sondaggi, «📸 Continua solo per i numeri» (copia con i voti, «Vuoi partecipare?», Tutti insieme a confronto, cambi dopo la chiusura; script 12.16); v12.29: in «Tutti insieme» i totali in alto, poi la distinta; v12.28: «Tutti insieme» dei sondaggi contato a parte nelle statistiche (script 12.15); v12.27: nei sondaggi le date in ordine di giorno e ora (anche le proposte delle famiglie); v12.26: «Tutti insieme» in fondo ai risultati dei sondaggi; v12.21: apertura istantanea (copia dell'ultimo avvio sul telefono); v12.20: accesso più veloce (l'accesso si conta a parte, segnaAccesso); v12.19: Home più veloce (sondaggi in parallelo, dati e illustrazioni insieme all'accesso); v12.18: chi ha già votato vede sempre i risultati (tutti i sondaggi), «Comunicazioni & Moduli» → «Documenti» nelle statistiche; v12.17: statistiche di uso (In breve, pillole Visite / Famiglie, dettaglio del genitore; Sondaggi contato una volta per visita); v12.16: matrice in una sola schermata, Mi adeguo; v12.15: classifica e chi manca su WhatsApp; v12.14: profilo Rappresentante che gestisce i sondaggi, Visualizza come → Rappresentante (script 12.10); v12.13: chi ha già votato vede subito i risultati; v12.12: Flipper della festa, gioco del compleanno di Francesco Lotti; v12.11: Torta golosa, gioco del compleanno di Ludovica; v12.10: numero rosso di Documenti e Sondaggi dentro il riquadro, in alto a destra; v12.9: sondaggi per la maestra principale, foto nelle proposte, numero rosso dei sondaggi da votare; v12.8: Classe e ricevute nascosta al profilo docente; v12.7: avvisi dei colloqui tolti; v12.6: Esci non fa più sparire le cassette dei sondaggi; v12.5: Quanti siete per data e voto a tabella; v12.4: stelle a ogni risposta, proposte senza approvazione, orari 8–21; v12.3: bordo dorato su Avvisi, Fondo cassa e Prossimi 7 giorni; v12.2: sondaggi, step 2; v12.0: sondaggi (n. 8)                          // v11.24: in Il mio profilo, solo per Rossana
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -6285,14 +6286,25 @@
   function mdDevoFirmare(m, x) { return !m.chiuso && !m.bozza && !!x && !x.cartaceo && !x.hoFirmato && (x.stato === 'non pervenuto' || x.stato === '1 su 2'); }
   function mdTocca(m) { return (m.miei || []).some(function (x) { return mdDevoFirmare(m, x); }); }
   function mdDati() {
-    if (!STATO.moduliP) STATO.moduliP = chiama('moduli').then(function (r) {
-      r = r && r.moduli ? r : { moduli: [] };
-      var n = 0;
-      r.moduli.forEach(function (m) { (m.miei || []).forEach(function (x) { if (mdDevoFirmare(m, x)) n++; }); });
-      STATO.mdDaFirmare = n;
-      STATO.mdAperti = r.moduli.filter(function (m) { return !m.chiuso && !m.bozza && (r.chi !== 'famiglia' || (m.miei || []).length); }).length;   // v12.37 (Rossana, 28/11): il numero resta finché il modulo non è chiuso
-      return r;
-    }, function () { return { moduli: [] }; });
+    if (!STATO.moduliP) {
+      var p = chiama('moduli').then(function (r) {
+        r = r && r.moduli ? r : { moduli: [] };
+        var n = 0;
+        r.moduli.forEach(function (m) { (m.miei || []).forEach(function (x) { if (mdDevoFirmare(m, x)) n++; }); });
+        STATO.mdDaFirmare = n;
+        STATO.mdAperti = r.moduli.filter(function (m) { return !m.chiuso && !m.bozza && (r.chi !== 'famiglia' || (m.miei || []).length); }).length;   // v12.37 (Rossana, 28/11): il numero resta finché il modulo non è chiuso
+        p.pronti = r; p.quando = Date.now();                             // v13.3: la pagina Moduli si apre subito con questi
+        return r;
+      }, function () {                                                   // v13.3: dopo un errore si riprova alla prossima apertura
+        if (STATO.moduliP === p) {                                       // se era una rilettura, restano pronti i moduli di prima
+          var q = null;
+          if (p.vecchi) { q = Promise.resolve(p.vecchi); q.pronti = p.vecchi; q.quando = 0; }
+          STATO.moduliP = q;
+        }
+        return { moduli: [], errore: true };
+      });
+      STATO.moduliP = p;
+    }
     return STATO.moduliP;
   }
   /** Dati nuovi dopo una scrittura; la pagina sotto si ridisegna (niente avvisi neri). */
@@ -6573,11 +6585,27 @@
   }
 
   /* ---------- Pagina Moduli ---------- */
+  /** v13.3 (Rossana, 30/11: «lentissima rispetto ai sondaggi»): la pagina si apre SUBITO con i moduli già letti (Home o visita di prima)
+   * e intanto li rilegge; se nel frattempo è cambiato qualcosa si ridisegna. Prima ogni apertura buttava via i dati e aspettava lo script. */
+  var MD_FRESCHI = 5000;                                                 // letti da meno di 5 secondi (es. subito dopo una firma): non si rileggono
   function mdPagina() {
-    var box = el('div', { classe: 'md-pagina md3' });
-    box.appendChild(attesa('Carico i moduli…'));
-    STATO.moduliP = null;
-    mdDati().then(function (r) {
+    var box = el('div', { classe: 'md-pagina md3' }), p = STATO.moduliP, pronti = p && (p.pronti || p.vecchi);
+    if (!pronti) { box.appendChild(attesa('Carico i moduli…')); mdDati().then(function (r) { mdPaginaDisegna(box, r); }); return box; }
+    mdPaginaDisegna(box, pronti);
+    if (p.pronti) {
+      if (Date.now() - p.quando <= MD_FRESCHI) return box;
+      STATO.moduliP = null; mdDati().vecchi = pronti;                    // rilettura: intanto chi apre la pagina vede questi
+    }
+    var prima = JSON.stringify(pronti);
+    STATO.moduliP.then(function (r) {
+      if (r.errore) return;                                              // senza rete restano i moduli di prima
+      applicaContatori();
+      if (box.isConnected && JSON.stringify(r) !== prima) mdPaginaDisegna(box, r);
+    });
+    return box;
+  }
+  function mdPaginaDisegna(box, r) {
+    (function () {
       box.innerHTML = '';
       var admin = r.chi === 'admin' && !mdVista();
       if (admin) box.appendChild(el('button', { type: 'button', classe: 'md3-nuovo', onclick: function () { mdNuovo(null); } }, [mdSvg(P_PIU, 18), 'Nuovo modulo']));
@@ -6624,8 +6652,7 @@
           box.appendChild(mdVoce(m.titolo, mdSotto(m), dx, function () { if (m.bozza) mdNuovo(m); else mdSituazione(m.id); }));
         });
       });
-    });
-    return box;
+    })();
   }
   /** Link .../#modulo-MD04 (WhatsApp di Rossana): apre il modulo giusto. */
   function mdApriDaLink(id) {
