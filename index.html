@@ -724,6 +724,28 @@
   .prox-vac { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; padding: 6px 10px; border-radius: 10px; background: #f3e6f8;
     border: 1px solid #d7b3e6; color: #5b1a7a; font-size: 13.5px; font-weight: 700; line-height: 1.3; }
   .prox-vac b { font-weight: 900; }
+  /* v13.9: 🎂 Compleanni in Gestione accessi → Classe */
+  .cl-testa-b { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .cl-comp { border-color: #f3b6cc; color: #ad1457; }
+  .cm-sotto { margin: 0 0 10px; color: var(--muted); font-size: 13px; line-height: 1.4; }
+  .cm-sez { margin: 14px 0 6px; font-size: 12.5px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; color: #ad1457; }
+  .cm-sez.rosso { color: var(--danger); } .cm-sez.grigio { color: var(--muted); }
+  .cm-riga { border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; margin: 0 0 6px; background: var(--card); }
+  .cm-riga.fuori { background: #f7f8f9; } .cm-riga.manca { border-color: #f2c9c4; background: #fff7f6; }
+  .cm-testa { display: flex; align-items: center; gap: 8px; }
+  .cm-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .cm-tx b { font-weight: 800; } .cm-tx small { color: var(--muted); font-size: 12.5px; } .cm-pross { color: #ad1457 !important; font-weight: 700; }
+  .cm-b { flex: none; display: flex; gap: 6px; align-items: center; }
+  .cm-togli, .cm-agg { border: 1px solid #f2c9c4; background: var(--card); color: var(--danger); border-radius: 10px; padding: 6px 10px; font-weight: 800; font-size: 13px; }
+  .cm-agg { border-color: #f3b6cc; color: #ad1457; }
+  .cm-diverso { margin-top: 6px; font-size: 12.5px; color: #8a5a00; background: #fff6dc; border-radius: 8px; padding: 5px 8px; }
+  .cm-link { border: 0; background: none; color: var(--brand); font-weight: 800; text-decoration: underline; padding: 0; font-size: 12.5px; }
+  .cm-mod { margin-top: 8px; display: grid; gap: 8px; }
+  .cm-mod-b { display: flex; gap: 8px; }
+  .cm-salva { flex: 1; border: 0; border-radius: 10px; background: #ad1457; color: #fff; font-weight: 800; padding: 9px; }
+  .cm-annulla { border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: 9px 12px; font-weight: 700; }
+  .cm-altro { margin-top: 10px; }
+  .cl-conf-torta { font-size: 30px; }
   .ico-uovo { height: 1.15em; width: auto; vertical-align: -0.2em; display: inline-block; }   /* v13.8: uovo di Pasqua dipinto */
   .ico-presepe { height: 1.3em; vertical-align: -0.3em; }   /* v13.8: presepe per Natale */
   .ag-pdfs { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -3754,7 +3776,7 @@
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '13.8', SCRIPT_NECESSARIO = '13.7';   // v13.8: appuntamenti di più giorni in una scheda sola nell'elenco; icona dei giorni senza lezione: 🎄 Immacolata, presepe a Natale, uovo dipinto a Pasqua, altrimenti la stagione (❄️ 🌸 ☀️ 🍂); v13.7: calendario (9:00–9:00, più documenti, BARBARIGO istituto grigio per le famiglie e normale per i docenti, giorni senza lezione in una fascia sola) e statistiche anche di scuola e ospiti; v13.6: le richieste che leggono si riprovano da sole quando Google le respinge (sera del 3/12); v13.4: «Firma online» (prima Moduli) e in Documenti la pillola «MODULISTICA»; v13.3: la pagina Moduli si apre subito (dati già letti, riletti intanto); v13.0: release della classe (BETA 12.47 + script 13.0 sui fogli nuovi veri); v12.47: pillole Vota / Risultati / Chi manca / Azioni nei sondaggi (Rossana e rappresentanti) e Firma / Risultati / Azioni nei moduli (Rossana), «Chiudi» blu che chiude la pagina; v12.46: circolare da tutti i Documenti, la foto non si salva; v12.44: lettura della circolare più veloce (foto rimpicciolita) e messaggio giusto quando si interrompe; v12.43: in Visualizza come → Rappresentante c'è il pulsante grigio «🗳️ Vota per …» sotto i risultati del sondaggio; v12.42: tela «Moduli: novità dal confronto» (chiude solo Rossana, PAGA al posto di Autorizzo, domanda in più, si pubblica se i fondi coprono, calendario dopo la pubblicazione); v12.41: modulo chiuso con «Da ricevere» (foglio e contanti, maestra principale e Rossana) e quote dal fondo cassa a mano fino a «Ho pagato la scuola»; v12.40: situazione del modulo con l'elenco degli alunni chiuso in fondo («Mostra tutti gli alunni»); v12.39: correzioni di Rossana del 28/11 sera (moduli, contabilità, classe); v12.38: Classe in Gestione accessi (alunni anche a metà anno, chi esce, persone, insegnanti), operazioni salvate nelle caselle, Da versare che aggiorna le richieste, pulsanti a pillola, MANCA LA QUOTA; v12.37: moduli come i sondaggi (bozze, cartaceo, Resetta, situazione a tre colonne, sollecito), matita e «Elimina» con «Sei sicura?» in contabilità; v12.32: scene più grandi accanto al titolo; v12.31: ogni pagina con l'illustrazione della Home accanto al titolo; v12.30: sondaggi, «📸 Continua solo per i numeri» (copia con i voti, «Vuoi partecipare?», Tutti insieme a confronto, cambi dopo la chiusura; script 12.16); v12.29: in «Tutti insieme» i totali in alto, poi la distinta; v12.28: «Tutti insieme» dei sondaggi contato a parte nelle statistiche (script 12.15); v12.27: nei sondaggi le date in ordine di giorno e ora (anche le proposte delle famiglie); v12.26: «Tutti insieme» in fondo ai risultati dei sondaggi; v12.21: apertura istantanea (copia dell'ultimo avvio sul telefono); v12.20: accesso più veloce (l'accesso si conta a parte, segnaAccesso); v12.19: Home più veloce (sondaggi in parallelo, dati e illustrazioni insieme all'accesso); v12.18: chi ha già votato vede sempre i risultati (tutti i sondaggi), «Comunicazioni & Moduli» → «Documenti» nelle statistiche; v12.17: statistiche di uso (In breve, pillole Visite / Famiglie, dettaglio del genitore; Sondaggi contato una volta per visita); v12.16: matrice in una sola schermata, Mi adeguo; v12.15: classifica e chi manca su WhatsApp; v12.14: profilo Rappresentante che gestisce i sondaggi, Visualizza come → Rappresentante (script 12.10); v12.13: chi ha già votato vede subito i risultati; v12.12: Flipper della festa, gioco del compleanno di Francesco Lotti; v12.11: Torta golosa, gioco del compleanno di Ludovica; v12.10: numero rosso di Documenti e Sondaggi dentro il riquadro, in alto a destra; v12.9: sondaggi per la maestra principale, foto nelle proposte, numero rosso dei sondaggi da votare; v12.8: Classe e ricevute nascosta al profilo docente; v12.7: avvisi dei colloqui tolti; v12.6: Esci non fa più sparire le cassette dei sondaggi; v12.5: Quanti siete per data e voto a tabella; v12.4: stelle a ogni risposta, proposte senza approvazione, orari 8–21; v12.3: bordo dorato su Avvisi, Fondo cassa e Prossimi 7 giorni; v12.2: sondaggi, step 2; v12.0: sondaggi (n. 8)                          // v11.24: in Il mio profilo, solo per Rossana
+  var VERSIONE_PAGINA = '13.9', SCRIPT_NECESSARIO = '13.9';   // v13.9: Compleanni in Gestione accessi → Classe (aggiungi, cambia data, togli), «+ Alunno» crea il compleanno, chiusure «lun 7 dic – mar 8 dic»; v13.8: appuntamenti di più giorni in una scheda sola nell'elenco; icona dei giorni senza lezione: 🎄 Immacolata, presepe a Natale, uovo dipinto a Pasqua, altrimenti la stagione (❄️ 🌸 ☀️ 🍂); v13.7: calendario (9:00–9:00, più documenti, BARBARIGO istituto grigio per le famiglie e normale per i docenti, giorni senza lezione in una fascia sola) e statistiche anche di scuola e ospiti; v13.6: le richieste che leggono si riprovano da sole quando Google le respinge (sera del 3/12); v13.4: «Firma online» (prima Moduli) e in Documenti la pillola «MODULISTICA»; v13.3: la pagina Moduli si apre subito (dati già letti, riletti intanto); v13.0: release della classe (BETA 12.47 + script 13.0 sui fogli nuovi veri); v12.47: pillole Vota / Risultati / Chi manca / Azioni nei sondaggi (Rossana e rappresentanti) e Firma / Risultati / Azioni nei moduli (Rossana), «Chiudi» blu che chiude la pagina; v12.46: circolare da tutti i Documenti, la foto non si salva; v12.44: lettura della circolare più veloce (foto rimpicciolita) e messaggio giusto quando si interrompe; v12.43: in Visualizza come → Rappresentante c'è il pulsante grigio «🗳️ Vota per …» sotto i risultati del sondaggio; v12.42: tela «Moduli: novità dal confronto» (chiude solo Rossana, PAGA al posto di Autorizzo, domanda in più, si pubblica se i fondi coprono, calendario dopo la pubblicazione); v12.41: modulo chiuso con «Da ricevere» (foglio e contanti, maestra principale e Rossana) e quote dal fondo cassa a mano fino a «Ho pagato la scuola»; v12.40: situazione del modulo con l'elenco degli alunni chiuso in fondo («Mostra tutti gli alunni»); v12.39: correzioni di Rossana del 28/11 sera (moduli, contabilità, classe); v12.38: Classe in Gestione accessi (alunni anche a metà anno, chi esce, persone, insegnanti), operazioni salvate nelle caselle, Da versare che aggiorna le richieste, pulsanti a pillola, MANCA LA QUOTA; v12.37: moduli come i sondaggi (bozze, cartaceo, Resetta, situazione a tre colonne, sollecito), matita e «Elimina» con «Sei sicura?» in contabilità; v12.32: scene più grandi accanto al titolo; v12.31: ogni pagina con l'illustrazione della Home accanto al titolo; v12.30: sondaggi, «📸 Continua solo per i numeri» (copia con i voti, «Vuoi partecipare?», Tutti insieme a confronto, cambi dopo la chiusura; script 12.16); v12.29: in «Tutti insieme» i totali in alto, poi la distinta; v12.28: «Tutti insieme» dei sondaggi contato a parte nelle statistiche (script 12.15); v12.27: nei sondaggi le date in ordine di giorno e ora (anche le proposte delle famiglie); v12.26: «Tutti insieme» in fondo ai risultati dei sondaggi; v12.21: apertura istantanea (copia dell'ultimo avvio sul telefono); v12.20: accesso più veloce (l'accesso si conta a parte, segnaAccesso); v12.19: Home più veloce (sondaggi in parallelo, dati e illustrazioni insieme all'accesso); v12.18: chi ha già votato vede sempre i risultati (tutti i sondaggi), «Comunicazioni & Moduli» → «Documenti» nelle statistiche; v12.17: statistiche di uso (In breve, pillole Visite / Famiglie, dettaglio del genitore; Sondaggi contato una volta per visita); v12.16: matrice in una sola schermata, Mi adeguo; v12.15: classifica e chi manca su WhatsApp; v12.14: profilo Rappresentante che gestisce i sondaggi, Visualizza come → Rappresentante (script 12.10); v12.13: chi ha già votato vede subito i risultati; v12.12: Flipper della festa, gioco del compleanno di Francesco Lotti; v12.11: Torta golosa, gioco del compleanno di Ludovica; v12.10: numero rosso di Documenti e Sondaggi dentro il riquadro, in alto a destra; v12.9: sondaggi per la maestra principale, foto nelle proposte, numero rosso dei sondaggi da votare; v12.8: Classe e ricevute nascosta al profilo docente; v12.7: avvisi dei colloqui tolti; v12.6: Esci non fa più sparire le cassette dei sondaggi; v12.5: Quanti siete per data e voto a tabella; v12.4: stelle a ogni risposta, proposte senza approvazione, orari 8–21; v12.3: bordo dorato su Avvisi, Fondo cassa e Prossimi 7 giorni; v12.2: sondaggi, step 2; v12.0: sondaggi (n. 8)                          // v11.24: in Il mio profilo, solo per Rossana
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -4433,11 +4455,11 @@
     return i === 'PASQUA' ? el('img', { classe: 'ico-uovo', src: UOVO_PASQUA, alt: '', 'aria-hidden': 'true' }) : i;
   }
   function iconaStagione(iso) { var m = iso ? dataDa(String(iso).slice(0, 10)).getMonth() : new Date().getMonth(); return m === 11 || m <= 1 ? '❄️' : m <= 4 ? '🌸' : m <= 7 ? '☀️' : '🍂'; }
-  function periodoVacanza(e) {                                                       // «mar 8 dic» · «23 dic – 6 gen» · «fino al 6 gen»
-    var corta = function (iso) { var d = dataDa(iso); return d.getDate() + ' ' + MESI[d.getMonth()].slice(0, 3); };
+  function periodoVacanza(e) {                                                       // «mar 8 dic» · «lun 7 dic – mar 8 dic» · «fino a mar 8 dic»
+    var corta = function (iso) { var d = dataDa(iso); return GIORNI_SETT[d.getDay()].toLowerCase().slice(0, 3) + ' ' + d.getDate() + ' ' + MESI[d.getMonth()].slice(0, 3); };   // v13.9: sempre con il giorno
     var fine = fineEvento(e), oggi = oggiISO();
-    if (fine === e.data) { var d = dataDa(e.data); return GIORNI_SETT[d.getDay()].toLowerCase().slice(0, 3) + ' ' + corta(e.data); }
-    return e.data < oggi ? 'fino al ' + corta(fine) : corta(e.data) + ' – ' + corta(fine);
+    if (fine === e.data) return corta(e.data);
+    return e.data < oggi ? 'fino a ' + corta(fine) : corta(e.data) + ' – ' + corta(fine);
   }
   /** v12.42: l'appuntamento creato dopo la pubblicazione di un modulo ha nelle note il link «#modulo-MD..»: pulsante «Apri il modulo». */
   function moduloDiEvento(e) {
@@ -5999,7 +6021,8 @@
         return el('div', { classe: 'cl-rapp-r' }, [el('b', { testo: (p.nome + ' ' + p.cognome).trim() }), el('small', { testo: (p.rel === 'padre' ? 'papà di ' : p.rel === 'madre' ? 'mamma di ' : clRelNome(p.rel).toLowerCase() + ' di ') + ctNomeBreve(nomeAl(p.a1)) })]);
       }))));
       box.appendChild(el('div', { classe: 'cl-testa' }, [el('h3', { classe: 'sez', testo: 'Alunni' }),
-        el('button', { type: 'button', classe: 'cl-piu oro', onclick: function () { clAlunno(null); } }, [ctIcona(P_PIU, 15), 'Alunno'])]));
+        el('div', { classe: 'cl-testa-b' }, [el('button', { type: 'button', classe: 'cl-piu cl-comp', onclick: function () { clCompleanni(); } }, ['🎂 Compleanni']),   // v13.9
+          el('button', { type: 'button', classe: 'cl-piu oro', onclick: function () { clAlunno(null); } }, [ctIcona(P_PIU, 15), 'Alunno'])])]));
       inClasse.forEach(function (a) { box.appendChild(schedaAlunno(a)); });
       if (usciti.length) {
         box.appendChild(el('h3', { classe: 'sez cl-usciti-t', testo: 'Usciti · ' + usciti.length }));
@@ -6051,6 +6074,97 @@
     }
 
     /* ---------- + Alunno / matita ---------- */
+    // v13.9: alunno uscito → «Togli anche il suo compleanno?» (solo se lo sceglie Rossana)
+    function clChiediCompleanno(a) {
+      var f = foglioFile([el('div', { classe: 'cl-conf-ico cl-conf-torta', testo: '🎂' }), el('h3', { classe: 'cl-conf-tit', testo: 'Togli anche il compleanno di ' + a.nome + '?' }),
+        el('div', { classe: 'cl-conf-righe' }, [el('p', { testo: 'Dal calendario BARBARIGO COMPLEANNI, per tutti gli anni. Puoi anche lasciarlo e toglierlo dopo da 🎂 Compleanni.' })])]);
+      var si = el('button', { type: 'button', classe: 'md3-b rosso grande', testo: 'Sì, togli il compleanno' });
+      var no = el('button', { type: 'button', classe: 'md3-b bianco', style: 'margin-top:8px', testo: 'No, lascialo', onclick: function () { f.chiudi(); } });
+      si.addEventListener('click', function () {
+        si.disabled = true;
+        chiama('compleannoTogli', { nome: a.alunno }).then(function (r) { f.chiudi(); if (r && r.ok) toast('🎂 Compleanno di ' + a.nome + ' tolto'); else toast((r && r.messaggio) || 'Compleanno non trovato'); },
+          function (e) { si.disabled = false; ctErrore(e); });
+      });
+      f.pannello.appendChild(si); f.pannello.appendChild(no);
+      f.pannello.classList.add('md3', 'cl-conf');
+    }
+    // v13.9: 🎂 Compleanni — il calendario BARBARIGO COMPLEANNI dall'app: aggiungere, cambiare la data (anche nel foglio), togliere
+    function clCompleanni() {
+      var x = clFoglio('Compleanni', '#fce4ec', null), p = x.pannello, corpo = el('div', { classe: 'cm' });
+      var bd = p.querySelector('.ct2-badge'); if (bd) { bd.innerHTML = ''; bd.textContent = '🎂'; bd.style.fontSize = '20px'; }   // la torta al posto del +
+      p.appendChild(el('p', { classe: 'cm-sotto', testo: 'Dal calendario BARBARIGO COMPLEANNI: ogni compleanno torna ogni anno dalla data di nascita. Togliere un compleanno lo decidi sempre tu.' }));
+      p.appendChild(corpo);
+      corpo.appendChild(attesa('Leggo il calendario…'));
+      var dati = null, aperto = '';
+      function eta(nascita, prossimo) { if (!nascita || !prossimo) return ''; var n = +prossimo.slice(0, 4) - +nascita.slice(0, 4); return n > 0 && n < 20 ? ' · compie ' + n + ' anni' : ''; }
+      function giorno(iso) { if (!iso) return ''; var d = dataDa(iso); return GIORNI_SETT[d.getDay()].toLowerCase().slice(0, 3) + ' ' + d.getDate() + ' ' + MESI[d.getMonth()].slice(0, 3); }
+      function lunga(iso) { if (!iso) return ''; var d = dataDa(iso); return d.getDate() + ' ' + MESI[d.getMonth()] + ' ' + d.getFullYear(); }
+      function carica() { chiama('compleanni').then(function (r) { if (!r || !r.ok) { corpo.innerHTML = ''; corpo.appendChild(vuoto((r && r.messaggio) || 'Non disponibile')); return; } dati = r; disegna(); },
+        function (e) { corpo.innerHTML = ''; corpo.appendChild(vuoto(e.message || 'Non disponibile')); }); }
+      function salva(b, r, msg) {
+        b.disabled = true;
+        chiama('compleannoSalva', r).then(function (z) { b.disabled = false; if (z && z.ok) { toast(msg); aperto = ''; corpo.innerHTML = ''; corpo.appendChild(attesa('Aggiorno…')); carica(); STATO.calendario = null; } else ctErrore(z); },
+          function (e) { b.disabled = false; ctErrore(e); });
+      }
+      function modulo(k, nome, data, r, conNome, testoSalva) {          // riga che si apre: data (e nome) + Salva
+        var iN = conNome ? ctInput(nome || '', { maxlength: 80, autocomplete: 'off', placeholder: 'Nome e cognome' }) : null;
+        var iD = ctInput(data || '', { type: 'date', max: oggiISO() }), err = el('p', { classe: 'ct2-ris rosso' });
+        var b = el('button', { type: 'button', classe: 'cm-salva', testo: testoSalva || '✓ Salva' });
+        b.addEventListener('click', function () {
+          var n = iN ? iN.value.trim() : nome;
+          if (!n) { err.textContent = 'Scrivi nome e cognome.'; return; }
+          if (!iD.value) { err.textContent = 'Scegli la data di nascita.'; return; }
+          salva(b, Object.assign({}, r, { nome: n, nascita: iD.value }), '🎂 ' + n.split(' ')[0] + ': ' + (r.id ? 'compleanno aggiornato' : 'compleanno aggiunto'));
+        });
+        return el('div', { classe: 'cm-mod' }, [iN ? ctCampo('Nome e cognome', iN) : null, ctCampo('Nato il', iD), err,
+          el('div', { classe: 'cm-mod-b' }, [b, el('button', { type: 'button', classe: 'cm-annulla', testo: 'Annulla', onclick: function () { aperto = ''; disegna(); } })])]);
+      }
+      function riga(c, uscito) {
+        var k = 'c' + c.id, box = el('div', { classe: 'cm-riga' + (uscito ? ' fuori' : '') });
+        var sotto = c.nascita ? 'nato il ' + lunga(c.nascita) : 'data di nascita non letta';
+        box.appendChild(el('div', { classe: 'cm-testa' }, [
+          el('span', { classe: 'cm-tx' }, [el('b', { testo: c.nome }), el('small', { testo: sotto }), el('small', { classe: 'cm-pross', testo: '🎂 ' + giorno(c.prossimo) + eta(c.nascita, c.prossimo) })]),
+          el('span', { classe: 'cm-b' }, [
+            el('button', { type: 'button', classe: 'cl-matita', 'aria-label': 'Cambia la data di ' + c.nome, onclick: function () { aperto = aperto === k ? '' : k; disegna(); } }, [ctIcona(P_MATITA, 16)]),
+            uscito ? el('button', { type: 'button', classe: 'cm-togli', onclick: function () {
+              clConferma('Togli il compleanno di ' + c.nome + '?', [el('p', { testo: 'Dal calendario BARBARIGO COMPLEANNI, per tutti gli anni.' })], 'Sì, togli', function (chiudi) {
+                chiama('compleannoTogli', { id: c.id }).then(function (r) { chiudi(); if (r && r.ok) { toast('🎂 Compleanno di ' + c.nome.split(' ')[0] + ' tolto'); corpo.innerHTML = ''; corpo.appendChild(attesa('Aggiorno…')); carica(); STATO.calendario = null; } else ctErrore(r); }, ctErrore);
+              });
+            } }, ['Togli']) : null])]));
+        if (c.nascitaFoglio) box.appendChild(el('div', { classe: 'cm-diverso' }, ['Nel foglio Alunni è nato il ' + lunga(c.nascitaFoglio) + ' ',
+          el('button', { type: 'button', classe: 'cm-link', testo: 'Usa questa data', onclick: function (e) { salva(e.currentTarget, { id: c.id, nome: c.nome, nascita: c.nascitaFoglio, alunno: c.alunno }, '🎂 ' + c.nome.split(' ')[0] + ': data allineata'); } })]));
+        if (aperto === k) box.appendChild(modulo(k, c.nome, c.nascita || c.nascitaFoglio, { id: c.id, alunno: c.alunno }, !c.alunno, '✓ Salva'));
+        return box;
+      }
+      function disegna() {
+        corpo.innerHTML = '';
+        var classe = dati.lista.filter(function (c) { return c.inClasse; }), fuori = dati.lista.filter(function (c) { return !c.inClasse; });
+        if (dati.mancano.length) {
+          corpo.appendChild(el('h4', { classe: 'cm-sez rosso', testo: 'Senza compleanno · ' + dati.mancano.length }));
+          dati.mancano.forEach(function (m) {
+            var k = 'm' + m.alunno, box = el('div', { classe: 'cm-riga manca' });
+            box.appendChild(el('div', { classe: 'cm-testa' }, [el('span', { classe: 'cm-tx' }, [el('b', { testo: m.nome }), el('small', { testo: m.nascita ? 'nel foglio: nato il ' + lunga(m.nascita) : 'manca la data di nascita' })]),
+              el('span', { classe: 'cm-b' }, [m.nascita ? el('button', { type: 'button', classe: 'cm-agg', testo: '+ Aggiungi', onclick: function (e) { salva(e.currentTarget, { nome: m.nome, nascita: m.nascita, alunno: m.alunno }, '🎂 ' + m.nome.split(' ')[0] + ': compleanno aggiunto'); } })
+                : el('button', { type: 'button', classe: 'cm-agg', testo: '+ Data', onclick: function () { aperto = aperto === k ? '' : k; disegna(); } })])]));
+            if (aperto === k) box.appendChild(modulo(k, m.nome, '', { alunno: m.alunno }, false, '✓ Aggiungi'));
+            corpo.appendChild(box);
+          });
+        }
+        corpo.appendChild(el('h4', { classe: 'cm-sez', testo: 'Della classe · ' + classe.length }));
+        if (!classe.length) corpo.appendChild(el('p', { classe: 'stato', testo: 'Nessun compleanno di un alunno della classe.' }));
+        classe.forEach(function (c) { corpo.appendChild(riga(c, false)); });
+        if (fuori.length) {
+          corpo.appendChild(el('h4', { classe: 'cm-sez grigio', testo: 'Non più in classe o non trovati · ' + fuori.length }));
+          corpo.appendChild(el('p', { classe: 'cm-sotto', testo: 'Il nome non corrisponde a un alunno in classe (uscito, o scritto diverso). Toglili solo se vuoi: non succede da solo.' }));
+          fuori.forEach(function (c) { corpo.appendChild(riga(c, true)); });
+        }
+        if (dati.conEta === false) corpo.appendChild(el('p', { classe: 'cm-sotto', testo: 'Per leggere le date di nascita serve il servizio Google Calendar API nello script (editor → Servizi +).' }));
+        var kn = 'nuovo';
+        corpo.appendChild(aperto === kn ? el('div', { classe: 'cm-riga' }, [modulo(kn, '', '', {}, true, '✓ Aggiungi')])
+          : el('button', { type: 'button', classe: 'cl-piu cm-altro', onclick: function () { aperto = kn; disegna(); } }, [ctIcona(P_PIU, 15), 'Altro compleanno']));
+      }
+      carica();
+    }
     function clAlunno(a) {
       var s = { sesso: a ? a.sesso : '', gen: a ? (a.gen || '2') : '2', quando: a && a.entrato ? 'data' : 'inizio', fondo: 'zero', chiedi: true, come: 'classe' };
       var x = clFoglio(a ? a.alunno : 'Nuovo alunno', '#b07d1a', a ? P_MATITA : P_PIU), p = x.pannello;
@@ -6112,7 +6226,7 @@
           porta: !a && s.fondo === 'porta' ? (/^=/.test(t) ? t : porta()) : '',
           chiedi: !a && s.chiedi && imp >= 0.01 ? { importo: imp, op: s.come === 'mano' && /^=/.test(ti) ? ti : '', entro: iEntro.value, alle: iAlle.value } : null } };
       }, function (r) {
-        ricarica(a ? 'Alunno salvato' : 'Alunno aggiunto');
+        ricarica((a ? 'Alunno salvato' : 'Alunno aggiunto') + (r.compleanno === 'creato' ? ' · 🎂 compleanno nel calendario' : r.compleanno === 'aggiornato' ? ' · 🎂 compleanno aggiornato' : ''));
         if (!a) setTimeout(function () { clPersona(null, r.id); }, 400);          // «Chi entra nell'app»: subito la prima persona
       });
       aggiorna();
@@ -6139,7 +6253,7 @@
         if (Math.abs(s.conto.finale) >= 0.005 && !s.saldo) { toast('Scegli cosa fare con il saldo'); return; }
         clConferma('Togliere ' + a.nome + ' dalla classe?', [el('span', { testo: 'Ultimo giorno in classe: ' + clData(iUltimo.value) }),
           el('span', { testo: s.genitori === 'restano' ? 'Mamma, papà e ospiti restano fino al ' + fine.slice(0, 5) : 'Mamma, papà e ospiti escono il giorno dopo' })], 'Sì, togli dalla classe', function () {
-          chiama('alunnoEsce', { id: a.id, ultimo: iUltimo.value, saldo: s.saldo, genitori: s.genitori, fai: true }).then(function (r) { if (r.ok) { x.chiudi(); ricarica(a.nome + ' è negli Usciti'); } else ctErrore(r); }, ctErrore);
+          chiama('alunnoEsce', { id: a.id, ultimo: iUltimo.value, saldo: s.saldo, genitori: s.genitori, fai: true }).then(function (r) { if (r.ok) { x.chiudi(); ricarica(a.nome + ' è negli Usciti'); setTimeout(function () { clChiediCompleanno(a); }, 500); } else ctErrore(r); }, ctErrore);
         });
       });
       function calcola() {
@@ -7819,7 +7933,7 @@
     card.classList.toggle('aperto', aperto);
     card.setAttribute('aria-expanded', aperto ? 'true' : 'false');
   }
-  function rigaEvento(e, prima, compatta) {      // prima = ultima visita: gli eventi aggiunti dopo hanno l'etichetta NUOVO
+  function rigaEvento(e, prima, compatta, conAzioni) {   // v13.9: conAzioni = Modifica / Duplica / Elimina anche fuori dall'elenco (giorno del mese)      // prima = ultima visita: gli eventi aggiunti dopo hanno l'etichetta NUOVO
     if (prima === undefined) prima = STATO.calPrima;
     var orario = e.ora ? [el('b', { testo: e.ora }), e.oraFine ? el('span', { testo: e.oraFine }) : null] : [el('b', { testo: 'Tutto il giorno' })];
     var info = [];
@@ -7852,7 +7966,7 @@
         pdfEvento(e),                                                     // v11.27 (n. 74): il documento collegato, sempre visibile
         moduloDiEvento(e),                                                // v12.42: appuntamento di un modulo → «Apri il modulo»
         e.calendario ? colora(el('span', { classe: 'ag-cal' + (compatta ? ' ag-extra' : '') }, [el('i'), el('span', { testo: e.calendario })]), e.colore) : null,
-        compatta || e.ci === CI_DIVISE ? azioniRossana(e) : null        // Divise: pulsanti sempre visibili sotto ogni data
+        compatta || conAzioni || e.ci === CI_DIVISE ? azioniRossana(e) : null        // Divise: pulsanti sempre visibili sotto ogni data
       ]),
       compatta ? el('span', { classe: 'ag-giu', 'aria-hidden': 'true', testo: '▾' }) : null
     ]), e.colore);
@@ -15449,7 +15563,7 @@
           var scelto = STATO.giornoScelto, nome = nomeGiorno(scelto), delGiorno = perGiorno[scelto] || [];
           var dett = el('div', { classe: 'cal-dett' }, [el('h3', { classe: 'sez', testo: (nome ? nome + ' · ' : '') + dataLunga(scelto) })]);
           if (!delGiorno.length) dett.appendChild(el('div', { classe: 'vuoto', testo: 'Nessun appuntamento in questo giorno.' }));
-          delGiorno.forEach(function (e) { dett.appendChild(rigaEvento(e)); });
+          delGiorno.forEach(function (e) { dett.appendChild(rigaEvento(e, undefined, false, true)); });   // v13.9: anche qui Modifica, Duplica, Elimina
           box.appendChild(dett);
         }
         disegna();
