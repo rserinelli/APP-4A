@@ -1,11 +1,11 @@
-// APP "4a primaria" — service worker (v13.10, 5/12/2026: nuovo numero per la pagina 13.10. Prima v13.9: pagina 13.9 (compleanni). Prima v13.8: pagina 13.8 (icone delle stagioni). Prima v13.7: nuovo numero per la pagina 13.7. Prima v13.6, 3/12/2026: nuovo numero per la pagina 13.6. Prima v13.4, 30/11/2026: nuovo numero per la pagina 13.4. Prima v13.0, 30/11/2026: release 13.0 della classe; nuovo numero = nuova copia della pagina sul telefono;
+// APP "4a primaria" — service worker (v13.11, 6/12/2026: nuovo numero per la pagina 13.11 (icone delle feste). Prima v13.10, 5/12/2026: nuovo numero per la pagina 13.10. Prima v13.9: pagina 13.9 (compleanni). Prima v13.8: pagina 13.8 (icone delle stagioni). Prima v13.7: nuovo numero per la pagina 13.7. Prima v13.6, 3/12/2026: nuovo numero per la pagina 13.6. Prima v13.4, 30/11/2026: nuovo numero per la pagina 13.4. Prima v13.0, 30/11/2026: release 13.0 della classe; nuovo numero = nuova copia della pagina sul telefono;
 // tra le illustrazioni salvate anche «moduli». Prima: v12.19, 15/11/2026: le illustrazioni e le immagini della pagina (.webp, .png, .jpg) si
 // salvano sul telefono: si mostrano subito dalla copia e intanto si scarica quella nuova, così un'immagine cambiata su GitHub arriva
 // all'apertura dopo. Pagina, dati e video come prima. Prima: v12.2: cambiano il numero e la copia salvata; le notifiche dei sondaggi programmati aprono il messaggio pronto; prima v11.12 e v10.16). v11.12: mostra le notifiche dei colloqui (Firebase) e al tocco apre Ricevimento o la videochiamata.
 // Serve a far installare l'app su Android ("Scarica l'app")
 // e ad aprire la pagina anche con poca connessione. Strategia: prima la rete, la copia salvata solo se manca internet.
 // I dati (script Google) e il video NON passano di qui: arrivano sempre dalla rete.
-const CACHE = 'app4a-v13.10';
+const CACHE = 'app4a-v13.11';
 const CACHE_IMG = 'app4a-img';                                     // v12.19: non cambia nome a ogni versione (le immagini restano)
 const ILL_HOME = ['documenti', 'sondaggi', 'megafono', 'cassa', 'calendario', 'libri', 'orario', 'colloqui', 'afterschool', 'divise', 'teatro', 'home', 'moduli'].map(n => n + '.webp');   // v13.0: + moduli
 const FILE = ['./', 'index.html', 'manifest.webmanifest', 'icona-192.png', 'icona-512.png', 'icona-180.png'];
