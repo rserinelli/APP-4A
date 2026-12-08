@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- pagina 13.15 · 8 dicembre 2026 (Rossana): giochino dell'albero, il punteggio non si perde più (si riprova da solo, se serve resta nel telefono e parte dopo); a fine partita «questa partita / il tuo record». Script invariato (13.12). -->
 <!-- pagina 13.14 · 7 dicembre 2026 (Rossana): revisione grafica punti 5–14 (linguette in pillole separate, quella scelta d'oro con la scritta marrone e il lampo una volta; pillole gialle d'oro; frasi corte; Home su due colonne dal computer; «+ Nuovo» e «Conferma» blu; «Scarica l'app» più piccolo; PAGA sotto la scritta a 320 px). -->
 <!-- pagina 13.12 · 6 dicembre 2026 (Rossana): giochino «Addobbiamo l'albero» per il ponte dell'Immacolata (in Home fino al 9/12 ore 7:00: luci, palline e regali contro gli elfi Sgraffigna, con gli Elfi Aiutanti; giri senza fine, combo; classifica della 4a dallo script 13.12) e revisione grafica approvata (punti 1–4: oro metallico sulle scritte grandi e sulla linguetta attiva, modulo che si apre senza scelta e senza data e ora, niente «Profilo docente» in Home, niente scritte sotto 12 px e fasce del Ricevimento allineate). Va con lo script 13.12. -->
 <!-- pagina 13.4 · 30 novembre 2026 pomeriggio (Rossana, chat sui nomi): la pagina dei moduli da firmare si chiama «Firma online» (tessera della Home, titolo, menu, sezioni degli ospiti); in Documenti la pillola MODULI diventa MODULISTICA (e «Modulistica» nelle scelte della cartella). Il riquadro in Home resta «MODULI» per Rossana e «DA FIRMARE» per le famiglie. Contiene la 13.3. Va con lo script 13.0 (nessun cambio). -->
@@ -1339,6 +1340,7 @@
   .ab-class { background: rgba(255,255,255,.1); border-radius: 14px; padding: 10px 12px; text-align: left; }
   .ab-class-t { font-size: 15px; font-weight: 800; color: #ffd257; margin-bottom: 4px; }
   .ab-class-attesa, .ab-nota, .ab-vuota { font-size: 14px; font-weight: 700; color: #cfe0ff; }
+  .ab-mio { font-size: 15px; font-weight: 800; color: #ffe08a; margin: 2px 0 6px; }
   .ab-righe { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
   .ab-righe li { display: grid; grid-template-columns: 2.2em minmax(0, 1fr) auto; gap: 6px; align-items: center; font-size: 15px; font-weight: 700; padding: 3px 6px; border-radius: 8px; }
   .ab-righe li.mio { background: #ffd257; color: #3a2600; }
@@ -3906,7 +3908,7 @@
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '13.14', SCRIPT_NECESSARIO = '13.12';   // v13.14: revisione grafica punti 5–14 (solo pagina); v13.12: giochino «Addobbiamo l'albero» con la classifica della 4a (script 13.12) e revisione grafica punti 1–4; v13.11: icone delle feste (1/1 brindisi, 6/1 re magi, 25/4 fazzoletto rosso, 1/5 garofano, 2/6 bandiera, 29/6 chiavi di San Pietro), anche nei ponti; nelle chiusure con più feste solo sul giorno della festa; v13.10: «Come vale l'orario?» (ogni giorno / tutto di seguito) con lo script 13.10, 📎 nelle fasce della Home, fasce viola senza «Niente scuola», Istituto blu navy per i docenti; v13.9: Compleanni in Gestione accessi → Classe (aggiungi, cambia data, togli), «+ Alunno» crea il compleanno, chiusure «lun 7 dic – mar 8 dic»; v13.8: appuntamenti di più giorni in una scheda sola nell'elenco; icona dei giorni senza lezione: 🎄 Immacolata, presepe a Natale, uovo dipinto a Pasqua, altrimenti la stagione (❄️ 🌸 ☀️ 🍂); v13.7: calendario (9:00–9:00, più documenti, BARBARIGO istituto grigio per le famiglie e normale per i docenti, giorni senza lezione in una fascia sola) e statistiche anche di scuola e ospiti; v13.6: le richieste che leggono si riprovano da sole quando Google le respinge (sera del 3/12); v13.4: «Firma online» (prima Moduli) e in Documenti la pillola «MODULISTICA»; v13.3: la pagina Moduli si apre subito (dati già letti, riletti intanto); v13.0: release della classe (BETA 12.47 + script 13.0 sui fogli nuovi veri); v12.47: pillole Vota / Risultati / Chi manca / Azioni nei sondaggi (Rossana e rappresentanti) e Firma / Risultati / Azioni nei moduli (Rossana), «Chiudi» blu che chiude la pagina; v12.46: circolare da tutti i Documenti, la foto non si salva; v12.44: lettura della circolare più veloce (foto rimpicciolita) e messaggio giusto quando si interrompe; v12.43: in Visualizza come → Rappresentante c'è il pulsante grigio «🗳️ Vota per …» sotto i risultati del sondaggio; v12.42: tela «Moduli: novità dal confronto» (chiude solo Rossana, PAGA al posto di Autorizzo, domanda in più, si pubblica se i fondi coprono, calendario dopo la pubblicazione); v12.41: modulo chiuso con «Da ricevere» (foglio e contanti, maestra principale e Rossana) e quote dal fondo cassa a mano fino a «Ho pagato la scuola»; v12.40: situazione del modulo con l'elenco degli alunni chiuso in fondo («Mostra tutti gli alunni»); v12.39: correzioni di Rossana del 28/11 sera (moduli, contabilità, classe); v12.38: Classe in Gestione accessi (alunni anche a metà anno, chi esce, persone, insegnanti), operazioni salvate nelle caselle, Da versare che aggiorna le richieste, pulsanti a pillola, MANCA LA QUOTA; v12.37: moduli come i sondaggi (bozze, cartaceo, Resetta, situazione a tre colonne, sollecito), matita e «Elimina» con «Sei sicura?» in contabilità; v12.32: scene più grandi accanto al titolo; v12.31: ogni pagina con l'illustrazione della Home accanto al titolo; v12.30: sondaggi, «📸 Continua solo per i numeri» (copia con i voti, «Vuoi partecipare?», Tutti insieme a confronto, cambi dopo la chiusura; script 12.16); v12.29: in «Tutti insieme» i totali in alto, poi la distinta; v12.28: «Tutti insieme» dei sondaggi contato a parte nelle statistiche (script 12.15); v12.27: nei sondaggi le date in ordine di giorno e ora (anche le proposte delle famiglie); v12.26: «Tutti insieme» in fondo ai risultati dei sondaggi; v12.21: apertura istantanea (copia dell'ultimo avvio sul telefono); v12.20: accesso più veloce (l'accesso si conta a parte, segnaAccesso); v12.19: Home più veloce (sondaggi in parallelo, dati e illustrazioni insieme all'accesso); v12.18: chi ha già votato vede sempre i risultati (tutti i sondaggi), «Comunicazioni & Moduli» → «Documenti» nelle statistiche; v12.17: statistiche di uso (In breve, pillole Visite / Famiglie, dettaglio del genitore; Sondaggi contato una volta per visita); v12.16: matrice in una sola schermata, Mi adeguo; v12.15: classifica e chi manca su WhatsApp; v12.14: profilo Rappresentante che gestisce i sondaggi, Visualizza come → Rappresentante (script 12.10); v12.13: chi ha già votato vede subito i risultati; v12.12: Flipper della festa, gioco del compleanno di Francesco Lotti; v12.11: Torta golosa, gioco del compleanno di Ludovica; v12.10: numero rosso di Documenti e Sondaggi dentro il riquadro, in alto a destra; v12.9: sondaggi per la maestra principale, foto nelle proposte, numero rosso dei sondaggi da votare; v12.8: Classe e ricevute nascosta al profilo docente; v12.7: avvisi dei colloqui tolti; v12.6: Esci non fa più sparire le cassette dei sondaggi; v12.5: Quanti siete per data e voto a tabella; v12.4: stelle a ogni risposta, proposte senza approvazione, orari 8–21; v12.3: bordo dorato su Avvisi, Fondo cassa e Prossimi 7 giorni; v12.2: sondaggi, step 2; v12.0: sondaggi (n. 8)                          // v11.24: in Il mio profilo, solo per Rossana
+  var VERSIONE_PAGINA = '13.15', SCRIPT_NECESSARIO = '13.12';   // v13.14: revisione grafica punti 5–14 (solo pagina); v13.12: giochino «Addobbiamo l'albero» con la classifica della 4a (script 13.12) e revisione grafica punti 1–4; v13.11: icone delle feste (1/1 brindisi, 6/1 re magi, 25/4 fazzoletto rosso, 1/5 garofano, 2/6 bandiera, 29/6 chiavi di San Pietro), anche nei ponti; nelle chiusure con più feste solo sul giorno della festa; v13.10: «Come vale l'orario?» (ogni giorno / tutto di seguito) con lo script 13.10, 📎 nelle fasce della Home, fasce viola senza «Niente scuola», Istituto blu navy per i docenti; v13.9: Compleanni in Gestione accessi → Classe (aggiungi, cambia data, togli), «+ Alunno» crea il compleanno, chiusure «lun 7 dic – mar 8 dic»; v13.8: appuntamenti di più giorni in una scheda sola nell'elenco; icona dei giorni senza lezione: 🎄 Immacolata, presepe a Natale, uovo dipinto a Pasqua, altrimenti la stagione (❄️ 🌸 ☀️ 🍂); v13.7: calendario (9:00–9:00, più documenti, BARBARIGO istituto grigio per le famiglie e normale per i docenti, giorni senza lezione in una fascia sola) e statistiche anche di scuola e ospiti; v13.6: le richieste che leggono si riprovano da sole quando Google le respinge (sera del 3/12); v13.4: «Firma online» (prima Moduli) e in Documenti la pillola «MODULISTICA»; v13.3: la pagina Moduli si apre subito (dati già letti, riletti intanto); v13.0: release della classe (BETA 12.47 + script 13.0 sui fogli nuovi veri); v12.47: pillole Vota / Risultati / Chi manca / Azioni nei sondaggi (Rossana e rappresentanti) e Firma / Risultati / Azioni nei moduli (Rossana), «Chiudi» blu che chiude la pagina; v12.46: circolare da tutti i Documenti, la foto non si salva; v12.44: lettura della circolare più veloce (foto rimpicciolita) e messaggio giusto quando si interrompe; v12.43: in Visualizza come → Rappresentante c'è il pulsante grigio «🗳️ Vota per …» sotto i risultati del sondaggio; v12.42: tela «Moduli: novità dal confronto» (chiude solo Rossana, PAGA al posto di Autorizzo, domanda in più, si pubblica se i fondi coprono, calendario dopo la pubblicazione); v12.41: modulo chiuso con «Da ricevere» (foglio e contanti, maestra principale e Rossana) e quote dal fondo cassa a mano fino a «Ho pagato la scuola»; v12.40: situazione del modulo con l'elenco degli alunni chiuso in fondo («Mostra tutti gli alunni»); v12.39: correzioni di Rossana del 28/11 sera (moduli, contabilità, classe); v12.38: Classe in Gestione accessi (alunni anche a metà anno, chi esce, persone, insegnanti), operazioni salvate nelle caselle, Da versare che aggiorna le richieste, pulsanti a pillola, MANCA LA QUOTA; v12.37: moduli come i sondaggi (bozze, cartaceo, Resetta, situazione a tre colonne, sollecito), matita e «Elimina» con «Sei sicura?» in contabilità; v12.32: scene più grandi accanto al titolo; v12.31: ogni pagina con l'illustrazione della Home accanto al titolo; v12.30: sondaggi, «📸 Continua solo per i numeri» (copia con i voti, «Vuoi partecipare?», Tutti insieme a confronto, cambi dopo la chiusura; script 12.16); v12.29: in «Tutti insieme» i totali in alto, poi la distinta; v12.28: «Tutti insieme» dei sondaggi contato a parte nelle statistiche (script 12.15); v12.27: nei sondaggi le date in ordine di giorno e ora (anche le proposte delle famiglie); v12.26: «Tutti insieme» in fondo ai risultati dei sondaggi; v12.21: apertura istantanea (copia dell'ultimo avvio sul telefono); v12.20: accesso più veloce (l'accesso si conta a parte, segnaAccesso); v12.19: Home più veloce (sondaggi in parallelo, dati e illustrazioni insieme all'accesso); v12.18: chi ha già votato vede sempre i risultati (tutti i sondaggi), «Comunicazioni & Moduli» → «Documenti» nelle statistiche; v12.17: statistiche di uso (In breve, pillole Visite / Famiglie, dettaglio del genitore; Sondaggi contato una volta per visita); v12.16: matrice in una sola schermata, Mi adeguo; v12.15: classifica e chi manca su WhatsApp; v12.14: profilo Rappresentante che gestisce i sondaggi, Visualizza come → Rappresentante (script 12.10); v12.13: chi ha già votato vede subito i risultati; v12.12: Flipper della festa, gioco del compleanno di Francesco Lotti; v12.11: Torta golosa, gioco del compleanno di Ludovica; v12.10: numero rosso di Documenti e Sondaggi dentro il riquadro, in alto a destra; v12.9: sondaggi per la maestra principale, foto nelle proposte, numero rosso dei sondaggi da votare; v12.8: Classe e ricevute nascosta al profilo docente; v12.7: avvisi dei colloqui tolti; v12.6: Esci non fa più sparire le cassette dei sondaggi; v12.5: Quanti siete per data e voto a tabella; v12.4: stelle a ogni risposta, proposte senza approvazione, orari 8–21; v12.3: bordo dorato su Avvisi, Fondo cassa e Prossimi 7 giorni; v12.2: sondaggi, step 2; v12.0: sondaggi (n. 8)                          // v11.24: in Il mio profilo, solo per Rossana
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -9709,17 +9711,49 @@
       function (e) { ALBERO.p = null; throw e; });
     return ALBERO.p;
   }
+  // v13.15 (8/12): il punteggio non si perde più. Google a volte respinge le richieste quando molte app sono aperte insieme:
+  // il salvataggio si riprova da solo (fino a 5 volte in ~30 secondi; una riga doppia non fa danni, conta il migliore) e,
+  // se proprio non passa, resta nel telefono e parte alla prossima apertura della Home.
+  var ALBERO_CODA = 'app4a_albero_attesa';
+  function alberoCoda() { try { return JSON.parse(leggi(ALBERO_CODA) || '[]'); } catch (e) { return []; } }
+  function alberoMetti(x) { var c = alberoCoda().filter(function (y) { return y.id !== x.id; }); c.push(x); scrivi(ALBERO_CODA, JSON.stringify(c.slice(-20))); }
+  function alberoTogli(id) { var c = alberoCoda().filter(function (y) { return y.id !== id; }); scrivi(ALBERO_CODA, c.length ? JSON.stringify(c) : ''); }
+  function alberoManda(x, attese) {
+    return chiama('alberoPunti', { alunno: x.alunno, punti: x.punti, giro: x.giro, livello: x.livello }).then(function (r) {
+      alberoTogli(x.id); return r;
+    }, function (e) {
+      if (e && (e.codice === 'SESSIONE' || e.codice === 'NEGATO' || e.codice === 'DATI') || !attese.length) throw e;
+      return new Promise(function (ok) { setTimeout(ok, attese[0]); }).then(function () { return alberoManda(x, attese.slice(1)); });
+    });
+  }
   function alberoSalva(alunno, punti, giro, livello) {
-    return chiama('alberoPunti', { alunno: alunno, punti: punti, giro: giro, livello: livello }).then(function (r) {
+    var x = { id: Date.now() + '-' + Math.random().toString(36).slice(2, 7), alunno: alunno, punti: punti, giro: giro, livello: livello };
+    if (!VISTA.attiva) alberoMetti(x);
+    return alberoManda(x, [1500, 4000, 8000, 15000]).then(function (r) {
       if (!r || r.vista || !r.classifica) return alberoLeggi(true);          // Visualizza come: non si scrive nulla
       ALBERO = { t: Date.now(), r: r, p: null }; alberoSchede(); return r;
+    }, function () {
+      return alberoLeggi(true).then(function (r) { return Object.assign({}, r, { inAttesa: true }); }, function () { return { inAttesa: true }; });
     });
+  }
+  var ALBERO_SVUOTA = false;
+  function alberoSvuota() {                                              // punteggi rimasti nel telefono: uno alla volta, senza fretta
+    var c = alberoCoda(); if (ALBERO_SVUOTA || !c.length || VISTA.attiva) return;
+    ALBERO_SVUOTA = true;
+    alberoManda(c[0], []).then(function (r) { ALBERO_SVUOTA = false; if (r && r.classifica) { ALBERO = { t: Date.now(), r: r, p: null }; alberoSchede(); } alberoSvuota(); },
+      function () { ALBERO_SVUOTA = false; });
   }
   function puntiTesto(n) { return Number(n || 0).toLocaleString('it-IT'); }
   // la classifica: i primi 10, i propri figli evidenziati (anche se più giù)
   function classificaIn(box, r, giocatore) {
     while (box.childNodes.length > 1) box.removeChild(box.lastChild);
-    if (!r || !r.classifica) { box.appendChild(fe('div', 'ab-nota', 'Classifica non disponibile: controlla internet.')); return; }
+    if (r && r.inAttesa) box.appendChild(fe('div', 'ab-nota', '⏳ Punteggio tenuto nel telefono: lo mando appena la linea è libera.'));
+    if (!r || !r.classifica) { if (!(r && r.inAttesa)) box.appendChild(fe('div', 'ab-nota', 'Classifica non disponibile: controlla internet.')); return; }
+    if (giocatore && giocatore.punti && !r.inAttesa) {                   // v13.15: questa partita e il record di chi gioca
+      var me = r.classifica.filter(function (q) { return q.mio && pulitoNome(q.alunno) === pulitoNome(giocatore.alunno); })[0];
+      if (me) box.appendChild(fe('div', 'ab-mio', me.punti <= giocatore.punti ? '🎉 Nuovo record! ' + me.pos + '° in classifica'
+        : 'Questa partita ' + puntiTesto(giocatore.punti) + ' · il tuo record ' + puntiTesto(me.punti) + ' (' + me.pos + '°)'));
+    }
     if (r.chiuso) box.appendChild(fe('div', 'ab-nota', 'La gara è finita: questo punteggio non entra in classifica.'));
     var c = r.classifica, righe = fe('ol', 'ab-righe');
     if (!c.length) righe.appendChild(fe('li', 'ab-vuota', 'Nessuno ha ancora giocato'));
@@ -9752,6 +9786,7 @@
     box._podio = podio;
     riempiPodio(podio, ALBERO.r);
     alberoLeggi(false).then(null, function () {});
+    setTimeout(alberoSvuota, 1500);                                       // v13.15: manda i punteggi rimasti nel telefono
     return box;
   }
   function riempiPodio(podio, r) {
@@ -9792,6 +9827,8 @@
     var miei = VISTA.attiva ? [] : alberoMiei();
     function via(alunno) {
       var g = { giocatore: alunno ? { alunno: alunno } : null };
+      var me = alunno && ALBERO.r && ALBERO.r.classifica ? ALBERO.r.classifica.filter(function (q) { return q.mio && pulitoNome(q.alunno) === pulitoNome(alunno); })[0] : null;
+      RECORD_ALBERO = me ? me.punti : 0;                                  // v13.15: «Record» in alto = il record vero di chi gioca
       SORPRESA.gioco = alberoInsieme(corpo, function () { chiudiSorpresa(); }, g);
     }
     if (miei.length > 1) {                                                     // più figli: chi gioca?
@@ -9905,7 +9942,8 @@
       var stat = leggenda([punti.toLocaleString('it-IT') + ' punti' + (nuovo ? ' · record!' : ''), 'giro ' + giro + ' · ' + TAPPE[liv], '😈 ' + cacciati]);
       var wrap = fe('div', 'ab-fine'); wrap.appendChild(stat); wrap.appendChild(box);
       mostra(titolo, perche, 'Gioca ancora', inizio, wrap, ["Torna all'app", esci]);
-      salva().then(function (r) { if (vivo) classificaIn(box, r, giocatore); }, function () { if (vivo) classificaIn(box, null, giocatore); });
+      var chi = giocatore ? { alunno: giocatore.alunno, punti: punti } : null;
+      salva().then(function (r) { if (vivo) classificaIn(box, r, chi); }, function () { if (vivo) classificaIn(box, null, chi); });
     }
     function salva() {
       if (salvato || !giocatore || punti <= 0) return alberoLeggi(true);
