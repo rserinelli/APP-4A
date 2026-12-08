@@ -5,7 +5,7 @@
 // Serve a far installare l'app su Android ("Scarica l'app")
 // e ad aprire la pagina anche con poca connessione. Strategia: prima la rete, la copia salvata solo se manca internet.
 // I dati (script Google) e il video NON passano di qui: arrivano sempre dalla rete.
-const CACHE = 'app4a-v13.14';
+const CACHE = 'app4a-v13.15';
 const CACHE_IMG = 'app4a-img';                                     // v12.19: non cambia nome a ogni versione (le immagini restano)
 const ILL_HOME = ['documenti', 'sondaggi', 'megafono', 'cassa', 'calendario', 'libri', 'orario', 'colloqui', 'afterschool', 'divise', 'teatro', 'home', 'moduli'].map(n => n + '.webp');   // v13.0: + moduli
 const FILE = ['./', 'index.html', 'manifest.webmanifest', 'icona-192.png', 'icona-512.png', 'icona-180.png'];
