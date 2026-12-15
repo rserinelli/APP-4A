@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- pagina 13.16 · 15 dicembre 2026 (Rossana, tela «Sondaggi: voto inserito o cambiato da Rossana»): SONDAGGI, «VOTA PER UNA FAMIGLIA» nelle Azioni (e la matita in Chi manca): l'elenco delle famiglie, la stessa schermata del genitore con tutte le sue voci, nota facoltativa, Ritira il voto; vale per tutti i sondaggi pubblici e riservati, aperti e chiusi; negli anonimi no (e sparisce anche la matita in Chi manca): vota solo la famiglia. Nei Risultati la traccia delle modifiche con «−» per tornare al voto di prima; la famiglia vede chi ha cambiato il suo voto. Va con lo script 13.16. -->
 <!-- pagina 13.15 · 8 dicembre 2026 (Rossana): giochino dell'albero, il punteggio non si perde più (si riprova da solo, se serve resta nel telefono e parte dopo); a fine partita «questa partita / il tuo record». Script invariato (13.12). -->
 <!-- pagina 13.14 · 7 dicembre 2026 (Rossana): revisione grafica punti 5–14 (linguette in pillole separate, quella scelta d'oro con la scritta marrone e il lampo una volta; pillole gialle d'oro; frasi corte; Home su due colonne dal computer; «+ Nuovo» e «Conferma» blu; «Scarica l'app» più piccolo; PAGA sotto la scritta a 320 px). -->
 <!-- pagina 13.12 · 6 dicembre 2026 (Rossana): giochino «Addobbiamo l'albero» per il ponte dell'Immacolata (in Home fino al 9/12 ore 7:00: luci, palline e regali contro gli elfi Sgraffigna, con gli Elfi Aiutanti; giri senza fine, combo; classifica della 4a dallo script 13.12) e revisione grafica approvata (punti 1–4: oro metallico sulle scritte grandi e sulla linguetta attiva, modulo che si apre senza scelta e senza data e ora, niente «Profilo docente» in Home, niente scritte sotto 12 px e fasce del Ricevimento allineate). Va con lo script 13.12. -->
@@ -2828,6 +2829,29 @@
   .sd-ti-leg span { display: inline-flex; align-items: center; gap: 5px; }
   .sd-ti-leg .sd-ti-c { width: 16px; height: 16px; } .sd-ti-leg .sd-ti-c svg { width: 10px; height: 10px; }
   .sd-ti-leg .sd-ti-c.manca { width: 14px; height: 14px; } .sd-ti-leg .sd-ti-c.st { min-width: 26px; height: 18px; font-size: 12px; padding: 0 4px; }
+  /* v13.16: «Vota per una famiglia» e la traccia delle modifiche */
+  .sd-per-riga { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 58px; padding: 6px 6px 6px 12px; margin-bottom: 8px; box-sizing: border-box; border: 1px solid #d6e4ef; border-radius: 14px; background: #fff; color: #15243b; font: inherit; text-align: left; cursor: pointer; }
+  .sd-per-riga > .tx { flex: 1; min-width: 0; }
+  .sd-per-riga > .tx b { display: block; font-size: 15px; font-weight: 800; }
+  .sd-per-riga > .tx small { display: block; font-size: 12.5px; font-weight: 700; color: #4f5f72; line-height: 1.3; overflow-wrap: anywhere; }
+  .sd-per-riga .sd-pill { flex: none; font-size: 13px; }
+  .sd-per-riga .sd-pill.si { background: #e3f5ea; color: #14663a; } .sd-per-riga .sd-pill.forse { background: #fff3c2; color: #5c4600; } .sd-per-riga .sd-pill.no { background: #f1ecea; color: #5b4b4b; }
+  .sd-per-riga .mt { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #d9f1fe; color: #1c4587; }
+  .sd-per-sotto { margin: -8px 0 12px; font-size: 14px; font-weight: 700; color: #4f5f72; line-height: 1.3; }
+  .sd-per-nota { display: grid; gap: 8px; padding: 14px; margin: 0 0 12px; }
+  .sd-per-nota > b { font-size: 15.5px; font-weight: 900; } .sd-per-nota > b span { color: #4f5f72; font-weight: 700; }
+  .sd-per-nota .scelte { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sd-per-nota .scelte button { min-height: 44px; padding: 0 12px; border: 2px solid #a6d8f5; border-radius: 999px; background: #fff; color: #1c4587; font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+  .sd-per-nota .scelte button.on { border-color: #1c4587; background: #d9f1fe; }
+  .sd-per-nota small { font-size: 12.5px; font-weight: 800; color: #4f5f72; }
+  .sd-mod { display: grid; padding: 14px; margin-top: 12px; }
+  .sd-mod > b { font-size: 16px; font-weight: 900; margin-bottom: 4px; }
+  .sd-mod-riga { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #e6eef5; }
+  .sd-mod-riga > span { flex: 1; min-width: 0; display: grid; gap: 2px; overflow-wrap: anywhere; }
+  .sd-mod-riga b { font-size: 15px; font-weight: 900; line-height: 1.3; } .sd-mod-riga b i { font-style: normal; font-weight: 800; color: #4f5f72; }
+  .sd-mod-riga em { font-style: normal; font-size: 14px; font-weight: 700; } .sd-mod-riga small { font-size: 12.5px; font-weight: 700; color: #4f5f72; }
+  .sd-mod-riga .sd-meno { width: 44px; height: 44px; font-size: 24px; }
+  .sd-mia-nota { margin: 0 0 10px; font-size: 15px; font-weight: 700; color: #15243b; overflow-wrap: anywhere; }
   /* v12.25: una sola schermata in stile Calendario; voto bloccato col lucchetto, «Modifica il voto» lo sblocca lì */
   .sd-titolo.grande { margin: 2px 0 8px; font-size: 26px; color: #15243b; }
   .sd .sd-pills + .sd-gia-box, .sd .sd-pills + .sd-chi { margin-top: 12px; }
@@ -3908,7 +3932,7 @@
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '13.15', SCRIPT_NECESSARIO = '13.12';   // v13.14: revisione grafica punti 5–14 (solo pagina); v13.12: giochino «Addobbiamo l'albero» con la classifica della 4a (script 13.12) e revisione grafica punti 1–4; v13.11: icone delle feste (1/1 brindisi, 6/1 re magi, 25/4 fazzoletto rosso, 1/5 garofano, 2/6 bandiera, 29/6 chiavi di San Pietro), anche nei ponti; nelle chiusure con più feste solo sul giorno della festa; v13.10: «Come vale l'orario?» (ogni giorno / tutto di seguito) con lo script 13.10, 📎 nelle fasce della Home, fasce viola senza «Niente scuola», Istituto blu navy per i docenti; v13.9: Compleanni in Gestione accessi → Classe (aggiungi, cambia data, togli), «+ Alunno» crea il compleanno, chiusure «lun 7 dic – mar 8 dic»; v13.8: appuntamenti di più giorni in una scheda sola nell'elenco; icona dei giorni senza lezione: 🎄 Immacolata, presepe a Natale, uovo dipinto a Pasqua, altrimenti la stagione (❄️ 🌸 ☀️ 🍂); v13.7: calendario (9:00–9:00, più documenti, BARBARIGO istituto grigio per le famiglie e normale per i docenti, giorni senza lezione in una fascia sola) e statistiche anche di scuola e ospiti; v13.6: le richieste che leggono si riprovano da sole quando Google le respinge (sera del 3/12); v13.4: «Firma online» (prima Moduli) e in Documenti la pillola «MODULISTICA»; v13.3: la pagina Moduli si apre subito (dati già letti, riletti intanto); v13.0: release della classe (BETA 12.47 + script 13.0 sui fogli nuovi veri); v12.47: pillole Vota / Risultati / Chi manca / Azioni nei sondaggi (Rossana e rappresentanti) e Firma / Risultati / Azioni nei moduli (Rossana), «Chiudi» blu che chiude la pagina; v12.46: circolare da tutti i Documenti, la foto non si salva; v12.44: lettura della circolare più veloce (foto rimpicciolita) e messaggio giusto quando si interrompe; v12.43: in Visualizza come → Rappresentante c'è il pulsante grigio «🗳️ Vota per …» sotto i risultati del sondaggio; v12.42: tela «Moduli: novità dal confronto» (chiude solo Rossana, PAGA al posto di Autorizzo, domanda in più, si pubblica se i fondi coprono, calendario dopo la pubblicazione); v12.41: modulo chiuso con «Da ricevere» (foglio e contanti, maestra principale e Rossana) e quote dal fondo cassa a mano fino a «Ho pagato la scuola»; v12.40: situazione del modulo con l'elenco degli alunni chiuso in fondo («Mostra tutti gli alunni»); v12.39: correzioni di Rossana del 28/11 sera (moduli, contabilità, classe); v12.38: Classe in Gestione accessi (alunni anche a metà anno, chi esce, persone, insegnanti), operazioni salvate nelle caselle, Da versare che aggiorna le richieste, pulsanti a pillola, MANCA LA QUOTA; v12.37: moduli come i sondaggi (bozze, cartaceo, Resetta, situazione a tre colonne, sollecito), matita e «Elimina» con «Sei sicura?» in contabilità; v12.32: scene più grandi accanto al titolo; v12.31: ogni pagina con l'illustrazione della Home accanto al titolo; v12.30: sondaggi, «📸 Continua solo per i numeri» (copia con i voti, «Vuoi partecipare?», Tutti insieme a confronto, cambi dopo la chiusura; script 12.16); v12.29: in «Tutti insieme» i totali in alto, poi la distinta; v12.28: «Tutti insieme» dei sondaggi contato a parte nelle statistiche (script 12.15); v12.27: nei sondaggi le date in ordine di giorno e ora (anche le proposte delle famiglie); v12.26: «Tutti insieme» in fondo ai risultati dei sondaggi; v12.21: apertura istantanea (copia dell'ultimo avvio sul telefono); v12.20: accesso più veloce (l'accesso si conta a parte, segnaAccesso); v12.19: Home più veloce (sondaggi in parallelo, dati e illustrazioni insieme all'accesso); v12.18: chi ha già votato vede sempre i risultati (tutti i sondaggi), «Comunicazioni & Moduli» → «Documenti» nelle statistiche; v12.17: statistiche di uso (In breve, pillole Visite / Famiglie, dettaglio del genitore; Sondaggi contato una volta per visita); v12.16: matrice in una sola schermata, Mi adeguo; v12.15: classifica e chi manca su WhatsApp; v12.14: profilo Rappresentante che gestisce i sondaggi, Visualizza come → Rappresentante (script 12.10); v12.13: chi ha già votato vede subito i risultati; v12.12: Flipper della festa, gioco del compleanno di Francesco Lotti; v12.11: Torta golosa, gioco del compleanno di Ludovica; v12.10: numero rosso di Documenti e Sondaggi dentro il riquadro, in alto a destra; v12.9: sondaggi per la maestra principale, foto nelle proposte, numero rosso dei sondaggi da votare; v12.8: Classe e ricevute nascosta al profilo docente; v12.7: avvisi dei colloqui tolti; v12.6: Esci non fa più sparire le cassette dei sondaggi; v12.5: Quanti siete per data e voto a tabella; v12.4: stelle a ogni risposta, proposte senza approvazione, orari 8–21; v12.3: bordo dorato su Avvisi, Fondo cassa e Prossimi 7 giorni; v12.2: sondaggi, step 2; v12.0: sondaggi (n. 8)                          // v11.24: in Il mio profilo, solo per Rossana
+  var VERSIONE_PAGINA = '13.16', SCRIPT_NECESSARIO = '13.16';   // v13.14: revisione grafica punti 5–14 (solo pagina); v13.12: giochino «Addobbiamo l'albero» con la classifica della 4a (script 13.12) e revisione grafica punti 1–4; v13.11: icone delle feste (1/1 brindisi, 6/1 re magi, 25/4 fazzoletto rosso, 1/5 garofano, 2/6 bandiera, 29/6 chiavi di San Pietro), anche nei ponti; nelle chiusure con più feste solo sul giorno della festa; v13.10: «Come vale l'orario?» (ogni giorno / tutto di seguito) con lo script 13.10, 📎 nelle fasce della Home, fasce viola senza «Niente scuola», Istituto blu navy per i docenti; v13.9: Compleanni in Gestione accessi → Classe (aggiungi, cambia data, togli), «+ Alunno» crea il compleanno, chiusure «lun 7 dic – mar 8 dic»; v13.8: appuntamenti di più giorni in una scheda sola nell'elenco; icona dei giorni senza lezione: 🎄 Immacolata, presepe a Natale, uovo dipinto a Pasqua, altrimenti la stagione (❄️ 🌸 ☀️ 🍂); v13.7: calendario (9:00–9:00, più documenti, BARBARIGO istituto grigio per le famiglie e normale per i docenti, giorni senza lezione in una fascia sola) e statistiche anche di scuola e ospiti; v13.6: le richieste che leggono si riprovano da sole quando Google le respinge (sera del 3/12); v13.4: «Firma online» (prima Moduli) e in Documenti la pillola «MODULISTICA»; v13.3: la pagina Moduli si apre subito (dati già letti, riletti intanto); v13.0: release della classe (BETA 12.47 + script 13.0 sui fogli nuovi veri); v12.47: pillole Vota / Risultati / Chi manca / Azioni nei sondaggi (Rossana e rappresentanti) e Firma / Risultati / Azioni nei moduli (Rossana), «Chiudi» blu che chiude la pagina; v12.46: circolare da tutti i Documenti, la foto non si salva; v12.44: lettura della circolare più veloce (foto rimpicciolita) e messaggio giusto quando si interrompe; v12.43: in Visualizza come → Rappresentante c'è il pulsante grigio «🗳️ Vota per …» sotto i risultati del sondaggio; v12.42: tela «Moduli: novità dal confronto» (chiude solo Rossana, PAGA al posto di Autorizzo, domanda in più, si pubblica se i fondi coprono, calendario dopo la pubblicazione); v12.41: modulo chiuso con «Da ricevere» (foglio e contanti, maestra principale e Rossana) e quote dal fondo cassa a mano fino a «Ho pagato la scuola»; v12.40: situazione del modulo con l'elenco degli alunni chiuso in fondo («Mostra tutti gli alunni»); v12.39: correzioni di Rossana del 28/11 sera (moduli, contabilità, classe); v12.38: Classe in Gestione accessi (alunni anche a metà anno, chi esce, persone, insegnanti), operazioni salvate nelle caselle, Da versare che aggiorna le richieste, pulsanti a pillola, MANCA LA QUOTA; v12.37: moduli come i sondaggi (bozze, cartaceo, Resetta, situazione a tre colonne, sollecito), matita e «Elimina» con «Sei sicura?» in contabilità; v12.32: scene più grandi accanto al titolo; v12.31: ogni pagina con l'illustrazione della Home accanto al titolo; v12.30: sondaggi, «📸 Continua solo per i numeri» (copia con i voti, «Vuoi partecipare?», Tutti insieme a confronto, cambi dopo la chiusura; script 12.16); v12.29: in «Tutti insieme» i totali in alto, poi la distinta; v12.28: «Tutti insieme» dei sondaggi contato a parte nelle statistiche (script 12.15); v12.27: nei sondaggi le date in ordine di giorno e ora (anche le proposte delle famiglie); v12.26: «Tutti insieme» in fondo ai risultati dei sondaggi; v12.21: apertura istantanea (copia dell'ultimo avvio sul telefono); v12.20: accesso più veloce (l'accesso si conta a parte, segnaAccesso); v12.19: Home più veloce (sondaggi in parallelo, dati e illustrazioni insieme all'accesso); v12.18: chi ha già votato vede sempre i risultati (tutti i sondaggi), «Comunicazioni & Moduli» → «Documenti» nelle statistiche; v12.17: statistiche di uso (In breve, pillole Visite / Famiglie, dettaglio del genitore; Sondaggi contato una volta per visita); v12.16: matrice in una sola schermata, Mi adeguo; v12.15: classifica e chi manca su WhatsApp; v12.14: profilo Rappresentante che gestisce i sondaggi, Visualizza come → Rappresentante (script 12.10); v12.13: chi ha già votato vede subito i risultati; v12.12: Flipper della festa, gioco del compleanno di Francesco Lotti; v12.11: Torta golosa, gioco del compleanno di Ludovica; v12.10: numero rosso di Documenti e Sondaggi dentro il riquadro, in alto a destra; v12.9: sondaggi per la maestra principale, foto nelle proposte, numero rosso dei sondaggi da votare; v12.8: Classe e ricevute nascosta al profilo docente; v12.7: avvisi dei colloqui tolti; v12.6: Esci non fa più sparire le cassette dei sondaggi; v12.5: Quanti siete per data e voto a tabella; v12.4: stelle a ogni risposta, proposte senza approvazione, orari 8–21; v12.3: bordo dorato su Avvisi, Fondo cassa e Prossimi 7 giorni; v12.2: sondaggi, step 2; v12.0: sondaggi (n. 8)                          // v11.24: in Il mio profilo, solo per Rossana
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -4370,7 +4394,7 @@
       if (p.descrizione) main.appendChild(el('p', { classe: 'pagina-desc', testo: p.descrizione }));
       else main.appendChild(el('div', { style: 'height:16px' }));
     }
-    if (id === 'sondaggi' && !ridisegno && !STATO.sdTieni) { STATO.sdAperto = null; STATO.sdEdit = null; STATO.sdFatto = null; STATO.sdComeFamiglia = false; STATO.sdCambia = null; }   // v12.0; v12.13: sdCambia
+    if (id === 'sondaggi' && !ridisegno && !STATO.sdTieni) { STATO.sdAperto = null; STATO.sdEdit = null; STATO.sdFatto = null; STATO.sdComeFamiglia = false; STATO.sdCambia = null; STATO.sdPer = null; }   // v12.0; v12.13: sdCambia; v13.16: sdPer
     if (id === 'sondaggi') { STATO.sdTieni = false; if (STATO.sdAperto || STATO.sdEdit) main.innerHTML = ''; }
     if (id === 'comunicazioni' && !ridisegno) STATO.docPill = 'comunicazioni';   // v11.28 (n. 75): si entra sempre su COMUNICAZIONI
     if (id === 'calendario' && !ridisegno) calendarioVisto();          // prima di disegnare: gli appuntamenti nuovi restano segnati NUOVO in questa visita
@@ -13062,6 +13086,7 @@
     giuTorta: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M4 19.5h16"/></svg>'
   };
   SVG_SD.stella = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></svg>';   // v12.2
+  SVG_SD.perFamiglia = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-4 3-6 7-6 1.5 0 2.8.3 4 .9M15 19l2 2 4-5"/></svg>';   // v13.16
   SVG_SD.stellaPiena = SVG_SD.stella.replace('fill="none"', 'fill="currentColor"');
   SVG_SD.stelle = SVG_SD.stella.replace('width="34" height="34"', 'width="24" height="24"');   // il pezzo Stelle della torta
   SVG_SD.quanti = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5.5" cy="12" r="3"/><path d="M4.4 12h2.2"/><circle cx="18.5" cy="12" r="3"/><path d="M17.4 12h2.2M18.5 10.9v2.2M10.5 9v6M13.5 9v6"/></svg>';
@@ -13420,6 +13445,7 @@
     var btn = null, nota = null;
     function statoBtn() {
       var sl = selOra(), ok = sdRisposto(princ, sl), mio = s.mio && s.mio.voto;
+      if (ctx.per) return ctx.per.stato(sl, ok);                         // v13.16: voto per una famiglia
       if (ctx.soloScelte) return { t: ctx.testoBtn || 'Segna il voto', cls: 'sd-btn' + (ok ? '' : ' spento'), dis: !ok };
       if (!s.mio) return { t: 'Invia il voto', cls: 'sd-btn' + (ok ? '' : ' spento'), dis: !ok };
       if (!sl.length) return { t: 'Ritira il voto', cls: 'sd-btn ritira', dis: false };
@@ -13430,7 +13456,7 @@
       if (!btn) return;
       var x = statoBtn();
       btn.textContent = x.t; btn.className = x.cls + (ctx.spento ? ' vista-off' : ''); btn.disabled = x.dis || !!ctx.spento;
-      var quante = princ && princ.tipo === 'uno' && x.t !== 'Ritira il voto' ? sdDateRisposte(princ.m, selOra()) : null;   // v12.5: «2 su 3 date»
+      var quante = princ && princ.tipo === 'uno' && x.t !== 'Ritira il voto' && !ctx.per ? sdDateRisposte(princ.m, selOra()) : null;   // v12.5: «2 su 3 date»
       if (quante) btn.appendChild(el('span', { classe: 'sd-btn-pill', testo: quante }));
       if (nota) {
         var sl = selOra(), manca = sl.length && !sdRisposto(princ, sl);
@@ -13454,7 +13480,8 @@
       box.classList.toggle('sd-lock', lk);
       var sel = selOra(); ctx.setSel(sel);
       var cc = sdConti(s, sel), p = sdParti(sel);
-      if (!ctx.soloScelte) {
+      if (ctx.per) box.appendChild(ctx.per.testa);                       // v13.16
+      else if (!ctx.soloScelte) {
         var fattoV = typeof ctx.fatto === 'function' ? ctx.fatto() : ctx.fatto;
         var FATTO = { inviato: 'Voto inviato. Grazie!', cambiato: 'Voto cambiato. Grazie!', confermato: 'Voto confermato. Grazie!', ritirato: 'Voto ritirato' };
         if (!ctx.senzaTitolo) {
@@ -13463,15 +13490,17 @@
         }
         if (ctx.chi && !s.mio) box.appendChild(el('div', { classe: 'sd-chi' }, [el('span', { classe: 'sd-av', testo: ctx.chi.iniziale }), el('span', {}, [el('b', { testo: ctx.chi.nome }), el('small', { testo: ctx.chi.sotto })])]));
         if (s.mio) {                                                       // v12.25: riquadro dorato con «Modifica il voto» (sblocca qui, senza cambiare schermata)
-          var tit = s.mio.mano ? 'La rappresentante ha segnato il voto per ' + (s.io ? s.io.nome : '') : s.mio.io ? 'Hai già votato' : (s.mio.da || 'La tua famiglia') + ' ha già votato per ' + (s.io ? s.io.nome : '');
+          var mm = s.mioModifica && s.mioModifica.tipo !== 'ritirato' ? s.mioModifica : null;   // v13.16: il voto messo o cambiato da Rossana
+          var tit = mm ? sdModTitolo(s, mm) : s.mio.mano ? 'La rappresentante ha segnato il voto per ' + (s.io ? s.io.nome : '') : s.mio.io ? 'Hai già votato' : (s.mio.da || 'La tua famiglia') + ' ha già votato per ' + (s.io ? s.io.nome : '');
           var idee = sdIdeeNuove(s, (s.mio.voto || []).slice());           // v12.4: proposte arrivate dopo il voto
           var cambiando = !lk && s.stato === 'aperto';
           var oroT = cambiando ? 'Stai cambiando il voto' : fattoV && FATTO[fattoV] ? FATTO[fattoV] : tit;
-          var oroS = cambiando ? 'Tocca le nuove risposte e poi «Salva il nuovo voto».' : sdQuandoVoto(s.mio.quando);
+          var oroS = cambiando ? 'Tocca le nuove risposte e poi «Salva il nuovo voto».' : mm ? sdModSotto(s, mm) : sdQuandoVoto(s.mio.quando);
           var oro = el('div', { classe: 'sd-gia-box', 'data-oro': cambiando ? 'cambio' : 'bloccato' }, [el('div', { classe: 'sd-chi gia' }, [
             el('span', { classe: 'sd-av' + (cambiando ? ' matita' : '') }, cambiando ? [sdSvg('matita')] : [sdSvg('spunta')]),
             el('span', {}, [el('b', { testo: oroT }), el('small', { testo: oroS })]),
             idee.length && !cambiando ? el('span', { classe: 'sd-pill', style: 'flex:none;background:#1c4587;color:#fff', testo: idee.length === 1 ? '1 IDEA NUOVA' : idee.length + ' IDEE NUOVE' }) : null])]);
+          if (mm && mm.nota && !cambiando) oro.appendChild(el('p', { classe: 'sd-mia-nota', testo: '«' + mm.nota + '»' }));   // v13.16
           if (s.stato === 'aperto' && lk && s.cambia && (s.puoVotare || ctx.spento || ctx.anteprima) && ctx.modifica)
             oro.appendChild(el('button', { type: 'button', classe: 'sd-btn', 'data-azione': 'modifica-voto', onclick: function () { ctx.modifica(); disegna(); } },
               [sdSvg('matita'), idee.length ? 'Vota anche le idee nuove' : 'Modifica il voto']));
@@ -13481,6 +13510,7 @@
           box.appendChild(oro);
           if (ctx.spento && lk) box.appendChild(el('p', { classe: 'vista-nota', style: 'margin:-10px 0 14px', testo: 'In Visualizza come puoi sbloccare il voto per vederlo, ma non si cambia niente.' }));
         } else if (fattoV) box.appendChild(el('div', { classe: 'sd-inviato', 'data-fatto': fattoV }, [sdSvg('spunta'), FATTO[fattoV] || 'Fatto']));   // v12.16
+        else if (s.mioModifica && s.mioModifica.tipo === 'ritirato') box.appendChild(sdModMia(s));   // v13.16
         if (princ && princ.tipo === 'uno' && (princ.m.modo === 'perData' || princ.m.modo === 'bottoni') && s.stato === 'aperto' && !lk)   // v12.25
           box.appendChild(el('p', { classe: 'sd-istr', testo: (princ.m.modo === 'perData' ? 'Per ogni data tocca ' : 'Tocca ') + (princ.m.tipo === 'sino' ? 'Sì o No.' : 'Sì, Mi adeguo o No.') + (cc ? ' Accanto vedi i voti degli altri.' : '') }));
         if (!cc && s.stato === 'aperto') {
@@ -13539,12 +13569,14 @@
         nota = el('p', { classe: 'sd-nota', hidden: 'hidden' });
         aggiornaBtn();
         btn.addEventListener('click', function () { if (btn.disabled) return; ctx.invia(selOra().slice(), btn); });
+        if (ctx.per) box.appendChild(ctx.per.nota);                      // v13.16
         box.appendChild(el('div', { style: 'margin-top:16px' }, [nota, btn]));
+        if (ctx.per && ctx.per.ritira) box.appendChild(ctx.per.ritira);  // v13.16
         if (ctx.spento) box.appendChild(el('p', { classe: 'vista-nota', style: 'margin-top:10px', testo: 'In Visualizza come non si cambia niente: il pulsante è quello che vede la famiglia.' }));
       }
-      if (!ctx.soloScelte && qdData) box.appendChild(sdQuantiTesta(s, princ.m, sdQDOra(s, sel), cc.c, s.stato === 'chiuso'));   // v12.16: per la data in testa
+      if (!ctx.soloScelte && !ctx.per && qdData) box.appendChild(sdQuantiTesta(s, princ.m, sdQDOra(s, sel), cc.c, s.stato === 'chiuso'));   // v12.16: per la data in testa
       if (!ctx.soloScelte && !ctx.senzaManca && unaSch) box.appendChild(sdMancaBox(s, sel.length ? 1 : 0));
-      if (!ctx.soloScelte && cc && princ && princ.tipo === 'uno') { var ti = sdTuttiInsieme(s, princ.m, { nomi: s.nomi, chiuso: s.stato === 'chiuso', anteprima: !!ctx.anteprima }); if (ti) box.appendChild(ti); }   // v12.26: per ultimo
+      if (!ctx.soloScelte && !ctx.per && cc && princ && princ.tipo === 'uno') { var ti = sdTuttiInsieme(s, princ.m, { nomi: s.nomi, chiuso: s.stato === 'chiuso', anteprima: !!ctx.anteprima }); if (ti) box.appendChild(ti); }   // v12.26: per ultimo
     }
     disegna();
     return box;
@@ -13573,7 +13605,7 @@
           var b = el('button', { type: 'button', classe: n <= mie ? 'on' : '', 'data-k': v.k + ':' + n, 'aria-label': v.nome + ': ' + n + (n === 1 ? ' stella' : ' stelle'), 'aria-pressed': mie === n ? 'true' : 'false', onclick: tocca(v.k + ':' + n) });
           b.innerHTML = SVG_SD[n <= mie ? 'stellaPiena' : 'stella']; stelle.appendChild(b);
         });
-        stelle.appendChild(el('b', { testo: mie ? 'TU: ' + mie : '' }));
+        stelle.appendChild(el('b', { testo: mie ? (ctx.per ? mie + '★' : 'TU: ' + mie) : '' }));   // v13.16
         var card = el('div', { classe: 'sd-pt' + (mie ? ' mio' : '') + (nuova ? ' nuova' : ''), 'data-risposta': v.k }, [
           el('div', { classe: 'sd-pt-testa' }, [foto, el('span', { classe: 'sd-pt-tx' }, [pill, el('b', { testo: v.nome }), v.sotto ? el('small', { testo: v.sotto }) : null]),
             pt ? el('span', { classe: 'sd-pt-tot' }, [el('b', {}, [sdSvg('stellaPiena', 'sd-st-mini'), String(pt.tot)]), el('small', { testo: '5★ × ' + pt.cinque })]) : null]),
@@ -13708,12 +13740,12 @@
     });
   }
   function apriSondaggio(id) {
-    STATO.sdAperto = id; STATO.sdEdit = null; STATO.sdFatto = null; STATO.sdTab = null; STATO.sdComeFamiglia = false; STATO.sdCambia = null;   // v12.13
+    STATO.sdAperto = id; STATO.sdEdit = null; STATO.sdFatto = null; STATO.sdTab = null; STATO.sdComeFamiglia = false; STATO.sdCambia = null; STATO.sdPer = null;   // v12.13; v13.16: sdPer
     if (STATO.sdSel) delete STATO.sdSel[id];
     delete STATO.sdFumettoVisto[id]; STATO.sdFumetto = null;          // v12.16: il fumetto di Mi adeguo torna a ogni apertura
     STATO.sdTieni = true; vaiA('sondaggi');
   }
-  function sdAllElenco() { STATO.sdAperto = null; STATO.sdEdit = null; STATO.sdFatto = null; STATO.sdCambia = null; STATO.sdTieni = true; vaiA('sondaggi'); }
+  function sdAllElenco() { STATO.sdPer = null; STATO.sdAperto = null; STATO.sdEdit = null; STATO.sdFatto = null; STATO.sdCambia = null; STATO.sdTieni = true; vaiA('sondaggi'); }
   function sdIndietro(testo, fai) { return el('button', { type: 'button', classe: 'sd-indietro', onclick: fai || sdAllElenco }, [sdSvg('indietro'), testo || 'Sondaggi']); }
   function sdLivPill(s, corto) { var l = SD_LIV[s.livello] || SD_LIV.pubblico; return el('span', { classe: 'sd-pill lungo' + (l.crema ? ' crema' : ''), testo: corto ? l.e + ' ' + l.n : l.pill }); }
 
@@ -14106,6 +14138,7 @@
       else voce(el('span', { classe: 'sd-ti-c x' }, [sdSvg('spunta')]), 'scelta');
       if (elenco.some(function (r) { return r.manca; })) voce(el('span', { classe: 'sd-ti-c manca' }), 'non ha votato');
       corpo.appendChild(leg);
+      if (!o.admin) { var mdT = sdModifiche(s, false); if (mdT) corpo.appendChild(mdT); }   // v13.16: la nota la vedono tutti nei pubblici
       if (conPers) corpo.appendChild(el('p', { classe: 'sd-ti-nota', style: 'font-weight:500;font-size:12px', testo: '«Totale» conta le famiglie e decide ' + (date ? 'la data' : 'la risposta') + ' in testa. «Persone» somma quanti siete (il numero è accanto al nome).' }));
       holder.appendChild(corpo);
     }
@@ -14595,6 +14628,7 @@
     box.appendChild(el('h2', { classe: 'sd-titolo', testo: s.titolo }));
     var cq = sdContinuaRiquadro(s); if (cq) box.appendChild(cq);          // v12.30
     if (s.continua) box.appendChild(sdNumeriChiusi(s));                 // v12.30
+    var mmC = sdModMia(s); if (mmC) box.appendChild(mmC);               // v13.16
     var risC = sdRisultati(s, { chiuso: true });
     box.appendChild(risC);
     box.appendChild(sdMancaBox(s, 0));
@@ -14611,8 +14645,10 @@
   STATO.sdRicordati = STATO.sdRicordati || {};
   function sdGestione(s, lista) {
     var box = el('div'), g = s.gestione || { manca: [] };
+    if (STATO.sdPer && STATO.sdPer.id === s.id) { if (sdPuoPer(s)) return sdPerVista(s); STATO.sdPer = null; }   // v13.16
     box.appendChild(sdIndietro());
-    box.appendChild(el('div', { classe: 'sd-pills' }, [s.stato === 'chiuso' ? el('span', { classe: 'sd-pill' }, [sdSvg('lucchetto'), 'CHIUSO · RISULTATI DEFINITIVI']) : sdPillTempo(s), sdLivPill(s, true)]));
+    box.appendChild(el('div', { classe: 'sd-pills' }, [s.stato === 'chiuso' ? el('span', { classe: 'sd-pill' }, [sdSvg('lucchetto'), 'CHIUSO · RISULTATI DEFINITIVI']) : sdPillTempo(s), sdLivPill(s, true),
+      (s.modifiche || []).length ? el('span', { classe: 'sd-pill crema', 'data-modifiche': String(s.modifiche.length), testo: s.modifiche.length === 1 ? '1 MODIFICA' : s.modifiche.length + ' MODIFICHE' }) : null]));   // v13.16
     box.appendChild(el('h2', { classe: 'sd-titolo', testo: s.titolo }));
     if (s.continua) box.appendChild(sdContinuaDa(s));                   // v12.30
     var cqA = sdContinuaRiquadro(s); if (cqA) box.appendChild(cqA);
@@ -14643,6 +14679,7 @@
       if (s.continua && s.stato === 'chiuso' && sdStep16()) box.appendChild(sdCambiAdmin(s));   // v12.30: alla chiusura · oggi, i cambi
       var risA = sdRisultati(s, { chiuso: s.stato === 'chiuso', nomiAdmin: sdNomiAdmin(s), admin: true });
       box.appendChild(risA);
+      var mdA = sdModifiche(s, true); if (mdA) box.appendChild(mdA);     // v13.16: la traccia
       box.appendChild(el('div', { classe: 'sd-azioni-giu' }, [
         el('button', { type: 'button', classe: 'sd-btn wa', onclick: function () { sdFoglioRisultati(s); } },
           [iconaWa(20), s.stato === 'chiuso' ? 'Risultati su WhatsApp' : 'Risultati parziali su WhatsApp'])]));   // v12.47: «Vota per …» è diventato la pillola «Vota»
@@ -14684,7 +14721,7 @@
       box.appendChild(el('div', { classe: 'sd-card sd-mancante', 'data-k': x.k }, [el('div', {}, [
         el('span', {}, [el('b', { testo: x.nome + (x.docente ? ' · maestra' : '') }), ric[x.k] ? el('span', { classe: 'sd-pill', style: 'margin-top:4px', testo: 'RICORDATO OGGI' }) : null]),
         s.stato === 'aperto' && conNumero.length ? el('button', { type: 'button', classe: 'sd-ico wa', 'aria-label': 'Ricorda su WhatsApp', onclick: function () { sdGiro(s, [x]); } }, [iconaWa(20)]) : null,
-        s.stato === 'aperto' ? el('button', { type: 'button', classe: 'sd-ico mano', 'aria-label': 'Segna il voto a mano', onclick: function () { sdSegnaMano(s, x); } }, [sdSvg('matita')]) : null])]));
+        s.stato === 'aperto' && s.livello !== 'anonimo' ? el('button', { type: 'button', classe: 'sd-ico mano', 'aria-label': 'Segna il voto a mano', onclick: function () { if (sdPuoPer(s)) sdPerApri(s, x.k, 'manca'); else sdSegnaMano(s, x); } }, [sdSvg('matita')]) : null])]));
     });
     return box;
   }
@@ -14715,6 +14752,126 @@
     }
     passo();
   }
+  // ---------- v13.16: «Vota per una famiglia» (tela «Sondaggi: voto inserito o cambiato da Rossana», approvata il 15/12) ----------
+  // STATO.sdPer = { id (sondaggio), k (famiglia; null = elenco), da ('azioni' | 'manca'), sel (le scelte), nota }
+  function sdPuoPer(s) { return sdStepPer() && s.livello !== 'anonimo' && (s.stato === 'aperto' || s.stato === 'chiuso') && !s.continuaIn && !!(s.gestione && Array.isArray(s.gestione.tutti)); }
+  function sdPerApri(s, k, da) { STATO.sdPer = { id: s.id, k: k || null, da: da, sel: null, nota: '' }; STATO.sdFumettoVisto[s.id] = true; STATO.sdFumetto = null; vaiA('sondaggi', true); window.scrollTo(0, 0); }
+  function sdPerIndietro(s) { if (STATO.sdPer && STATO.sdPer.k && STATO.sdPer.da === 'azioni') { sdPerApri(s, null, 'azioni'); return; } STATO.sdTab = STATO.sdPer && STATO.sdPer.da === 'manca' ? 'manca' : 'azioni'; STATO.sdPer = null; vaiA('sondaggi', true); window.scrollTo(0, 0); }
+  /** Un voto scritto in breve: «Sì», «ven 15 gen Sì · sab 16 gen No · Adulti 2», «Pizza 4★». */
+  function sdVotoTesto(s, voto) {
+    var out = [], m = sdModello(s), p = sdParti(voto), ha = {};
+    p.scelte.forEach(function (k) { ha[k] = 1; });
+    if (m && m.modo === 'perData') m.righe.forEach(function (r) { r.voci.forEach(function (v) { if (ha[v.k]) out.push(sdDataLabel(r.d).replace(/ · .*/, '') + ' ' + (SD_TXT[v.v] || v.t)); }); });
+    else if (m && m.modo === 'punti') (m.voci || []).forEach(function (v) { var n = sdMie(p.scelte, v.k); if (n) out.push((v.nome || 'Foto') + ' ' + n + '★'); });
+    else if (m) (m.voci || []).forEach(function (v) { if (ha[v.k]) out.push(m.modo === 'bottoni' ? SD_TXT[v.v] || v.t : v.nome || 'Foto'); });
+    ((sdStrato(s, 'quanti') || {}).voci || []).forEach(function (v) { if (p.n[v.id]) out.push(v.nome + ' ' + p.n[v.id]); });
+    if (p.s) out.push(p.s + (p.s === 1 ? ' stella' : ' stelle'));
+    if (p.t) out.push('«' + p.t + '»');
+    return out.join(' · ');
+  }
+  function sdPerVista(s) {
+    var per = STATO.sdPer, tutti = s.gestione.tutti, x = per.k ? tutti.filter(function (e) { return e.k === per.k; })[0] : null;
+    var voti = {}; (s.gestione.voti || []).forEach(function (v) { voti[v.k] = v; });
+    return x ? sdPerVoto(s, x, voti[x.k] || null) : sdPerElenco(s, tutti, voti);
+  }
+  function sdPerElenco(s, tutti, voti) {
+    var box = el('div', { 'data-perfam': 'elenco' }), m = sdModello(s), solo = m && m.modo === 'bottoni';
+    box.appendChild(sdIndietro('Azioni', function () { sdPerIndietro(s); }));
+    box.appendChild(el('h2', { classe: 'sd-titolo', testo: 'Vota per una famiglia' }));
+    box.appendChild(el('p', { classe: 'sd-per-sotto', testo: s.titolo }));
+    tutti.slice().sort(function (a, b) { return (a.votato ? 1 : 0) - (b.votato ? 1 : 0) || String(a.nome).localeCompare(String(b.nome), 'it'); }).forEach(function (e) {
+      var v = voti[e.k], r = solo && v ? ['si', 'forse', 'no'].filter(function (z) { return v.voto.indexOf(z) >= 0; })[0] : '';
+      var resto = v ? sdVotoTesto(s, r ? v.voto.filter(function (z) { return z !== r; }) : v.voto) : '';
+      var sotto = [e.docente ? 'maestra' : '', v ? (v.mano ? 'segnato a mano' : String(v.da || '').replace(/^(Mamma|Papà)/, function (z) { return z.toLowerCase(); })) : '', resto].filter(Boolean).join(' · ');
+      box.appendChild(el('button', { type: 'button', classe: 'sd-per-riga', 'data-k': e.k, 'aria-label': 'Il voto di ' + e.nome, onclick: function () { sdPerApri(s, e.k, 'azioni'); } }, [
+        el('span', { classe: 'tx' }, [el('b', { testo: e.nome }), sotto ? el('small', { testo: sotto }) : null]),
+        el('span', { classe: 'sd-pill ' + (!e.votato ? 'rosso' : r || ''), testo: !e.votato ? 'Non ha votato' : r ? SD_TXT[r] : 'Ha votato' }),
+        el('span', { classe: 'mt' }, [sdSvg('matita')])]));
+    });
+    return box;
+  }
+  function sdPerVoto(s, x, v) {
+    var per = STATO.sdPer, box = el('div', { 'data-perfam': x.k });
+    if (per.sel === null) per.sel = v ? v.voto.slice() : [];
+    // il sondaggio come lo vede quella famiglia: il suo voto, le sue proposte, niente commenti nascosti
+    var s2 = Object.assign({}, s, { stato: 'aperto', cambia: true, puoVotare: true, io: { k: x.k, nome: x.nome, docente: x.docente }, mioModifica: null,
+      mio: x.votato ? { voto: v ? v.voto : null, da: v ? v.da : '', quando: v ? v.quando : '', mano: !!(v && v.mano) } : null });
+    if (Array.isArray(s.proposte)) s2.proposte = s.proposte.filter(function (p) { return p.ok || (p.da && p.da === x.nome); }).map(function (p) { return Object.assign({}, p, { mia: false, puoTogliere: false }); });
+    if (Array.isArray(s.commenti)) s2.commenti = s.commenti.filter(function (c) { return !c.nascosto; }).map(function (c) { return Object.assign({}, c, { mio: !!c.nome && c.nome === x.nome }); });
+    var conferma = !!s.continua && !!v && !(new Date(v.quando) > new Date(s.pubblicato));
+    box.appendChild(sdIndietro(per.da === 'manca' ? 'Chi manca' : 'Le famiglie', function () { sdPerIndietro(s); }));
+    box.appendChild(el('h2', { classe: 'sd-titolo', testo: 'Il voto di ' + x.nome }));
+    box.appendChild(el('p', { classe: 'sd-per-sotto', testo: s.titolo }));
+    var adesso = !x.votato ? 'Non ha ancora votato' : !v ? 'Ha già votato' : 'Adesso: ' + sdVotoTesto(s, v.voto) + ' · ' + (v.da || '') + ', ' + sdQuandoVoto(v.quando);
+    var testa = el('div', { classe: 'sd-gia-box', 'data-oro': 'cambio' }, [el('div', { classe: 'sd-chi gia', style: 'margin:0' }, [el('span', { classe: 'sd-av' }, [sdSvg('matita')]),
+      el('span', {}, [el('b', { testo: 'Stai votando per ' + x.nome }), el('small', { testo: adesso + (s.stato === 'chiuso' ? ' · Sondaggio chiuso: cambia anche il risultato.' : '') })])])]);
+    // la nota, facoltativa, con due scelte pronte
+    var campo = el('input', { classe: 'sd-in', type: 'text', maxlength: '120', placeholder: 'Scrivi qui (se vuoi)', 'aria-label': 'Nota', 'data-campo': 'perNota' });
+    campo.value = per.nota || '';
+    var PRONTE = [['Richiesta del genitore', (x.votato ? 'Cambiato' : 'Inserito') + ' su richiesta ' + (x.docente ? 'della maestra' : 'del genitore')], ['Errore di voto', 'Corretto un errore di voto']];
+    if (x.docente) PRONTE[0][0] = 'Richiesta della maestra';
+    var scelte = el('div', { classe: 'scelte' }), accendi = function () { Array.prototype.forEach.call(scelte.children, function (b, i) { var on = campo.value === PRONTE[i][1]; b.className = on ? 'on' : ''; b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); };
+    PRONTE.forEach(function (t) { scelte.appendChild(el('button', { type: 'button', testo: t[0], onclick: function () { campo.value = campo.value === t[1] ? '' : t[1]; per.nota = campo.value; accendi(); } })); });
+    campo.addEventListener('input', function () { per.nota = campo.value; accendi(); });
+    accendi();
+    var nota = el('div', { classe: 'sd-card sd-per-nota' }, [el('b', {}, ['Nota ', el('span', { testo: '(se vuoi)' })]), scelte, campo,
+      el('small', { testo: s.livello === 'pubblico' ? 'La vedono tutti (sondaggio pubblico)' : STATO.sdVice || sdVice() ? 'La vedono solo le rappresentanti' : 'La vedi solo tu' })]);
+    var manda = function (voto, bottone, f) {
+      sdAzione('sondaggioSegna', { id: s.id, chi: x.k, voto: voto, nota: per.nota || '' }, bottone, function () {
+        if (f) f.chiudi();
+        toast(voto.length ? '✓ Voto di ' + x.nome + ' salvato' : 'Voto di ' + x.nome + ' ritirato');
+        if (per.da === 'manca') { STATO.sdPer = null; STATO.sdTab = 'manca'; } else STATO.sdPer = { id: s.id, k: null, da: 'azioni', sel: null, nota: '' };
+        window.scrollTo(0, 0);
+      }).catch(function () {});
+    };
+    var ritira = x.votato ? el('button', { type: 'button', classe: 'sd-btn ritira', style: 'margin-top:8px', 'data-azione': 'ritira-voto', disabled: VISTA.attiva ? 'disabled' : null, testo: 'Ritira il voto', onclick: function () {
+      sdChiedi('Ritirare il voto di ' + x.nome + '?', 'Sì, ritira il voto', function (b, f) { manda([], b, f); }); } }) : null;
+    box.appendChild(sdVoto(s2, {
+      sel: function () { return per.sel || []; }, setSel: function (y) { per.sel = y; }, senzaManca: true, spento: !!VISTA.attiva,
+      per: { testa: testa, nota: nota, ritira: ritira, stato: function (sl, ok) {
+        if (!ok) return { t: 'Salva il voto di ' + x.nome, cls: 'sd-btn spento', dis: true };
+        if (v && sdUguali(sl, v.voto)) return conferma ? { t: 'Conferma il voto di ' + x.nome, cls: 'sd-btn', dis: false } : { t: 'Nessuna modifica', cls: 'sd-btn spento', dis: true };
+        return { t: 'Salva il voto di ' + x.nome, cls: 'sd-btn', dis: false }; } },
+      proponi: s.stato !== 'aperto' ? null : function (y, bottone) {     // come il genitore, a nome di quella famiglia
+        var url = y.fotoUrl; delete y.fotoUrl;
+        return sdAzione('sondaggioProponi', Object.assign({ id: s.id, chi: x.k }, y), bottone, function (r) {
+          if (r.foto && url) STATO.sdFotoLocali[r.foto] = url;
+          var m = sdModello(s2);
+          if (r.proposta && m && m.modo !== 'perData' && m.modo !== 'punti') per.sel = sdTocca(m, per.sel || [], r.proposta);
+          toast('✓ Proposta aggiunta per ' + x.nome);
+        });
+      },
+      invia: function (voto, bottone) { manda(voto, bottone, null); }
+    }));
+    return box;
+  }
+  /** v13.16: la traccia. admin: tutte, con «−» per rimettere il voto di prima; famiglie: quelle valide (pubblici), dentro «Tutti insieme». */
+  function sdModifiche(s, admin) {
+    var l = Array.isArray(s.modifiche) ? s.modifiche : [];
+    if (!l.length) return null;
+    var firme = {}; l.forEach(function (m) { firme[m.da] = 1; });
+    var box = el('div', { classe: 'sd-card sd-mod', 'data-traccia': String(l.length) }, [el('b', { testo: Object.keys(firme).length === 1 ? 'Modifiche fatte da ' + l[0].da : 'Modifiche delle rappresentanti' })]);
+    l.slice().reverse().forEach(function (m) {
+      var tit;
+      if (m.tipo === 'confermato') tit = [m.nome + ': confermato ' + sdVotoTesto(s, m.dopo)];
+      else tit = [m.nome + ': ', el('i', { testo: m.tipo === 'inserito' ? 'non aveva votato' : sdVotoTesto(s, m.prima) || 'voto di prima' }), ' → ' + (m.tipo === 'ritirato' ? 'voto ritirato' : sdVotoTesto(s, m.dopo) || 'voto nuovo')];
+      box.appendChild(el('div', { classe: 'sd-mod-riga', 'data-modifica': m.id }, [
+        el('span', {}, [el('b', {}, tit), m.nota ? el('em', { testo: '«' + m.nota + '»' }) : null,
+          el('small', { testo: m.da + ' · ' + sdQuandoVoto(m.quando) + (m.chiuso ? ' · corretto dopo la chiusura' : '') + (m.vale ? '' : ' · poi il voto è cambiato ancora') })]),
+        admin && m.annulla ? el('button', { type: 'button', classe: 'sd-meno', 'aria-label': 'Annulla la modifica di ' + m.nome, testo: '−', onclick: function () {
+          sdChiedi('Rimettere il voto di prima di ' + m.nome + '? ' + (m.tipo === 'inserito' ? 'Torna tra chi non ha votato.' : 'Era: ' + (sdVotoTesto(s, m.prima) || 'il voto di prima') + '.'), 'Rimetti il voto di prima', function (b, f) {
+            sdAzione('sondaggioSegna', { id: s.id, annulla: m.id }, b, function () { f.chiudi(); toast('Rimesso il voto di prima di ' + m.nome); }).catch(function () {}); }); } }) : null]));
+    });
+    return box;
+  }
+  /** v13.16: per la famiglia: «Rossana ha cambiato il voto di Luca» · quando · era No. */
+  function sdModTitolo(s, m) { return m.da + ' ha ' + m.tipo + ' il voto di ' + (s.io ? s.io.nome : ''); }
+  function sdModSotto(s, m) { var era = m.prima && m.prima.length && m.tipo !== 'confermato' ? sdVotoTesto(s, m.prima) : ''; return sdQuandoVoto(m.quando) + (era ? ' · era ' + era : '') + (m.chiuso ? ' · corretto dopo la chiusura' : ''); }
+  function sdModMia(s) {
+    var m = s.mioModifica; if (!m) return null;
+    return el('div', { classe: 'sd-gia-box', 'data-mia-modifica': m.tipo }, [el('div', { classe: 'sd-chi gia', style: m.nota ? null : 'margin:0' }, [el('span', { classe: 'sd-av' }, [sdSvg('matita')]),
+      el('span', {}, [el('b', { testo: sdModTitolo(s, m) }), el('small', { testo: sdModSotto(s, m) })])]), m.nota ? el('p', { classe: 'sd-mia-nota', style: 'margin:0', testo: '«' + m.nota + '»' }) : null]);
+  }
   /** Voto segnato a mano per chi risponde in chat o a voce. */
   function sdSegnaMano(s, x) {
     var sel = [], f;
@@ -14730,6 +14887,7 @@
   // ---------- v12.30: «📸 Continua solo per i numeri» (script 12.16) ----------
   // Dal sondaggio chiuso (Data e ora + Quanti siete) Rossana crea una copia con la sola data fissata e i voti copiati (Mi adeguo → Sì).
   // L'originale resta com'era alla chiusura (la «fotografia»); nella copia «Tutti insieme» confronta sempre prima e adesso (e, chiusa, oggi).
+  function sdStepPer() { return versioneMaggiore(STATO.versioneScript || '', '13.16'); }   // v13.16: «Vota per una famiglia»
   function sdStep16() { return versioneMaggiore(STATO.versioneScript || '', '12.16'); }
   function sdCnData(s) {                                               // la data della copia
     var id = s.continua && s.continua.data, x = null;
@@ -14770,6 +14928,7 @@
       box.appendChild(el('div', { classe: 'sd-pills' }, [sdPillTempo(s), sdLivPill(s)]));
       box.appendChild(sdCnDataCard(d));
     }
+    var mmP = sdModMia(s); if (mmP) box.appendChild(mmP);               // v13.16
     var vieni = function () { STATO.sdCambia = s.id; STATO.sdSel = STATO.sdSel || {}; STATO.sdSel[s.id] = [id + ':si']; vaiA('sondaggi', true); window.scrollTo(0, 0); };
     var off = VISTA.attiva ? ' vista-off' : '';
     if (caso === 'confermato') {
@@ -15008,6 +15167,7 @@
       }
       corpo.appendChild(el('div', { classe: 'sd-ti-leg' }, [el('span', {}, [el('b', { classe: 'c-piu', testo: 'verde' }), ' = in più rispetto alla colonna prima']),
         el('span', {}, [el('b', { classe: 'c-meno', testo: 'rosso' }), ' = in meno']), el('span', { testo: '– = non viene' })]));
+      if (!o.admin) { var mdC = sdModifiche(s, false); if (mdC) corpo.appendChild(mdC); }   // v13.16
       corpo.appendChild(el('p', { classe: 'sd-ti-nota', style: 'font-weight:500;font-size:12px', testo: chiuso ? 'Le colonne 📸 non cambiano mai. OGGI comprende i cambi segnati da Rossana dopo la chiusura.' : 'La colonna 📸 non cambia mai: è com’era alla chiusura del sondaggio di prima (Mi adeguo compreso).' }));
       holder.appendChild(corpo);
     }
@@ -15018,6 +15178,7 @@
     var az = [];
     var bt = function (svg, testo, fai, rosso) { return el('button', { type: 'button', classe: rosso ? 'rosso' : '', 'data-azione': testo, onclick: fai }, [sdSvg(svg), testo]); };
     var cont = null;
+    if (sdPuoPer(s)) az.push(bt('perFamiglia', 'Vota per una famiglia', function () { sdPerApri(s, null, 'azioni'); }));   // v13.16
     if (s.stato === 'chiuso' && s.puoContinuare && sdStep16()) cont = el('div', { classe: 'sd-cn-az' }, [
       el('button', { type: 'button', classe: 'sd-btn', 'data-azione': 'continua', testo: '📸 Continua solo per i numeri', onclick: function () { sdFoglioContinua(s); } }),
       el('small', { testo: 'Questo resta com’è: si crea un sondaggio nuovo con la data scelta e i voti di adesso.' })]);   // v12.30
