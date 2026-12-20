@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- pagina 13.29 · 20 dicembre 2026 (Rossana): PRESEPE VILLE e GIOCHI DI SOCIETÀ nell'app vera (presepe.html, sala.html; script 13.29 con i file Presepe e Sala); immagini in cartelle. Uguale alla 13.28 BETA, senza la sezione tolta. -->
+<!-- pagina 13.30 · 20 dicembre 2026 sera (Rossana): INVITI ai tavoli dei Giochi di società in tutta l'app, mai durante una partita (script 13.30: Codice e Sala). Prima 13.29.1: Arcade. Prima 13.29: PRESEPE VILLE e GIOCHI DI SOCIETÀ nell'app vera (presepe.html, sala.html; script 13.29 con i file Presepe e Sala); immagini in cartelle. Uguale alla 13.28 BETA, senza la sezione tolta. -->
 <!-- pagina 13.27 BETA · 20 dicembre 2026 (Rossana): LINK NEGLI AVVISI, gli indirizzi scritti nel testo si toccano (Home e avviso aperto); quelli dell'app aprono la pagina giusta senza uscire; su WhatsApp resta l'indirizzo intero. Script invariato (13.25). -->
 <!-- pagina 13.26 BETA · 20 dicembre 2026 (Rossana): IMMAGINI IN CARTELLE (img/sezioni, img/libri, img/materie, giochi, video), nessun'altra modifica; script invariato (13.25). -->
 <!-- pagina 13.17 · 15 dicembre 2026 (Rossana, stessa tela, schermate 7–9): SONDAGGI, «Risultati su WhatsApp» per la classe o per la maestra, con i nomi sotto ogni risposta (solo nei pubblici; negli altri solo i numeri); «Cambia le parole» per il messaggio alla maestra, ricordate sul telefono per quel sondaggio. «Mostra tutti insieme» → «Mostra risultati», pillola d'oro con il lampo quando si arriva a vederla. Solo pagina: lo script resta il 13.16. -->
@@ -3488,6 +3488,17 @@ body .pv-gioco .fs-grande{color:#4a2c00}
 .pv-class{width:min(340px,100%)}
 .pv-vinte{font-size:24px;text-align:center}
 .pv-tutto iframe{display:block;width:100%;height:100%;border:0}
+/* v13.30: invito a un tavolo, sopra a tutto (stesso disegno di sala.html). Un lampo al secondo */
+.inv-g{position:fixed;inset:0;z-index:1100;display:grid;place-items:center;padding:16px;background:#060b1fd9}
+.inv-g .ig{position:relative;box-sizing:border-box;width:100%;max-width:420px;text-align:center;border-radius:28px;padding:20px 16px 18px;color:#4a2c00;background:linear-gradient(#fff3c4,#ffd766 45%,#eeb02f);border:5px solid #fff;animation:invLampo 1s ease-in-out infinite}
+@keyframes invLampo{0%,100%{box-shadow:0 0 24px 4px #ffd76680;border-color:#fff}50%{box-shadow:0 0 80px 26px #ffd766;border-color:#e0332b}}
+.inv-g .ig-camp{font-size:58px;line-height:1}.inv-g .ig-chi{font:800 clamp(28px,9vw,38px)/1.1 Cinzel,Georgia,serif;color:#a51d18;margin:4px 0 2px;overflow-wrap:anywhere}
+.inv-g .ig-a{font-weight:800;font-size:19px}.inv-g .ig-g{font-weight:900;font-size:clamp(24px,7.4vw,32px);line-height:1.15;margin:2px 0 8px}
+.inv-g .ig-t{display:inline-block;font-weight:800;font-size:16px;background:#4a2c00;color:#ffe9a8;border-radius:999px;padding:5px 14px;margin-bottom:14px}
+.inv-g button{display:block;width:100%;font-family:inherit;cursor:pointer}
+.inv-g .si{min-height:72px;font-size:30px;font-weight:900;border-radius:22px;background:linear-gradient(#5b8cf5,#2d5fd2);color:#fff;border:2px solid #fff;box-shadow:0 6px 0 #1c418f}
+.inv-g .no{margin-top:16px;min-height:48px;font-size:17px;font-weight:800;border-radius:14px;background:#ffffff80;color:#4a2c00;border:1.5px solid #4a2c0060}
+@media (prefers-reduced-motion:reduce){.inv-g .ig{animation:none}}
 </style>
 </head>
 <body>
@@ -3966,7 +3977,7 @@ body .pv-gioco .fs-grande{color:#4a2c00}
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '13.29.1', SCRIPT_NECESSARIO = '13.29';   // v13.29.1: Arcade, il punteggio conta anche chiudendo a metà e il tuo record si vede sempre; v13.28 BETA: Mercante in Fiera (sala.html, file Sala) e icona dei Giochi di società; v13.23 BETA: correzioni del presepe e del forziere; v13.21 BETA: il forziere della 4a; v13.19 BETA: Presepe Ville   // v13.14: revisione grafica punti 5–14 (solo pagina); v13.12: giochino «Addobbiamo l'albero» con la classifica della 4a (script 13.12) e revisione grafica punti 1–4; v13.11: icone delle feste (1/1 brindisi, 6/1 re magi, 25/4 fazzoletto rosso, 1/5 garofano, 2/6 bandiera, 29/6 chiavi di San Pietro), anche nei ponti; nelle chiusure con più feste solo sul giorno della festa; v13.10: «Come vale l'orario?» (ogni giorno / tutto di seguito) con lo script 13.10, 📎 nelle fasce della Home, fasce viola senza «Niente scuola», Istituto blu navy per i docenti; v13.9: Compleanni in Gestione accessi → Classe (aggiungi, cambia data, togli), «+ Alunno» crea il compleanno, chiusure «lun 7 dic – mar 8 dic»; v13.8: appuntamenti di più giorni in una scheda sola nell'elenco; icona dei giorni senza lezione: 🎄 Immacolata, presepe a Natale, uovo dipinto a Pasqua, altrimenti la stagione (❄️ 🌸 ☀️ 🍂); v13.7: calendario (9:00–9:00, più documenti, BARBARIGO istituto grigio per le famiglie e normale per i docenti, giorni senza lezione in una fascia sola) e statistiche anche di scuola e ospiti; v13.6: le richieste che leggono si riprovano da sole quando Google le respinge (sera del 3/12); v13.4: «Firma online» (prima Moduli) e in Documenti la pillola «MODULISTICA»; v13.3: la pagina Moduli si apre subito (dati già letti, riletti intanto); v13.0: release della classe (BETA 12.47 + script 13.0 sui fogli nuovi veri); v12.47: pillole Vota / Risultati / Chi manca / Azioni nei sondaggi (Rossana e rappresentanti) e Firma / Risultati / Azioni nei moduli (Rossana), «Chiudi» blu che chiude la pagina; v12.46: circolare da tutti i Documenti, la foto non si salva; v12.44: lettura della circolare più veloce (foto rimpicciolita) e messaggio giusto quando si interrompe; v12.43: in Visualizza come → Rappresentante c'è il pulsante grigio «🗳️ Vota per …» sotto i risultati del sondaggio; v12.42: tela «Moduli: novità dal confronto» (chiude solo Rossana, PAGA al posto di Autorizzo, domanda in più, si pubblica se i fondi coprono, calendario dopo la pubblicazione); v12.41: modulo chiuso con «Da ricevere» (foglio e contanti, maestra principale e Rossana) e quote dal fondo cassa a mano fino a «Ho pagato la scuola»; v12.40: situazione del modulo con l'elenco degli alunni chiuso in fondo («Mostra tutti gli alunni»); v12.39: correzioni di Rossana del 28/11 sera (moduli, contabilità, classe); v12.38: Classe in Gestione accessi (alunni anche a metà anno, chi esce, persone, insegnanti), operazioni salvate nelle caselle, Da versare che aggiorna le richieste, pulsanti a pillola, MANCA LA QUOTA; v12.37: moduli come i sondaggi (bozze, cartaceo, Resetta, situazione a tre colonne, sollecito), matita e «Elimina» con «Sei sicura?» in contabilità; v12.32: scene più grandi accanto al titolo; v12.31: ogni pagina con l'illustrazione della Home accanto al titolo; v12.30: sondaggi, «📸 Continua solo per i numeri» (copia con i voti, «Vuoi partecipare?», Tutti insieme a confronto, cambi dopo la chiusura; script 12.16); v12.29: in «Tutti insieme» i totali in alto, poi la distinta; v12.28: «Tutti insieme» dei sondaggi contato a parte nelle statistiche (script 12.15); v12.27: nei sondaggi le date in ordine di giorno e ora (anche le proposte delle famiglie); v12.26: «Tutti insieme» in fondo ai risultati dei sondaggi; v12.21: apertura istantanea (copia dell'ultimo avvio sul telefono); v12.20: accesso più veloce (l'accesso si conta a parte, segnaAccesso); v12.19: Home più veloce (sondaggi in parallelo, dati e illustrazioni insieme all'accesso); v12.18: chi ha già votato vede sempre i risultati (tutti i sondaggi), «Comunicazioni & Moduli» → «Documenti» nelle statistiche; v12.17: statistiche di uso (In breve, pillole Visite / Famiglie, dettaglio del genitore; Sondaggi contato una volta per visita); v12.16: matrice in una sola schermata, Mi adeguo; v12.15: classifica e chi manca su WhatsApp; v12.14: profilo Rappresentante che gestisce i sondaggi, Visualizza come → Rappresentante (script 12.10); v12.13: chi ha già votato vede subito i risultati; v12.12: Flipper della festa, gioco del compleanno di Francesco Lotti; v12.11: Torta golosa, gioco del compleanno di Ludovica; v12.10: numero rosso di Documenti e Sondaggi dentro il riquadro, in alto a destra; v12.9: sondaggi per la maestra principale, foto nelle proposte, numero rosso dei sondaggi da votare; v12.8: Classe e ricevute nascosta al profilo docente; v12.7: avvisi dei colloqui tolti; v12.6: Esci non fa più sparire le cassette dei sondaggi; v12.5: Quanti siete per data e voto a tabella; v12.4: stelle a ogni risposta, proposte senza approvazione, orari 8–21; v12.3: bordo dorato su Avvisi, Fondo cassa e Prossimi 7 giorni; v12.2: sondaggi, step 2; v12.0: sondaggi (n. 8)                          // v11.24: in Il mio profilo, solo per Rossana
+  var VERSIONE_PAGINA = '13.30', SCRIPT_NECESSARIO = '13.30';   // v13.30: inviti ai tavoli in tutta l'app; v13.29.1: Arcade, il punteggio conta anche chiudendo a metà e il tuo record si vede sempre; v13.28 BETA: Mercante in Fiera (sala.html, file Sala) e icona dei Giochi di società; v13.23 BETA: correzioni del presepe e del forziere; v13.21 BETA: il forziere della 4a; v13.19 BETA: Presepe Ville   // v13.14: revisione grafica punti 5–14 (solo pagina); v13.12: giochino «Addobbiamo l'albero» con la classifica della 4a (script 13.12) e revisione grafica punti 1–4; v13.11: icone delle feste (1/1 brindisi, 6/1 re magi, 25/4 fazzoletto rosso, 1/5 garofano, 2/6 bandiera, 29/6 chiavi di San Pietro), anche nei ponti; nelle chiusure con più feste solo sul giorno della festa; v13.10: «Come vale l'orario?» (ogni giorno / tutto di seguito) con lo script 13.10, 📎 nelle fasce della Home, fasce viola senza «Niente scuola», Istituto blu navy per i docenti; v13.9: Compleanni in Gestione accessi → Classe (aggiungi, cambia data, togli), «+ Alunno» crea il compleanno, chiusure «lun 7 dic – mar 8 dic»; v13.8: appuntamenti di più giorni in una scheda sola nell'elenco; icona dei giorni senza lezione: 🎄 Immacolata, presepe a Natale, uovo dipinto a Pasqua, altrimenti la stagione (❄️ 🌸 ☀️ 🍂); v13.7: calendario (9:00–9:00, più documenti, BARBARIGO istituto grigio per le famiglie e normale per i docenti, giorni senza lezione in una fascia sola) e statistiche anche di scuola e ospiti; v13.6: le richieste che leggono si riprovano da sole quando Google le respinge (sera del 3/12); v13.4: «Firma online» (prima Moduli) e in Documenti la pillola «MODULISTICA»; v13.3: la pagina Moduli si apre subito (dati già letti, riletti intanto); v13.0: release della classe (BETA 12.47 + script 13.0 sui fogli nuovi veri); v12.47: pillole Vota / Risultati / Chi manca / Azioni nei sondaggi (Rossana e rappresentanti) e Firma / Risultati / Azioni nei moduli (Rossana), «Chiudi» blu che chiude la pagina; v12.46: circolare da tutti i Documenti, la foto non si salva; v12.44: lettura della circolare più veloce (foto rimpicciolita) e messaggio giusto quando si interrompe; v12.43: in Visualizza come → Rappresentante c'è il pulsante grigio «🗳️ Vota per …» sotto i risultati del sondaggio; v12.42: tela «Moduli: novità dal confronto» (chiude solo Rossana, PAGA al posto di Autorizzo, domanda in più, si pubblica se i fondi coprono, calendario dopo la pubblicazione); v12.41: modulo chiuso con «Da ricevere» (foglio e contanti, maestra principale e Rossana) e quote dal fondo cassa a mano fino a «Ho pagato la scuola»; v12.40: situazione del modulo con l'elenco degli alunni chiuso in fondo («Mostra tutti gli alunni»); v12.39: correzioni di Rossana del 28/11 sera (moduli, contabilità, classe); v12.38: Classe in Gestione accessi (alunni anche a metà anno, chi esce, persone, insegnanti), operazioni salvate nelle caselle, Da versare che aggiorna le richieste, pulsanti a pillola, MANCA LA QUOTA; v12.37: moduli come i sondaggi (bozze, cartaceo, Resetta, situazione a tre colonne, sollecito), matita e «Elimina» con «Sei sicura?» in contabilità; v12.32: scene più grandi accanto al titolo; v12.31: ogni pagina con l'illustrazione della Home accanto al titolo; v12.30: sondaggi, «📸 Continua solo per i numeri» (copia con i voti, «Vuoi partecipare?», Tutti insieme a confronto, cambi dopo la chiusura; script 12.16); v12.29: in «Tutti insieme» i totali in alto, poi la distinta; v12.28: «Tutti insieme» dei sondaggi contato a parte nelle statistiche (script 12.15); v12.27: nei sondaggi le date in ordine di giorno e ora (anche le proposte delle famiglie); v12.26: «Tutti insieme» in fondo ai risultati dei sondaggi; v12.21: apertura istantanea (copia dell'ultimo avvio sul telefono); v12.20: accesso più veloce (l'accesso si conta a parte, segnaAccesso); v12.19: Home più veloce (sondaggi in parallelo, dati e illustrazioni insieme all'accesso); v12.18: chi ha già votato vede sempre i risultati (tutti i sondaggi), «Comunicazioni & Moduli» → «Documenti» nelle statistiche; v12.17: statistiche di uso (In breve, pillole Visite / Famiglie, dettaglio del genitore; Sondaggi contato una volta per visita); v12.16: matrice in una sola schermata, Mi adeguo; v12.15: classifica e chi manca su WhatsApp; v12.14: profilo Rappresentante che gestisce i sondaggi, Visualizza come → Rappresentante (script 12.10); v12.13: chi ha già votato vede subito i risultati; v12.12: Flipper della festa, gioco del compleanno di Francesco Lotti; v12.11: Torta golosa, gioco del compleanno di Ludovica; v12.10: numero rosso di Documenti e Sondaggi dentro il riquadro, in alto a destra; v12.9: sondaggi per la maestra principale, foto nelle proposte, numero rosso dei sondaggi da votare; v12.8: Classe e ricevute nascosta al profilo docente; v12.7: avvisi dei colloqui tolti; v12.6: Esci non fa più sparire le cassette dei sondaggi; v12.5: Quanti siete per data e voto a tabella; v12.4: stelle a ogni risposta, proposte senza approvazione, orari 8–21; v12.3: bordo dorato su Avvisi, Fondo cassa e Prossimi 7 giorni; v12.2: sondaggi, step 2; v12.0: sondaggi (n. 8)                          // v11.24: in Il mio profilo, solo per Rossana
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -4249,11 +4260,12 @@ body .pv-gioco .fs-grande{color:#4a2c00}
   function controllaNovita() {
     if (!STATO.sessione || STATO.novitaNo || STATO.novitaInCorso || STATO.ricaricando || STATO.colloquiInVolo || STATO.novita === undefined) return;
     if (document.visibilityState !== 'visible') return;
-    if (PRESEPE.box) return;                                             // v13.18: con il presepe aperto niente domanda ogni 10 secondi
+    if (PRESEPE.box) { invitiNelPresepe(); return; }                     // v13.18: con il presepe aperto niente rilettura; v13.30: solo gli inviti
     STATO.novitaInCorso = true;
     var prima = STATO.novita;
     chiama('novita').then(function (r) {
       STATO.novitaInCorso = false;
+      invitiArrivati(r);
       if (r && r.n !== undefined && String(r.n) !== String(prima) && String(STATO.novita) === String(prima)) ricarica();
     }, function (e) {
       STATO.novitaInCorso = false;
@@ -9839,6 +9851,59 @@ body .pv-gioco .fs-grande{color:#4a2c00}
     gioca: function (quale, g, fine) { apriGiocoPresepe(quale, g, fine); },
     chiudi: function () { chiudiPresepe(); }
   };
+  // ---------- v13.30: INVITI AI TAVOLI IN TUTTA L'APP (Rossana 20/12, 18:02 e 18:43) ----------
+  // Arrivano con la risposta a «novita». Dentro i Giochi di società ci pensa sala.html. Durante un giochino niente: l'invito grande esce alla fine
+  // e intanto lo script sa che «sta finendo una partita» (5 minuti invece di 2). Niente anche mentre si scrive.
+  var INVITI = { l: [], tolti: {}, detti: {}, tenuti: {}, box: null, firma: '', t: 0 };
+  var INVITI_GIOCHI = { tombola: 'Tombola', mercante: 'Mercante in Fiera', sette: 'Sette e mezzo' };
+  function nellaSala() { try { return !!PRESEPE.box && /sala\.html/.test(PRESEPE.q.contentWindow.location.pathname); } catch (e) { return false; } }
+  function staGiocando() { var b = SORPRESA && SORPRESA.box; if (!b || !b.isConnected) return false; return !Array.prototype.some.call(b.querySelectorAll(b.classList.contains('pv-albero') ? '.ab-fine' : '.fs-esito'), function (x) { return x.offsetParent; }); }   // giochino aperto e punteggio finale non ancora sullo schermo
+  function staScrivendo() { var a = document.activeElement; return !!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)); }
+  function invitiArrivati(r) {
+    if (!r || VISTA.attiva || !presepeAttivo()) { INVITI.l = []; return; }
+    INVITI.l = (Array.isArray(r.inv) ? r.inv : []).map(function (x) { x.fino = Date.now() + x.resta; return x; });
+    mostraInviti();
+  }
+  function invitiNelPresepe() {                                            // con il presepe aperto: una domanda ogni 15 secondi, solo per gli inviti
+    if (nellaSala() || INVITI.chiede || Date.now() - INVITI.t < 14000) return;
+    INVITI.t = Date.now(); INVITI.chiede = true;
+    chiama('novita').then(function (r) { INVITI.chiede = false; invitiArrivati(r); }, function () { INVITI.chiede = false; });
+  }
+  function chiudiInvito() { if (INVITI.box) INVITI.box.remove(); INVITI.box = null; INVITI.firma = ''; }
+  function mostraInviti() {
+    if (!STATO.sessione || nellaSala()) { chiudiInvito(); INVITI.l = []; INVITI.tenuti = {}; return; }
+    var vivi = INVITI.l.filter(function (x) { return !INVITI.tolti[x.t + x.chiave] && x.fino - Date.now() > 1000; }), gioca = staGiocando();
+    if (gioca) vivi.forEach(function (x) {
+      var k = x.t + x.chiave; INVITI.tenuti[k] = x.da + ' ti aveva invitato a ' + INVITI_GIOCHI[x.g];
+      if (!INVITI.detti[k] && !x.occ) { INVITI.detti[k] = 1; chiama('sala', { op: 'finisco', t: x.t, chiave: x.chiave }).then(function () { x.fino += 180000; }, function () {}); }
+    });
+    else Object.keys(INVITI.tenuti).forEach(function (k) { if (!vivi.some(function (x) { return x.t + x.chiave === k; })) toast(INVITI.tenuti[k]); delete INVITI.tenuti[k]; });
+    var x = !gioca && !staScrivendo() ? vivi[0] : null;
+    if (!x) { chiudiInvito(); return; }
+    var firma = x.t + x.chiave + x.s;
+    if (INVITI.firma !== firma) {
+      var nuovo = INVITI.firma.indexOf(x.t + x.chiave) !== 0; chiudiInvito(); INVITI.firma = firma;
+      if (nuovo) try { navigator.vibrate && navigator.vibrate([250, 120, 250, 120, 250]); } catch (e) {}
+      var orologio = el('span', { classe: 'ig-ora' });
+      INVITI.box = el('div', { classe: 'inv-g', role: 'alertdialog', 'aria-label': 'Invito a un tavolo' }, [el('div', { classe: 'ig' }, [
+        el('div', { classe: 'ig-camp', 'aria-hidden': 'true', testo: '🔔' }), el('div', { classe: 'ig-chi', testo: x.da + (x.l ? ' (' + x.l + ')' : '') }),
+        el('div', { classe: 'ig-a', testo: 'invita ' + x.per + ' a giocare a' }), el('div', { classe: 'ig-g', testo: INVITI_GIOCHI[x.g] || '' }),
+        el('div', { classe: 'ig-t' }, [el('span', { testo: x.s + ' su ' + x.n + ' · ⏱ ' }), orologio]),
+        el('button', { type: 'button', classe: 'si', testo: 'Entra!', onclick: function () { INVITI.tolti[x.t + x.chiave] = 1; chiudiInvito(); entraDaInvito(x); } }),
+        el('button', { type: 'button', classe: 'no', testo: 'No, grazie', onclick: function () { INVITI.tolti[x.t + x.chiave] = 1; chiudiInvito(); chiama('sala', { op: 'no', t: x.t, chiave: x.chiave }).catch(function () {}); } })])]);
+      document.body.appendChild(INVITI.box);
+    }
+    var s = Math.max(0, Math.ceil((x.fino - Date.now()) / 1000));
+    INVITI.box.querySelector('.ig-ora').textContent = Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2);
+  }
+  function entraDaInvito(x) {
+    scrivi('app4a_pv_chi', x.chiave); scrivi('app4a_pv_siedi', x.t);
+    chiudiSorpresa();
+    if (!PRESEPE.box) { apriPresepe('sala.html'); return; }
+    try { if (PRESEPE.q.contentWindow.PRESEPE_ESCI) PRESEPE.q.contentWindow.PRESEPE_ESCI(); } catch (e) {}
+    PRESEPE.q.contentWindow.location.replace('sala.html?v=' + VERSIONE_PAGINA);
+  }
+  setInterval(function () { if (INVITI.l.length || INVITI.box || Object.keys(INVITI.tenuti).length) mostraInviti(); }, 1000);
   function schedaPresepe() {
     var b = el('button', { type: 'button', classe: 'pv-home', 'aria-label': 'Presepe Ville: gioca', onclick: function () { apriPresepe(); } });
     var st = '', r = 7; function caso() { r = (r * 16807) % 2147483647; return r / 2147483647; }
@@ -9851,9 +9916,9 @@ body .pv-gioco .fs-grande{color:#4a2c00}
     setTimeout(function () { if (STATO.sessione && PRESEPE_CODA.quanti()) PRESEPE_CODA.parti(); }, 1500 + Math.random() * 4000);   // risultati rimasti nel telefono
     return b;
   }
-  function apriPresepe() {
+  function apriPresepe(quale) {                                            // v13.30: 'sala.html' da un invito
     if (PRESEPE.box) return;
-    var q = el('iframe', { src: 'presepe.html?v=' + VERSIONE_PAGINA, title: 'Presepe Ville', allow: 'autoplay' });
+    var q = el('iframe', { src: (quale || 'presepe.html') + '?v=' + VERSIONE_PAGINA, title: 'Presepe Ville', allow: 'autoplay' });
     var box = el('div', { classe: 'pv-tutto', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Presepe Ville' }, [q]);
     function indietro() { if (!(history.state && history.state.presepe === PRESEPE.segno)) chiudiPresepe(true); }   // un giochino chiuso con «indietro» torna al presepe
     PRESEPE.box = box; PRESEPE.q = q; PRESEPE.indietro = indietro;
