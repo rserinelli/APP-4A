@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Presepe Ville</title>
 <meta name="robots" content="noindex">
-<!-- v13.32, 21/12/2026: tre melodie per le zampogne in ordine casuale (Joy to the World, O Come All Ye Faithful). Prima v13.31, 20/12/2026 notte: LE POSADAS (locanda al 21/12, Maria e Giuseppe bussano fino al 23/12 e poi aspettano alla grotta); pozzo al 30/12, pescatore al 28/12, falegname al 29/12. Prima v13.29 (uguale alla 13.23 BETA), 20/12/2026: correzioni di Rossana (profili veloci, Re Magi, luci del paese, stelle cadenti, forziere). 13.21: il forziere della 4a. Si apre dall'app (index.html) e usa il suo login: da solo non mostra dati. -->
+<!-- v13.33, 21/12/2026: la cometa in viaggio verso la grotta dal 18 al 24/12 (proposta A di Rossana). Prima v13.32, 21/12/2026: tre melodie per le zampogne in ordine casuale (Joy to the World, O Come All Ye Faithful). Prima v13.31, 20/12/2026 notte: LE POSADAS (locanda al 21/12, Maria e Giuseppe bussano fino al 23/12 e poi aspettano alla grotta); pozzo al 30/12, pescatore al 28/12, falegname al 29/12. Prima v13.29 (uguale alla 13.23 BETA), 20/12/2026: correzioni di Rossana (profili veloci, Re Magi, luci del paese, stelle cadenti, forziere). 13.21: il forziere della 4a. Si apre dall'app (index.html) e usa il suo login: da solo non mostra dati. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Italianno&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -467,6 +467,8 @@ const DEFS = `<defs>
 <linearGradient id="gRaggio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c0" stop-opacity=".75"/><stop offset=".6" stop-color="#ffd76a" stop-opacity=".25"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></linearGradient>
 <linearGradient id="gRaggio2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d0" stop-opacity=".7"/><stop offset=".5" stop-color="#ffe08a" stop-opacity=".28"/><stop offset="1" stop-color="#ffd76a" stop-opacity=".26"/></linearGradient>
 <linearGradient id="gCoda" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff6d0" stop-opacity=".95"/><stop offset="1" stop-color="#f2cf63" stop-opacity="0"/></linearGradient>
+<linearGradient id="gCodaC" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ffe7a0" stop-opacity=".9"/><stop offset=".45" stop-color="#e8c46a" stop-opacity=".5"/><stop offset="1" stop-color="#e8c46a" stop-opacity="0"/></linearGradient>
+<linearGradient id="gCodaC2" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fffaf0"/><stop offset=".5" stop-color="#fff4d6" stop-opacity=".55"/><stop offset="1" stop-color="#fff4d6" stop-opacity="0"/></linearGradient>
 <linearGradient id="gScia" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#fffbe6"/><stop offset=".25" stop-color="#ffe7a0" stop-opacity=".8"/><stop offset="1" stop-color="#f2cf63" stop-opacity="0"/></linearGradient>
 <linearGradient id="gMonti" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55508e"/><stop offset="1" stop-color="#3d3a72"/></linearGradient>
 <linearGradient id="gFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8c6f74"/><stop offset="1" stop-color="#6a5468"/></linearGradient>
@@ -649,8 +651,20 @@ function base(progCielo) {
   if (progCielo != null) { const n = Math.round(ORO.length * progCielo); s += ORO.slice(0, n).map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="12" fill="url(#gAlone)" opacity=".75"/>` + stella8(x, y, 14, 'url(#gStella)')).join(''); }
   return s;
 }
+/* 13.33 (Rossana 21/12, 00:08–00:10): prima del 25 la cometa è in viaggio verso la grotta, ogni giorno più vicina, più grande e più luminosa.
+   Fino al 21/12 lontanissima; 22, 23, 24 sempre più avanti; dal 25, finché non si mette Gesù, aspetta appena prima della grotta.
+   La coda resta sempre indietro (a sinistra), come nell'icona del 6/1. Messo Gesù, diventa la stella a otto punte di sempre. */
+const TAPPE_COMETA = [[345, 58, .5, .55, .55], [450, 50, .64, .7, .7], [552, 56, .8, .86, .86], [636, 70, 1, 1, 1.05], [676, 78, 1.05, 1, 1.1]];
+function cometaInViaggio(g) {
+  const [x, y, k, o, c] = TAPPE_COMETA[Math.max(0, Math.min(4, g - 3))];
+  return `<g transform="translate(${x} ${y}) rotate(8) scale(${k})" opacity="${o}"><g transform="scale(${c} 1)">`
+    + `<path d="M0 -8 Q-112 -26 -272 -42 Q-128 -3 0 8Z" fill="url(#gCodaC)" opacity=".55" class="tremola"/>`
+    + `<path d="M0 -5 Q-88 -11 -200 -14 Q-88 3 0 5Z" fill="url(#gCodaC2)" opacity=".85"/>`
+    + `<path d="M0 -5 Q-72 -35 -160 -61 Q-61 -14 0 2Z" fill="#a9c8f0" opacity=".2" class="tremola" style="animation-direction:reverse"/>`
+    + `</g><circle r="30" fill="url(#gAlone)" opacity=".55" class="pulsa"/><circle r="11" fill="#ffe9a8" opacity=".55"/><circle r="6" fill="#fffaf0"/></g>`;
+}
 function cometa(accesa) {
-  if (!accesa) return `<circle cx="705" cy="84" r="22" fill="url(#gAlone)" opacity=".4"/>` + stella8(705, 84, 22, '#d9d2b8');
+  if (!accesa) return cometaInViaggio(st.giorno);
   return `<g><circle cx="705" cy="84" r="90" fill="url(#gCometa)" class="pulsa"/>${stella8(705, 84, 62, 'url(#gStella)')}<circle cx="705" cy="84" r="6" fill="#fff"/></g>`;
 }
 const fMonti = x => 262 + 30 * Math.sin(x / 230 + 2) - 22 * Math.abs(Math.sin(x / 120));
