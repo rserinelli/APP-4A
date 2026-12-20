@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Presepe Ville · Giochi di società</title>
-<!-- SALA DEI GIOCHI, versione 13.29 (20 dicembre 2026: MERCANTE IN FIERA; Tombola, i premi sopra le cartelle. Prima 13.26: le due carte sulla tovaglia del Sette e mezzo non più tagliate storte; immagini in giochi/. Prima 13.25: tutte le cartelle che vuoi, carte in un file solo, giocatori finti per la prova): tavoli, Tombola, Mercante in Fiera, Sette e mezzo. Si apre dall'app, dentro Presepe Ville. -->
+<!-- SALA DEI GIOCHI, versione 13.30 (INVITI grandi e lampeggianti. Prima 13.29, 20 dicembre 2026: MERCANTE IN FIERA; Tombola, i premi sopra le cartelle. Prima 13.26: le due carte sulla tovaglia del Sette e mezzo non più tagliate storte; immagini in giochi/. Prima 13.25: tutte le cartelle che vuoi, carte in un file solo, giocatori finti per la prova): tavoli, Tombola, Mercante in Fiera, Sette e mezzo. Si apre dall'app, dentro Presepe Ville. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -245,6 +245,21 @@ body:has(.gioco) .finto{display:none}   /* al tavolo la riga dell'anteprima non 
 .tb .tabd{background:#0d3a1fa0;margin-top:8px}
 .tb .tab div{border-radius:50%}.tb .tab div.on{font:900 clamp(13px,3.9vw,20px)/1 'Times New Roman',Tinos,'Liberation Serif',serif;letter-spacing:-.04em;color:#c01f1c;background:radial-gradient(circle closest-side,transparent 0 78%,#c9231f 80% 91%,transparent 93%),radial-gradient(circle at 38% 30%,#fff6d6,#f6e0a4 62%,#e9c97f);box-shadow:0 2px 0 #b98638}
 .tb .comandi{padding-top:6px}
+/* inviti 13.30 (Rossana 20/12, 18:02): grandi e lampeggianti, sopra a tutto. Un lampo al secondo (mai più di 3: dà fastidio agli occhi) */
+#invitoBig{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:#060b1fd9}
+#invitoBig[hidden]{display:none}
+.ig{position:relative;width:100%;max-width:420px;text-align:center;border-radius:28px;padding:20px 16px 18px;color:#4a2c00;background:linear-gradient(#fff3c4,#ffd766 45%,#eeb02f);border:5px solid #fff;animation:igEntra .45s cubic-bezier(.2,1.5,.4,1),igLampo 1s ease-in-out .45s infinite}
+@keyframes igEntra{from{transform:scale(.5);opacity:0}}
+@keyframes igLampo{0%,100%{box-shadow:0 0 0 0 #ffd766,0 0 24px 4px #ffd76680;border-color:#fff}50%{box-shadow:0 0 0 14px #ffd76655,0 0 80px 26px #ffd766;border-color:#e0332b;filter:brightness(1.12)}}
+.ig-camp{font-size:58px;line-height:1;display:inline-block;animation:igCamp 1s ease-in-out infinite;transform-origin:50% 10%}
+@keyframes igCamp{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
+.ig-chi{font:800 clamp(28px,9vw,38px)/1.1 Cinzel,serif;color:#a51d18;margin:4px 0 2px;overflow-wrap:anywhere}.ig-chi .rel{color:inherit;opacity:.75;font-size:.6em}
+.ig-a{font-weight:800;font-size:19px}.ig-g{font-weight:900;font-size:clamp(24px,7.4vw,32px);line-height:1.15;margin:2px 0 8px}
+.ig-t{display:inline-block;font-weight:800;font-size:16px;background:#4a2c00;color:#ffe9a8;border-radius:999px;padding:5px 14px;margin-bottom:14px}
+.ig button{display:block;width:100%}
+.ig .si{min-height:72px;font-size:30px;font-weight:900;border-radius:22px;background:linear-gradient(#5b8cf5,#2d5fd2);color:#fff;border:2px solid #fff;box-shadow:0 6px 0 #1c418f}
+.ig .no{margin-top:16px;min-height:48px;font-size:17px;font-weight:800;background:#ffffff80;color:#4a2c00;border:1.5px solid #4a2c0060}
+.ig-altri{margin-top:10px;font-weight:800;font-size:14px}
 /* attesa */
 .tb-attesa{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:14px 12px 12px;min-height:min(560px,calc(100svh - 150px))}
 .tb-ora{font-weight:800;font-size:16px}.tb-ora b{display:block;font:800 26px Cinzel,serif;margin-top:2px}
@@ -457,6 +472,23 @@ setInterval(() => {                                                         // i
 }, 2000);
 
 /* ---------- SALA ---------- */
+/* INVITO GRANDE: si vede in tutta la Sala (elenco, crea tavolo, mentre aspetto), mai durante una partita. Scade con l'invito, dopo 2 minuti. */
+const INVITATO = {}; let invitoFirma = '';
+function mostraInvito() {
+  let q = $('#invitoBig'); if (!q) { q = document.createElement('div'); q.id = 'invitoBig'; q.hidden = true; q.setAttribute('role', 'alertdialog'); q.setAttribute('aria-label', 'Invito a un tavolo'); document.body.appendChild(q); }
+  const libero = S.scr === 'sala' || S.scr === 'crea' || (S.scr === 'tavolo' && S.T && S.T.fase === 'attesa');
+  const l = libero ? S.inviti.filter(t => t.id !== S.tid && !(INVITATO[t.id] > Date.now()) && t.creato + DUE - ora() > 1000).sort((a, b) => b.creato - a.creato) : [], t = l[0];
+  if (!t) { q.hidden = true; invitoFirma = ''; return; }
+  const firma = t.id + '|' + l.length + '|' + t.sed.length;
+  if (firma !== invitoFirma) {
+    if (invitoFirma.split('|')[0] !== t.id) try { navigator.vibrate && navigator.vibrate([250, 120, 250, 120, 250]); } catch (e) {}
+    invitoFirma = firma;
+    q.innerHTML = `<div class="ig"><div class="ig-camp" aria-hidden="true">🔔</div><div class="ig-chi">${nomeC(t.pers[t.di])}</div><div class="ig-a">ti invita a giocare a</div><div class="ig-g">${NOMI[t.g]}</div><div class="ig-t">${t.sed.length} su ${t.n} · ⏱ <span id="igT"></span></div><button class="si" data-a="siedi" data-v="${t.id}">Entra!</button><button class="no" data-a="no" data-v="${t.id}">No, grazie</button>${l.length > 1 ? `<div class="ig-altri">${l.length === 2 ? 'C\'è un altro invito' : 'Ci sono altri ' + (l.length - 1) + ' inviti'}</div>` : ''}</div>`;
+  }
+  $('#igT').textContent = mmss(t.creato + DUE - ora()); q.hidden = false;
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#invitoBig button'); if (b) { INVITATO[b.dataset.v] = Date.now() + 8000; setTimeout(mostraInvito, 0); } });   // risposta data: si chiude subito; se non è andata a buon fine torna dopo 8 secondi
+setInterval(mostraInvito, 500);
 function aggiornaSala() { sala(); if (S.io) entra(true).then(() => { if (S.scr === 'sala') sala(); }, () => {}); }
 const prossimaClasse = () => { const c = S.aperti.find(t => t.classe && t.scade > ora() + 2500); return c ? c.scade : (Math.floor((ora() + 12000) / 60000) + 1) * 60000; };
 function sala() {
