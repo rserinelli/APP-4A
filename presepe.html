@@ -825,7 +825,7 @@ function righeClassifica(l) {
 function gioca(k) {
   if (suona) AUDIO.pause();
   PONTE.gioca(k, { nome: st.nome, livello: st.livello, record: st.record[k] || 0, io: st.io }, punti => {
-    st.record[k] = Math.max(st.record[k] || 0, punti); const liv = st.livello;
+    st.record[k] = Math.max(st.record[k] || 0, punti); const liv = st.livello; if (!$('paginaGiochi').hidden) giochini();
     return Promise.resolve(manda([{ k: 'g', gioco: k, punti }])).then(ok => ok ? dati.classifiche[k][liv] : null);
   });
 }
@@ -1029,7 +1029,7 @@ function copertina() {
 function giochini() {
   $('borsa2').textContent = '⭐ ' + fmt(st.stelle);
   $('sottoGiochi').textContent = 'Classifiche ' + (chi() === 'bimbo' ? 'Bambini' : 'Grandi') + ' · un record per ognuno';
-  $('listaGiochi').innerHTML = GIOCHI.map(x => { const ok = x.g <= st.giorno, t = dati.classifiche[x.k][chi()], mio = st.record[x.k]; return `<section class="card gioco ${ok ? '' : 'chiuso'}"><div class="ico">${ok ? x.ico : '🔒'}</div><div><h3>${x.nome}</h3><p>${ok ? x.testo : 'Si apre il ' + dataDi(x.g).toLocaleDateString('it-IT', { day: 'numeric', month: 'long' })}</p>${ok && t.length ? `<ol>${t.slice(0, 3).map((r, i) => `<li>${['🥇', '🥈', '🥉'][i]} ${esc(r[0])} · ${fmt(r[2])}</li>`).join('')}${mio ? `<li>Il tuo record · ${fmt(mio)}</li>` : ''}</ol>` : ''}${ok && dati.aperto ? `<button class="pill azione" data-gioca="${x.k}">▶ Gioca</button>` : ''}</div></section>`; }).join('');
+  $('listaGiochi').innerHTML = GIOCHI.map(x => { const ok = x.g <= st.giorno, t = dati.classifiche[x.k][chi()], mio = st.record[x.k]; return `<section class="card gioco ${ok ? '' : 'chiuso'}"><div class="ico">${ok ? x.ico : '🔒'}</div><div><h3>${x.nome}</h3><p>${ok ? x.testo : 'Si apre il ' + dataDi(x.g).toLocaleDateString('it-IT', { day: 'numeric', month: 'long' })}</p>${ok ? `<ol>${t.slice(0, 3).map((r, i) => `<li>${['🥇', '🥈', '🥉'][i]} ${esc(r[0])} · ${fmt(r[2])}</li>`).join('') || '<li>Classifica ancora vuota</li>'}<li>${mio ? 'Il tuo record · ' + fmt(mio) : 'Non hai ancora un record'}</li></ol>` : ''}${ok && dati.aperto ? `<button class="pill azione" data-gioca="${x.k}">▶ Gioca</button>` : ''}</div></section>`; }).join('');
 }
 
 /* ---------- il forziere della 4a: 5 sigilli, il primo che risolve apre per tutti ----------
