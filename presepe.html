@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Presepe Ville</title>
 <meta name="robots" content="noindex">
-<!-- v13.31, 20/12/2026 notte: LE POSADAS (locanda al 21/12, Maria e Giuseppe bussano fino al 23/12 e poi aspettano alla grotta); pozzo al 30/12, pescatore al 28/12, falegname al 29/12. Prima v13.29 (uguale alla 13.23 BETA), 20/12/2026: correzioni di Rossana (profili veloci, Re Magi, luci del paese, stelle cadenti, forziere). 13.21: il forziere della 4a. Si apre dall'app (index.html) e usa il suo login: da solo non mostra dati. -->
+<!-- v13.32, 21/12/2026: tre melodie per le zampogne in ordine casuale (Joy to the World, O Come All Ye Faithful). Prima v13.31, 20/12/2026 notte: LE POSADAS (locanda al 21/12, Maria e Giuseppe bussano fino al 23/12 e poi aspettano alla grotta); pozzo al 30/12, pescatore al 28/12, falegname al 29/12. Prima v13.29 (uguale alla 13.23 BETA), 20/12/2026: correzioni di Rossana (profili veloci, Re Magi, luci del paese, stelle cadenti, forziere). 13.21: il forziere della 4a. Si apre dall'app (index.html) e usa il suo login: da solo non mostra dati. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Italianno&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -1269,7 +1269,15 @@ $('daCapo').onclick = () => PONTE.azzera(st.chiave).then(r => { st.deco = []; st
 $('regalo').onclick = () => { st.stelle += 200; manda([{ k: 's', n: 200, regalo: 1 }]); pannelli(); avviso('⭐ +200 (solo BETA)'); };
 
 /* ---------- musica del presepe: solo dopo aver messo gli zampognari ---------- */
-const AUDIO = new Audio('giochi/musica-presepe.mp3'); AUDIO.loop = true; AUDIO.preload = 'none'; AUDIO.volume = 0;
+/* 13.32 (Rossana 21/12): tre melodie per le zampogne, in ordine casuale; alla fine di una ne parte un'altra, mai la stessa due volte di fila */
+const BRANI = ['giochi/musica-presepe.mp3', 'giochi/musica-presepe-2.mp3', 'giochi/musica-presepe-3.mp3'];
+let brano = Math.floor(Math.random() * BRANI.length);
+const AUDIO = new Audio(BRANI[brano]); AUDIO.preload = 'none'; AUDIO.volume = 0;
+AUDIO.addEventListener('ended', () => {
+  brano = (brano + 1 + Math.floor(Math.random() * (BRANI.length - 1))) % BRANI.length;
+  AUDIO.src = BRANI[brano];
+  if (suona) { const pr = AUDIO.play(); if (pr) pr.catch(() => { suona = false; }); }   // se il telefono non lo lascia ripartire, riparte al prossimo tocco (sblocca)
+});
 let muto = !!PONTE && PONTE.ricorda('muto') === '1';
 let sfuma;
 /* sfuma in circa 1,5 s; su iPhone il volume non si cambia da programma: dopo i passi si ferma comunque */
@@ -1289,7 +1297,7 @@ $('musica').onclick = () => { muto = !muto; PONTE.ricorda('muto', muto ? '1' : '
 
 /* ---------- belati: suono fatto dal browser (niente registrazioni), bocca e testa insieme ---------- */
 let AC = null;
-function sblocca() { try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return; AC = new C(); } if (AC.state !== 'running') AC.resume(); } catch (e) { } }
+function sblocca() { if (!suona && !muto) setTimeout(musica, 0); try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return; AC = new C(); } if (AC.state !== 'running') AC.resume(); } catch (e) { } }
 ['pointerdown', 'touchend', 'click'].forEach(t => document.addEventListener(t, sblocca, { passive: true }));
 function beee(agnello) {
   if (!AC || AC.state !== 'running') return;
