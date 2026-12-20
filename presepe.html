@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Presepe Ville</title>
 <meta name="robots" content="noindex">
-<!-- v13.29 (uguale alla 13.23 BETA), 20/12/2026: correzioni di Rossana (profili veloci, Re Magi, luci del paese, stelle cadenti, forziere). 13.21: il forziere della 4a. Si apre dall'app (index.html) e usa il suo login: da solo non mostra dati. -->
+<!-- v13.31, 20/12/2026 notte: LE POSADAS (locanda al 21/12, Maria e Giuseppe bussano fino al 23/12 e poi aspettano alla grotta); pozzo al 30/12, pescatore al 28/12, falegname al 29/12. Prima v13.29 (uguale alla 13.23 BETA), 20/12/2026: correzioni di Rossana (profili veloci, Re Magi, luci del paese, stelle cadenti, forziere). 13.21: il forziere della 4a. Si apre dall'app (index.html) e usa il suo login: da solo non mostra dati. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Italianno&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -176,6 +176,13 @@ svg .nota{animation:nota 3s ease-out infinite;opacity:0}
 @keyframes scroscio{to{stroke-dashoffset:-16}}
 .schiuma{animation:schiuma 1.1s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
 @keyframes schiuma{to{transform:scale(1.14,1.3);opacity:.45}}
+.bussa{animation:bussa 2.6s ease-in-out infinite;transform-origin:5px -34px}
+@keyframes bussa{0%,40%,100%{transform:rotate(0)}48%,64%,80%{transform:rotate(-16deg)}56%,72%{transform:rotate(6deg)}}
+.toc{animation:toc 2.6s linear infinite;opacity:0}
+@keyframes toc{0%,46%{opacity:0;transform:translate(0,0)}52%{opacity:1}84%{opacity:1}100%{opacity:0;transform:translate(3px,-8px)}}
+.nuvola{animation:nuvola 7.8s ease-in-out infinite;opacity:0}
+@keyframes nuvola{0%,36%{opacity:0}40%,88%{opacity:1}92%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.toc,.nuvola{opacity:1}}
 .secchio{animation:secchio 4s ease-in-out infinite}
 @keyframes secchio{50%{transform:translateY(-14px)}}
 .canna{animation:canna 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:100% 100%}
@@ -380,16 +387,16 @@ const PEZZI = [
   { id: 'capanna', g: 0, nome: 'La grotta', z: 63, box: [572, 330, 268, 158] },
   { id: 'zampognari', g: 1, nome: 'Gli zampognari', z: 44, box: [452, 372, 66, 62], parola: 'ZAMPOGNA' },
   { id: 'pastori', g: 2, nome: 'Pastori e pecore', z: 45, box: [278, 392, 160, 58], parola: 'PECORE' },
-  { id: 'pozzo', g: 3, nome: 'Il pozzo', z: 64, box: [1004, 466, 104, 66], parola: 'POZZO' },
+  { id: 'pozzo', g: 12, nome: 'Il pozzo', z: 64, box: [1004, 466, 104, 66], parola: 'POZZO' },
   { id: 'ruscello', g: 4, nome: 'La cascata e il ruscello', z: 71, box: [0, 286, 430, 374], parola: 'RUSCELLO' },
   { id: 'mulino', g: 5, nome: 'Il mulino', z: 72, box: [86, 440, 134, 100], parola: 'MULINO' },
   { id: 'famiglia', g: 6, nome: 'Maria, Giuseppe, il bue e l’asinello', z: 64.5, box: [612, 416, 196, 76], parola: 'ASINELLO' },
   { id: 'gesu', g: 7, nome: 'Gesù Bambino e la cometa', z: 65, box: [686, 452, 40, 24], parola: 'COMETA' },
   { id: 'forno', g: 8, nome: 'Il forno', z: 73, box: [462, 556, 130, 52], parola: 'FORNO' },
   { id: 'mercato', g: 9, nome: 'Il mercato', z: 74, box: [748, 538, 110, 66], parola: 'MERCATO' },
-  { id: 'falegname', g: 10, nome: 'Il falegname', z: 75, box: [998, 536, 112, 86], parola: 'FALEGNAME' },
-  { id: 'laghetto', g: 11, nome: 'Il pescatore al laghetto', z: 76, box: [1100, 528, 290, 90], parola: 'PESCATORE' },
-  { id: 'locanda', g: 12, nome: 'La locanda', z: 34, box: [1040, fFar(1080) - 70, 104, 76], parola: 'LOCANDA' },
+  { id: 'falegname', g: 11, nome: 'Il falegname', z: 75, box: [998, 536, 112, 86], parola: 'FALEGNAME' },
+  { id: 'laghetto', g: 10, nome: 'Il pescatore al laghetto', z: 76, box: [1100, 528, 290, 90], parola: 'PESCATORE' },
+  { id: 'locanda', g: 3, nome: 'La locanda', z: 34, box: [1040, fFar(1080) - 70, 104, 76], parola: 'LOCANDA' },
   { id: 'lanterne', g: 13, nome: 'Le luci del paese', z: 23, box: [430, 232, 520, 104], parola: 'LUCI' },
   { id: 'cadenti', g: 14, nome: 'Le stelle cadenti', z: 12, box: [150, 40, 220, 100], parola: 'STELLE' },
   { id: 'magi1', g: 15, nome: 'I Re Magi all’orizzonte', z: 21, parola: 'CAMMELLO' },
@@ -399,6 +406,30 @@ const PEZZI = [
   { id: 'magi4', g: 19, nome: 'I Re Magi alla capanna', z: 66.5, parola: 'MIRRA' }
 ];
 PEZZI.forEach(p => { const m = MAGI[p.id]; if (!m) return; if (p.id === 'magi4') { p.box = [m[0] - 40, m[1] - 100, 230, 112]; return; } const [x, s, d, y] = m, b = y || 262 + 30 * Math.sin(x / 230 + 2) - 22 * Math.abs(Math.sin(x / 120)); p.box = [x - d - 34 * s, b - 80 * s, d * 2 + 68 * s, 88 * s]; });
+/* 13.31 (Rossana 20/12 sera): LE POSADAS. Messa la locanda (21/12), Maria in sella all'asinello e Giuseppe bussano:
+   21/12 alla locanda, 22/12 e 23/12 a due porte di Betlemme, sempre respinti; poi camminano da soli con il calendario.
+   Dal 24/12 aspettano davanti alla grotta finché non si mette «Maria, Giuseppe, il bue e l'asinello». Nessun enigma nuovo. */
+const POSADAS = [
+  { x: 1090, y: fFar(1090) + 8, s: .55, porta: 0, voce: 'Non c’è posto!' },
+  { x: 862, y: fFar(862) + 8, s: .55, porta: 1, voce: 'Qui è tutto pieno…' },
+  { x: 472, y: fFar(472) + 8, s: .55, porta: 1, voce: 'Provate alla grotta!' }
+];
+const portaCasa = (x, y, s) => tr(x, y, s, false, `<rect x="-16" y="-34" width="32" height="34" fill="url(#gMuroL)"/><path d="M-11 0V-16A11 11 0 0 1 11 -16V0Z" fill="#5a3a22" stroke="#3a2414" stroke-width="1.6"/><path d="M0 -27V0M-11 -10H11" stroke="#3a2414" stroke-width="1"/><path d="M-1 -2V-22" stroke="#ffc864" stroke-width="1.2" opacity=".85"/><circle cx="5" cy="-9" r="1.4" fill="#c9a46a"/><path d="M-18 -34H18" stroke="#b3917f" stroke-width="3"/>`);
+const nuvoletta = (x, y, t) => { const w = t.length * 6.2 + 18; return `<g class="nuvola"><path d="M${x - w / 2} ${y - 30}h${w}a8 8 0 0 1 8 8v8a8 8 0 0 1 -8 8h${-w / 2 + 14}l-8 9l-1 -9h${-w / 2 + 9}a8 8 0 0 1 -8 -8v-8a8 8 0 0 1 8 -8Z" fill="#fffaf0" stroke="#5c3a00" stroke-width="1.4"/><text x="${x}" y="${y - 13}" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="11" fill="#5c3a00">${t}</text></g>`; };
+function sacraFamiglia(x, y, s, bussa) {
+  const maria = `<g transform="translate(2 -14)">${fig(0, 0, .82, { sella: 1, basso: 1, veste: '#c9575e', manto: '#2f5fb0', capo: '#f8f3e8', capelli: '#6b4a2a', manica: '#c9575e', aureola: 1, fermo: 1 })}</g>`;
+  const braccio = `<g class="bussa"><path d="M5 -34C11 -36 15 -41 17 -47" stroke="#4f7a4a" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="17.5" cy="-48" r="2.4" fill="#f0c9a0"/></g>`;
+  const giuseppe = fig(44, 0, 1, Object.assign({ veste: '#4f7a4a', manto: '#a3262f', capo: '#efe4cc', barba: '#6b4a2a', capelli: '#6b4a2a', aureola: 1, fermo: 1 }, bussa ? { unBraccio: 1, extra: braccio } : { bastone: 1 }));
+  const toc = bussa ? `<text class="toc" x="66" y="-46" font-family="Nunito" font-weight="800" font-size="11" fill="#ffe7a3">toc toc</text>` : '';
+  return `<g transform="translate(${x} ${y}) scale(${s} ${Math.abs(s)})"><ellipse cx="2" cy="1.5" rx="24" ry="4.6" fill="#000" opacity=".3"/><ellipse cx="2" cy="1" rx="22" ry="4" fill="#5e6b32"/><ellipse cx="2" cy=".2" rx="20" ry="3" fill="#8a9a4c"/>${asino(0, 0, 1.05) + maria}${giuseppe}${toc}</g>`;
+}
+function posadas(ha) {
+  if (!ha('locanda') || st.giorno < 3) return '';
+  let s = POSADAS.slice(1).map(p => portaCasa(p.x, p.y, p.s)).join('');   // le due porte restano nel paese
+  if (st.giorno >= 6) return [s, ha('famiglia') ? '' : sacraFamiglia(892, 498, -.95, false)];
+  const p = POSADAS[Math.min(2, st.giorno - 3)];   // Giuseppe subito a sinistra della porta, l'asinello dietro di lui
+  return [s, sacraFamiglia(p.x - 13 - 44 * p.s, p.y, p.s, true) + nuvoletta(p.x + (p.porta ? 10 : 44 * p.s), p.y - 62 * p.s, p.voce)];
+}
 const PZ = Object.fromEntries(PEZZI.map(p => [p.id, p]));
 /* 13.25 (Rossana 20/12): i Magi camminano da soli con il calendario. Basta averne messo uno; il 6 gennaio sono alla grotta per tutti. */
 const magiOggi = () => st.giorno >= 19 ? 'magi4' : st.giorno >= 18 ? 'magi3' : st.giorno >= 17 ? 'magi2' : 'magi1';
@@ -416,7 +447,7 @@ const ENIGMI = {
   gesu: { tipo: 'Cifrario', bimbo: { k: 'parola', cifra: 1, chiave: 'COMETAIS', testo: 'Ogni simbolo è una lettera.\nCosa segue i Re Magi?' }, grande: { k: 'parola', cifra: 1, chiave: 'CEIS', alt: ['STELLACOMETA'], tipo: 'Cifrario', testo: 'Ha la coda ma non è un animale,\nha la chioma ma non va dal barbiere;\ndopo quella notte nessuno l’ha più rivista.' } },
   zampognari: { tipo: 'Quiz', bimbo: { k: 'scelta', testo: 'In quale città nasce Gesù?', opzioni: ['Nazareth', 'Betlemme', 'Gerusalemme', 'Roma'], giusta: 1 }, grande: { k: 'scelta', testo: 'San Francesco allestì il primo presepe vivente\na Greccio, la notte di Natale del…', opzioni: ['1182', '1210', '1223', '1226'], giusta: 2 } },
   mercato: { tipo: 'Anagramma', bimbo: { k: 'tessere', tessere: 'TOMCARE', testo: 'Metti in ordine le lettere:\nqui si comprano frutta e verdura.' }, grande: { k: 'tessere', tessere: 'CRLAOTNEIM', testo: 'Apre all’alba e chiude con i prezzi più bassi.\nTre lettere sono di troppo.' } },
-  falegname: { tipo: 'L’ombra', bimbo: { k: 'ombra', opzioni: ['falegname', 'zampognari', 'mercato', 'forno'] }, grande: { k: 'ombra', spot: 1, opzioni: ['falegname', 'zampognari', 'pastori', 'mercato', 'forno', 'pozzo'] } },
+  falegname: { tipo: 'L’ombra', bimbo: { k: 'ombra', opzioni: ['falegname', 'zampognari', 'mercato', 'forno'] }, grande: { k: 'ombra', spot: 1, opzioni: ['falegname', 'zampognari', 'pastori', 'mercato', 'forno', 'mulino'] } },
   laghetto: { tipo: 'Sequenza', bimbo: { k: 'scelta', testo: 'Ogni giorno il pescatore prende\nqualche pesce in più del giorno prima.\nQuanti ne prenderà dopo?', seq: ['1', '2', '4', '7', '11', '?'], opzioni: ['14', '15', '16', '22'], giusta: 2 }, grande: { k: 'scelta', testo: 'Il pescatore conta i pesci a modo suo.\nChe lettera viene dopo?', seq: ['U', 'D', 'T', 'Q', 'C', 'S', '?'], opzioni: ['O', 'N', 'S', 'D'], giusta: 2 } },
   locanda: { tipo: 'Anagramma', bimbo: { k: 'tessere', tessere: 'CANDOLA', testo: 'Metti in ordine le lettere:\nè dove dormono i viaggiatori.' }, grande: { k: 'tessere', tessere: 'DSACNTOLRA', testo: '«Non c’era posto per loro».\nTre lettere sono di troppo.' } },
   lanterne: { tipo: 'Puzzle', bimbo: { k: 'puzzle', mosse: 10, guida: 1, testo: 'Fai scorrere i pezzi\nper ricomporre il disegno.' }, grande: { k: 'puzzle', mosse: 40, testo: 'Fai scorrere i pezzi.\nSenza modello e senza numeri.' } },
@@ -485,7 +516,7 @@ function cornamusa(x, y, s) {
 }
 function fig(x, y, s, o) {
   const fx = o.flip ? -s : s, h = o.basso ? 0.7 : 1, hy = -45 * h;
-  let g = `<g transform="translate(${x} ${y}) scale(${fx} ${s})">` + (o.vola ? `<ellipse cx="-8" cy="0" rx="12" ry="6" fill="#f4f1ea" opacity=".9"/><ellipse cx="7" cy="1" rx="14" ry="6.5" fill="#ffffff" opacity=".95"/><ellipse cx="0" cy="-3" rx="10" ry="6" fill="#ffffff"/>` : `<ellipse cy="1" rx="15" ry="4.4" fill="#000" opacity=".3"/><ellipse cy="0" rx="13.5" ry="3.8" fill="#5e6b32"/><ellipse cy="-.8" rx="12" ry="2.8" fill="#8a9a4c"/>`);
+  let g = `<g transform="translate(${x} ${y}) scale(${fx} ${s})">` + (o.sella ? '' : o.vola ? `<ellipse cx="-8" cy="0" rx="12" ry="6" fill="#f4f1ea" opacity=".9"/><ellipse cx="7" cy="1" rx="14" ry="6.5" fill="#ffffff" opacity=".95"/><ellipse cx="0" cy="-3" rx="10" ry="6" fill="#ffffff"/>` : `<ellipse cy="1" rx="15" ry="4.4" fill="#000" opacity=".3"/><ellipse cy="0" rx="13.5" ry="3.8" fill="#5e6b32"/><ellipse cy="-.8" rx="12" ry="2.8" fill="#8a9a4c"/>`);
   if (o.ali) g += `<path d="M-4 -38C-30 -60 -40 -30 -28 -8C-22 -20 -14 -28 -4 -30Z" fill="url(#gAla)"/><path d="M4 -38C30 -60 40 -30 28 -8C22 -20 14 -28 4 -30Z" fill="url(#gAla)"/><path d="M-10 -36C-20 -40 -26 -30 -26 -16M10 -36C20 -40 26 -30 26 -16M-14 -32C-20 -30 -22 -22 -22 -14M14 -32C20 -30 22 -22 22 -14" stroke="#c9bca0" stroke-width=".8" fill="none"/>`;
   if (o.dietro) g += o.dietro;
   g += `<g transform="scale(1 ${h})"><path d="M-11 -1C-12 -16 -9 -30 -6.5 -38L6.5 -38C9 -30 12 -16 11 -1Z" fill="${o.veste}"/><path d="M-4 -30C-5 -18 -6 -8 -6 -1M3 -30C4 -18 5 -8 5 -1M-1 -26C-1 -14 -1 -6 -1 -1" stroke="#000" stroke-opacity=".16" stroke-width="1.2" fill="none"/><path d="M3 -38L6.5 -38C9 -30 12 -16 11 -1L4 -1C5 -14 5 -28 3 -38Z" fill="#000" opacity=".16"/>`;
@@ -904,6 +935,7 @@ function scenaSvg(v, opz) {
   const magi = st.giorno >= 19 || visti.some(id => /^magi/.test(id)) ? magiOggi() : '', suoi = visti.filter(id => /^magi/.test(id)).pop();
   const L = opz.mini ? [[10, cometa(ha('gesu'))], [22, paesaggio()], [40, collina()], [60, terreno()], [70, prato()]] : [[0, base(v === 'classe' ? Math.min(1, dati.classe.stelle / CIELO) : null)], [10, cometa(ha('gesu'))], [20, monti()], [22, paesaggio()], [40, collina()], [60, terreno()], [70, prato()], [21, '']];
   if (!opz.statica) L.push([45.5, passanti()]);
+  if (!opz.mini) { const pp = posadas(ha); if (pp) { L.push([34.2, pp[0]]); L.push([st.giorno >= 6 ? 64.4 : 34.6, pp[1]]); } }
   visti.forEach(id => { if (!/^magi/.test(id)) L.push([PZ[id].z, `<g data-id="${id}" class="${id === appena ? 'nuovo' : ''}">${ARTE[id]()}</g>`]); });
   if (magi) L.push([PZ[magi].z, `<g ${suoi ? `data-id="${suoi}"` : ''} class="${/^magi/.test(appena) ? 'nuovo' : ''}">${ARTE[magi]()}</g>`]);
   const deco = v === 'classe' ? dati.classe.deco.map(aDeco) : st.deco;
