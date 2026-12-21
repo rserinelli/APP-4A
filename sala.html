@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Presepe Ville · Giochi di società</title>
-<!-- SALA DEI GIOCHI, versione 13.30 (INVITI: mai mentre si gioca; tra una mano e l'altra una scritta sulla tovaglia; grandi a fine partita; 5 minuti a chi sta giocando; la pagina si vede subito. Prima: INVITI grandi e lampeggianti. Prima 13.29, 20 dicembre 2026: MERCANTE IN FIERA; Tombola, i premi sopra le cartelle. Prima 13.26: le due carte sulla tovaglia del Sette e mezzo non più tagliate storte; immagini in giochi/. Prima 13.25: tutte le cartelle che vuoi, carte in un file solo, giocatori finti per la prova): tavoli, Tombola, Mercante in Fiera, Sette e mezzo. Si apre dall'app, dentro Presepe Ville. -->
+<!-- SALA DEI GIOCHI, versione 13.41 (SETTE E MEZZO PIÙ PRONTO: la tua mossa si vede subito, un tocco arrivato tardi ti rimette in gioco invece di sparire, si aspetta il margine prima di svegliare lo script. Prima 13.30, INVITI: mai mentre si gioca; tra una mano e l'altra una scritta sulla tovaglia; grandi a fine partita; 5 minuti a chi sta giocando; la pagina si vede subito. Prima: INVITI grandi e lampeggianti. Prima 13.29, 20 dicembre 2026: MERCANTE IN FIERA; Tombola, i premi sopra le cartelle. Prima 13.26: le due carte sulla tovaglia del Sette e mezzo non più tagliate storte; immagini in giochi/. Prima 13.25: tutte le cartelle che vuoi, carte in un file solo, giocatori finti per la prova): tavoli, Tombola, Mercante in Fiera, Sette e mezzo. Si apre dall'app, dentro Presepe Ville. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -457,7 +457,7 @@ function segui(id) {
   staccaT.push(d.onSnapshot(s => {
     if (!s.exists || S.tid !== id) return;
     const t = leggiDoc(s); if (S.T && S.T.v > t.v) return;
-    sincro(t.ora); S.T = t; arrivato();
+    sincro(t.ora); if (S.att && t.v !== S.att.v) S.att = null; S.T = t; arrivato();
   }, () => { if (S.tid === id) { staccaTavolo(); S.tid = ''; S.T = null; aggiornaSala(); } }));   // non sono più a questo tavolo
   staccaT.push(d.collection('mani').doc(S.io).onSnapshot(s => { if (s.exists && S.tid === id) { S.mano = leggiDoc(s); if (S.T && S.scr === 'tavolo') disegna(); } }, () => {}));
 }
@@ -479,7 +479,7 @@ function sveglia(ancora) {
   tSveglia = setTimeout(() => {
     if (!S.T || S.T.v !== v) return;
     op({ op: 'tic', t: t.id }, true).catch(() => {}).then(() => { if (S.T && S.T.v === v) sveglia(2500); });
-  }, Math.max(0, t.scade - ora()) + 120 + i * 1300 + (ancora || 0));
+  }, Math.max(0, t.scade + (t.gz || 0) - ora()) + 120 + i * 1300 + (ancora || 0));
 }
 const VEGLIATI = {};
 setInterval(() => {                                                         // in sala: i tavoli scaduti senza nessuno che li sveglia
@@ -648,7 +648,11 @@ const esito = e => e ? [e[0] >= 0 ? 'w' : 'l', (e[0] >= 0 ? '+' : '−') + Math.
 let tPasso = 0;
 function drawM() {
   clearTimeout(tPasso);
-  const t = S.T, x = t.x, io = S.io, P = t.pers, bIo = x.banco === io, i = t.sed.indexOf(io), altri = t.sed.slice(i + 1).concat(t.sed.slice(0, Math.max(0, i)));
+  const t = S.T, io = S.io, att = S.att && S.att.v === t.v ? S.att : null;
+  let x = t.x;
+  if (att && att.m === 'punta') x = Object.assign({}, x, { p: Object.assign({}, x.p, { [io]: att.x }) });   // 13.41: la puntata si vede subito
+  if (att && att.m === 'carta') x = x.banco === io ? Object.assign({}, x, { b: x.b.concat([-1]) }) : Object.assign({}, x, { m: Object.assign({}, x.m, { [io]: (x.m[io] || []).concat([-1]) }) });   // la carta arriva coperta
+  const P = t.pers, bIo = x.banco === io, i = t.sed.indexOf(io), altri = t.sed.slice(i + 1).concat(t.sed.slice(0, Math.max(0, i)));
   const sg = x.sg, inMano = ['punta', 'tu', 'banco', 'fine'].includes(x.f);
   let msg = testoMsg(t.msg), seats, mia, lati = null, cmd = '';
   const tocca = t.sed.includes(io) && (x.turno === io || x.f === 'punta' && x.ord.includes(io) && !x.p[io]);
@@ -674,8 +678,8 @@ function drawM() {
     seats = altri.map(seat);
     if (!x.banco) seats.splice(Math.floor(seats.length / 2), 0, { p: { n: 'Il computer' }, av: '★', cls: 'banco', sub: 'Banco', vis: inMano ? visto(b) : '', carte: inMano ? b : [], es: fin ? esito([x.esB]) : null });
     const apri = m => m[0] < 0 && S.mano && S.mano.mano === x.mano ? [S.mano.c].concat(m.slice(1)) : m;
-    const dl = [`<button class="b-blu lato" data-a="m" data-v="carta">Carta</button>`, `<button class="b-oro lato" data-a="m" data-v="sto">Sto</button>`];
-    const val7 = m => m[0] < 0 ? '…' : punti(m) > 7.5 ? 'sballato' : fmt(punti(m));
+    const dl = att ? null : [`<button class="b-blu lato" data-a="m" data-v="carta">Carta</button>`, `<button class="b-oro lato" data-a="m" data-v="sto">Sto</button>`];
+    const val7 = m => { if (m[0] < 0) return '…'; m = m.filter(c => c >= 0); return punti(m) > 7.5 ? 'sballato' : fmt(punti(m)); };
     if (bIo && inMano) { const m = apri(x.b); if (x.f === 'banco') lati = dl; mia = davanti('Banco · tu · ' + val7(m), m.map(c => c < 0 ? `<div class="carta">${carta(-1)}</div>` : grande(c)).join(''), fin ? esito([x.esB]) : null, lati); }
     else if (inMano && x.m[io]) {
       const m = apri(x.m[io]); if (x.f === 'tu' && x.turno === io) lati = dl;
@@ -694,7 +698,8 @@ function drawM() {
   }
   if ((x.f === 'sgscelta' || x.f === 'offerta') && x.turno === io) cmd = '<div class="azioni"><button class="b-oro big" data-a="m" data-v="si">Prendo il banco</button><button class="b-ghost" data-a="m" data-v="no">No, grazie</button></div>';
   if (x.f !== 'dai') S.cedi = false;
-  const ass = t.via.includes(io) ? '<div class="ass via">🤖 Il computer gioca al posto tuo <button class="b-oro" data-a="cisono">Ci sono</button></div>' : tocca ? '<div class="ass" id="assT"></div>' : '';
+  if (att) { lati = null; cmd = ''; msg = att.m === 'punta' ? 'Puntata fatta: gli altri stanno puntando' : att.m === 'carta' ? 'Arriva la carta…' : att.m === 'sto' ? 'Stai: tocca agli altri' : msg; }
+  const ass = att ? '' : t.via.includes(io) ? '<div class="ass via">🤖 Il computer gioca al posto tuo <button class="b-oro" data-a="cisono">Ci sono</button></div>' : tocca ? '<div class="ass" id="assT"></div>' : '';
   schermo('Sette e mezzo', scena(seats, `<div class="cmsg">${msg}</div>${suTovaglia()}`) + mia + comandi(ass + cmd));
 }
 
@@ -860,7 +865,16 @@ function drawQ() {
 function mandaQuiz(id, n, i) { op({ op: 'quiz', id, giuste: n }, true).then(r => scriviStelle(r.stelle), e => { if (i < 4) setTimeout(() => mandaQuiz(id, n, i + 1), 2000 * (i + 1)); else dillo(e); }); }
 
 /* ---------- TOCCHI ---------- */
-const mossa = (m, x) => op({ op: 'mossa', t: S.tid, m, x }).catch(dillo);
+/* 13.41: nel Sette e mezzo la mossa si vede subito sul tuo schermo; se arriva tardi lo script ti rimette in gioco e te lo dice */
+const mossa = (m, x) => {
+  const t = S.T, sette = t && t.g === 'sette';
+  if (sette) { S.att = { v: t.v, m, x }; drawM(); }
+  return op({ op: 'mossa', t: S.tid, m, x }).then(r => {
+    if (r && r.tardi) { S.avviso = 'Il computer aveva già giocato per te: ora sei di nuovo in gioco'; mostraAvviso(); }
+    const via = () => { if (sette && S.att && S.att.v === t.v && S.T === t) { S.att = null; if (S.scr === 'tavolo') drawM(); } };   // si torna a quello che dice il tavolo
+    if (r && r.fermo) via(); else setTimeout(via, 8000);           // fatta: di solito il tavolo nuovo arriva prima; se no, si ricontrolla tra 8 s
+  }, e => { if (sette && S.att) { S.att = null; if (S.T && S.scr === 'tavolo') drawM(); } dillo(e); });
+};
 const FAI = {
   esci() { const via = () => location.replace('presepe.html' + location.search); if (S.tid) primaLascia(via); else via(); },
   sala() { if (S.scr === 'tavolo' && S.tid && S.T && S.T.fase !== 'attesa') { return primaLascia(aggiornaSala); } if (S.scr === 'tavolo' && !S.tid) { S.T = null; return aggiornaSala(); } sala(); },

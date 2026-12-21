@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Presepe Ville</title>
 <meta name="robots" content="noindex">
-<!-- v13.40, 21/12/2026: IL FORNO NUOVO con la fiamma luminosa, 8 STATUINE NUOVE e 9 OGGETTI DEL PAESE (giare, ceste, sacchi, pesce, legna, formaggi, bancarelle del pesce, della carne e delle verdure), mercato con pomodori e agli appesi al posto della tenda, il pastorello dei bambini con più vestiti e capelli, cordone in testa agli uomini col velo e la barba, AUREOLE LUMINOSE di Maria e Giuseppe, GESÙ BAMBINO di fronte nella raggiera di paglia, il bue con due occhi e le corna in su (Rossana 21/12, 01:22–12:15). Prima v13.36, 21/12/2026: IL PASTORELLO DEI BAMBINI (si veste, va nella Betlemme della 4a con il nome) e L'ORTO E IL GREGGE (crescono con le ore vere e danno stelle), Rossana 21/12 00:31 e 00:43. Prima v13.33, 21/12/2026: la cometa in viaggio verso la grotta dal 18 al 24/12 (proposta A di Rossana). Prima v13.32, 21/12/2026: tre melodie per le zampogne in ordine casuale (Joy to the World, O Come All Ye Faithful). Prima v13.31, 20/12/2026 notte: LE POSADAS (locanda al 21/12, Maria e Giuseppe bussano fino al 23/12 e poi aspettano alla grotta); pozzo al 30/12, pescatore al 28/12, falegname al 29/12. Prima v13.29 (uguale alla 13.23 BETA), 20/12/2026: correzioni di Rossana (profili veloci, Re Magi, luci del paese, stelle cadenti, forziere). 13.21: il forziere della 4a. Si apre dall'app (index.html) e usa il suo login: da solo non mostra dati. -->
+<!-- v13.42, 21/12/2026 pomeriggio: GLI ENIGMI IN FILA (in «Gli enigmi» tutti quelli usciti, prima quelli da risolvere, che scorrono di lato; in «Nelle tue mani» solo i pezzi da mettere), riga e bollino rosso degli enigmi da fare sulla porta «Fai il presepe», punti pieni anche per i giorni passati. Prima v13.40, 21/12/2026: IL FORNO NUOVO con la fiamma luminosa, 8 STATUINE NUOVE e 9 OGGETTI DEL PAESE (giare, ceste, sacchi, pesce, legna, formaggi, bancarelle del pesce, della carne e delle verdure), mercato con pomodori e agli appesi al posto della tenda, il pastorello dei bambini con più vestiti e capelli, cordone in testa agli uomini col velo e la barba, AUREOLE LUMINOSE di Maria e Giuseppe, GESÙ BAMBINO di fronte nella raggiera di paglia, il bue con due occhi e le corna in su (Rossana 21/12, 01:22–12:15). Prima v13.36, 21/12/2026: IL PASTORELLO DEI BAMBINI (si veste, va nella Betlemme della 4a con il nome) e L'ORTO E IL GREGGE (crescono con le ore vere e danno stelle), Rossana 21/12 00:31 e 00:43. Prima v13.33, 21/12/2026: la cometa in viaggio verso la grotta dal 18 al 24/12 (proposta A di Rossana). Prima v13.32, 21/12/2026: tre melodie per le zampogne in ordine casuale (Joy to the World, O Come All Ye Faithful). Prima v13.31, 20/12/2026 notte: LE POSADAS (locanda al 21/12, Maria e Giuseppe bussano fino al 23/12 e poi aspettano alla grotta); pozzo al 30/12, pescatore al 28/12, falegname al 29/12. Prima v13.29 (uguale alla 13.23 BETA), 20/12/2026: correzioni di Rossana (profili veloci, Re Magi, luci del paese, stelle cadenti, forziere). 13.21: il forziere della 4a. Si apre dall'app (index.html) e usa il suo login: da solo non mostra dati. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Italianno&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -89,7 +89,7 @@ button{font:inherit;cursor:pointer;color:inherit}
   <div class="chi"><b>Chi gioca?</b><span id="chiLista" class="chi-lista"></span></div>
   <button class="pill oro" id="tastoPioggia" data-pioggia hidden style="margin:0 0 12px">🌠 Pioggia di stelle</button>
   <div class="porte">
-    <button class="porta oro larga" data-vai="presepe"><svg id="miniPresepe" viewBox="440 268 530 226" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><strong>Fai il presepe</strong><span id="statoEnigma"></span></button>
+    <button class="porta oro larga" data-vai="presepe"><svg id="miniPresepe" viewBox="440 268 530 226" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><strong>Fai il presepe</strong><span id="statoEnigma"></span><b class="bollino" id="bollinoEnigmi" hidden></b></button>
     <button class="porta notte" id="portaArcade" data-vai="giochini"><div class="giochetti">🎄⭐🍞</div><strong>Arcade</strong><span id="statoGiochi"></span></button>
     <button class="porta notte" data-sala id="portaSala" hidden><div class="tovaglia"><img src="giochi/icona-giochi.webp" width="600" height="233" alt=""></div><strong>Giochi di società</strong><span>Tombola · Mercante · Sette e mezzo</span></button>
   </div>
@@ -226,8 +226,24 @@ main{max-width:1240px;margin:auto;padding:16px max(4vw,14px) 40px;display:grid;g
 .pezzo{flex:none;width:112px;border-radius:14px;padding:8px 6px;text-align:center;font-size:13px;line-height:1.2;background:#f6efd9;border:1px solid #e4d6ae;color:var(--marrone)}
 .pezzo.sel{background:linear-gradient(180deg,#fff2b8,#f2c94c 45%,#d6a11e);border-color:#c99212;font-weight:800;animation:lampo .7s ease-out}
 .pezzo svg{width:96px;height:62px;display:block;margin:0 auto 4px;background:radial-gradient(circle,#26306a,#10163a);border-radius:10px}
-.pezzo.lucchetto{background:rgba(255,255,255,.06);color:var(--muto);border-color:var(--linea)}
-.pezzo.lucchetto svg{filter:brightness(0) opacity(.5)}
+/* 13.42 (Rossana 21/12): tutti gli enigmi usciti in fila, scorrono di lato */
+.en-testa{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 10px}
+.en-testa h2{margin:0}
+.en-conta{font-size:13px;font-weight:800;color:var(--marrone);background:linear-gradient(180deg,#fff2b8,#f2c94c 45%,#d6a11e);border:1px solid #c99212;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.enigmi{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 6px;margin:0 -2px}
+.enigmi::-webkit-scrollbar{display:none}
+.en{flex:none;width:min(86%,420px);scroll-snap-align:start;border-radius:16px;padding:12px;background:rgba(255,255,255,.05);border:1px solid var(--linea)}
+.en.da{background:linear-gradient(180deg,rgba(242,201,76,.26),rgba(242,201,76,.1));border:1.5px solid #e0ad2a;box-shadow:0 0 18px rgba(242,201,76,.18)}
+.en .quando{display:block;font-size:13px;font-weight:800;letter-spacing:.02em;color:#ffe29a;margin:0 0 8px;text-transform:uppercase}
+.en .quando b{color:var(--marrone);background:#ffe29a;border-radius:6px;padding:0 6px;margin-right:6px}
+.en .oggi p{font-size:14px}
+.en .medaglia{width:80px;height:80px}.en .medaglia svg{width:72px;height:72px}
+.en-punti{display:flex;justify-content:center;gap:6px;margin-top:6px}
+.en-punti i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.22)}
+.en-punti i.da{background:#f2c94c}
+.en-punti i.qui{outline:2px solid #ffe29a;outline-offset:2px}
+.bollino{position:absolute;top:10px;right:10px;min-width:30px;height:30px;padding:0 8px;border-radius:999px;background:#d93025;color:#fff;font:800 17px/30px Nunito,system-ui,sans-serif;text-align:center;box-shadow:0 0 0 3px #fff2b8,0 4px 10px rgba(0,0,0,.4)}
+.porta.larga{position:relative}
 .vuoto{color:var(--muto);font-size:14px;margin:0}
 .mano-box{display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;background:rgba(242,201,76,.14);border:1px solid #c99212;margin-bottom:12px}
 .mano-box svg{width:64px;height:64px;flex:none;background:radial-gradient(circle,#26306a,#10163a);border-radius:12px}
@@ -1217,6 +1233,10 @@ function dataDi(g) { const d = new Date(INIZIO); d.setDate(d.getDate() + g); ret
 function miniArte(id, quadro) { if (ICONE[id]) return `<svg viewBox="${ICONE[id][0]}" aria-hidden="true">${ICONE[id][1]()}</svg>`; let [x, y, w, h] = PZ[id].box; if (quadro) { const l = Math.max(w, h); x -= (l - w) / 2; y -= (l - h) / 2; w = h = l; } const pad = Math.max(w, h) * .12; return `<svg viewBox="${x - pad} ${y - pad} ${w + pad * 2} ${h + pad * 2}" aria-hidden="true">${ARTE[id]()}</svg>`; }
 function miniDeco(t) { return `<svg viewBox="${CAT[t].mini || (CAT[t].vola ? '-50 -104 100 114' : '-42 -96 84 104')}" aria-hidden="true">${CAT[t].art(0, 0)}</svg>`; }
 function oggiPezzo() { return PEZZI.find(p => p.g === st.giorno); }
+const usciti = () => PEZZI.filter(p => p.g > 0 && p.g <= st.giorno).sort((a, b) => a.g - b.g);            // 13.42: tutti gli enigmi già usciti, per data
+const arretrati = () => usciti().filter(p => p.g < st.giorno && !st.risolti.includes(p.id));
+const giornoCorto = g => dataDi(g).toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short' });
+let enigmiFirma = '';
 function tipoDi(p) { const E = ENIGMI[p.id]; return E ? (E[chi()] && E[chi()].tipo) || E.tipo : ''; }
 
 function pannelli() {
@@ -1228,8 +1248,25 @@ function pannelli() {
   $('tastoPastorello').hidden = st.livello !== 'bimbo';
   [['vistaMio', vista === 'mio'], ['vistaClasse', vista === 'classe']].forEach(([id, on]) => { $(id).className = 'pill ' + (on ? 'oro scelta' : 'crema'); });
   const oggi = oggiPezzo(), ris = st.risolti.includes(oggi.id), pos = st.posati.includes(oggi.id);
-  $('cardOggi').innerHTML = `<h2>${g === 0 ? 'Il primo pezzo' : 'L’enigma del giorno'}</h2><div class="oggi"><div class="medaglia ${ris ? '' : 'chiuso'}">${ris || chi() === 'bimbo' ? miniArte(oggi.id, 1) : '<span class="titolo-oro" style="font-size:56px;line-height:1">?</span>'}</div><div>${ris ? `<p><strong>${oggi.nome}</strong></p><p>${pos ? 'È già nel tuo presepe.' : 'Trovato! Mettilo nel presepe.'}</p>${pos ? '' : `<button class="pill azione" data-metti="${oggi.id}">Mettilo nel presepe</button>`}`
-    : `<p><strong>${tipoDi(oggi)}</strong> · ${chi() === 'bimbo' ? 'livello bambini' : 'livello grandi'}</p><p>Risolvilo e scopri il pezzo di oggi.</p><button class="pill azione" data-enigma="${oggi.id}">🔑 Risolvi l’enigma</button>`}</div></div>`;
+  const medaglia = (p, ris) => `<div class="medaglia ${ris ? '' : 'chiuso'}">${ris || chi() === 'bimbo' ? miniArte(p.id, 1) : '<span class="titolo-oro" style="font-size:52px;line-height:1">?</span>'}</div>`;
+  if (g === 0) {
+    const pos = st.posati.includes(oggi.id);
+    $('cardOggi').innerHTML = `<h2>Il primo pezzo</h2><div class="oggi">${medaglia(oggi, 1)}<div><p><strong>${oggi.nome}</strong></p><p>${pos ? 'È già nel tuo presepe.' : 'Trovato! Mettilo nel presepe.'}</p>${pos ? '' : `<button class="pill azione" data-metti="${oggi.id}">Mettilo nel presepe</button>`}</div></div>`;
+  } else {
+    const tutti = usciti(), nonRis = tutti.filter(p => !st.risolti.includes(p.id)), lista = nonRis.concat(tutti.filter(p => st.risolti.includes(p.id))), da = nonRis.length;   // prima quelli da risolvere, poi i risolti, ognuno per data
+    const scheda = p => { const ris = st.risolti.includes(p.id), pos = st.posati.includes(p.id), oggiE = p.g === g;
+      return `<div class="en ${ris ? '' : 'da'}" data-en="${p.id}"><span class="quando">${oggiE ? '<b>Oggi</b>' : ''}${giornoCorto(p.g)}</span><div class="oggi">${medaglia(p, ris)}<div>${ris
+        ? `<p><strong>${p.nome}</strong></p><p>${pos ? 'È già nel tuo presepe.' : 'Trovato! Mettilo nel presepe.'}</p>${pos ? '' : `<button class="pill azione" data-metti="${p.id}">Mettilo nel presepe</button>`}`
+        : `<p><strong>${tipoDi(p)}</strong> · ${chi() === 'bimbo' ? 'livello bambini' : 'livello grandi'}</p><p>${oggiE ? 'Risolvilo e scopri il pezzo di oggi.' : 'Risolvilo e scopri il pezzo.'}</p><button class="pill azione" data-enigma="${p.id}">🔑 Risolvi l’enigma</button>`}</div></div></div>`; };
+    const firma = JSON.stringify([st.chiave, g, lista.map(p => st.risolti.includes(p.id))]);
+    $('cardOggi').innerHTML = `<div class="en-testa"><h2>${lista.length > 1 ? 'Gli enigmi' : 'L’enigma del giorno'}</h2>${da ? `<span class="en-conta">${da === 1 ? '1 da risolvere' : da + ' da risolvere'}</span>` : ''}</div><div class="enigmi" id="enigmi">${lista.map(scheda).join('')}</div>${lista.length > 1 ? `<div class="en-punti">${lista.map(p => `<i class="${st.risolti.includes(p.id) ? '' : 'da'}"></i>`).join('')}</div>` : ''}`;
+    const fila = $('enigmi'), punti = [...document.querySelectorAll('.en-punti i')];
+    const segna = () => { const w = fila.firstElementChild ? fila.firstElementChild.offsetWidth + 10 : 1, k = Math.round(fila.scrollLeft / w); punti.forEach((x, n) => x.classList.toggle('qui', n === Math.min(k, punti.length - 1) || (fila.scrollLeft + fila.clientWidth >= fila.scrollWidth - 4 && n === punti.length - 1))); };
+    fila.addEventListener('scroll', segna, { passive: true });
+    if (firma !== enigmiFirma) {                                   // si parte dal più vecchio da risolvere; se sono tutti risolti, da oggi
+      enigmiFirma = firma; requestAnimationFrame(() => { fila.scrollLeft = 0; segna(); });       // si parte sempre dal primo da risolvere
+    } else requestAnimationFrame(segna);
+  }
   if (vista === 'classe') {
     $('titoloPezzi').textContent = 'Chi ha messo i pezzi'; $('mano').innerHTML = '';
     $('pezzi').innerHTML = '<div class="classifica" style="width:100%"><p class="vuoto">Ogni pezzo lo mette chi risolve per primo l’enigma del giorno. Tocca un pezzo nel presepe per vedere chi l’ha messo.</p><ol style="margin-top:10px">' + pezziVisti('classe').map(id => `<li><span>${PZ[id].nome}</span><span class="n">${esc(diChi(id))}</span></li>`).reverse().join('') + '</ol></div>';
@@ -1237,8 +1274,7 @@ function pannelli() {
     $('titoloPezzi').textContent = 'Nelle tue mani';
     $('mano').innerHTML = mano ? `<div class="mano-box">${miniDeco(mano.t)}<div><p><strong>${CAT[mano.t].nome}</strong> · ${CAT[mano.t].vola ? 'tocca il cielo o il presepe dove vuoi farlo volare' : 'tocca il presepe dove vuoi metterla'}</p><div class="bottoni">${mano.sposta != null && !CAT[mano.t].fisso ? `<button class="pill crema" data-gira>↔ Gira</button>` : ''}${mano.sposta != null ? `<button class="pill crema" data-togli>🗑 Togli (⭐ ${Math.floor(CAT[mano.t].costo / 2)} indietro)</button>` : ''}<button class="pill crema" data-annulla>${mano.sposta != null ? 'Lascia dov’era' : 'Annulla'}</button></div></div></div>` : '';
     const daMettere = PEZZI.filter(p => p.g <= g && st.risolti.includes(p.id) && !st.posati.includes(p.id));
-    const arretrati = PEZZI.filter(p => p.g < g && !st.risolti.includes(p.id));
-    const h = daMettere.map(p => `<button class="pezzo ${scelto === p.id ? 'sel' : ''}" data-scegli="${p.id}">${miniArte(p.id)}${p.nome}</button>`).join('') + arretrati.map(p => `<button class="pezzo lucchetto" data-enigma="${p.id}">${miniArte(p.id)}🔒 ${dataDi(p.g).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' })}</button>`).join('');
+    const h = daMettere.map(p => `<button class="pezzo ${scelto === p.id ? 'sel' : ''}" data-scegli="${p.id}">${miniArte(p.id)}${p.nome}</button>`).join('');   // 13.42 (Rossana 21/12): qui solo i pezzi da mettere, gli enigmi stanno in «Gli enigmi»
     $('pezzi').innerHTML = h || (mano ? '' : '<p class="vuoto">Tocca una decorazione già nel presepe per spostarla. Domani arriva un pezzo nuovo.</p>');
   }
   $('schede').innerHTML = CATEGORIE.map(c => `<button class="pill ${c === cat ? 'oro' : 'crema'}" data-cat="${c}">${c}</button>`).join('');
@@ -1532,7 +1568,10 @@ function copertina() {
   metti('miniPresepe', JSON.stringify([st.giorno, st.posati, st.deco, st.io]), () => scenaSvg('mio', { statica: 1, mini: 1 }));
   $('chiLista').innerHTML = dati.giocatori.map(x => `<button class="pill ${x.chiave === st.chiave ? 'oro scelta' : 'crema'}" data-chi="${esc(x.chiave)}">${x.livello === 'bimbo' ? '🧒' : '🧑'} ${esc(x.breve || x.nome)}</button>`).join('') + (dati.aperto ? '<button class="pill crema" data-aggiungi>+ Aggiungi</button>' : '');
   const o = oggiPezzo();
-  $('statoEnigma').textContent = st.giorno === 0 ? '🌟 Il primo pezzo: la grotta' : st.risolti.includes(o.id) ? '✓ Enigma di oggi risolto' : '🔑 L’enigma di oggi ti aspetta';
+  const ind = arretrati().length, fatto = st.risolti.includes(o.id), mancano = ind + (st.giorno > 0 && !fatto ? 1 : 0);
+  const recupera = ind === 1 ? '1 enigma da recuperare' : ind + ' enigmi da recuperare';
+  $('statoEnigma').textContent = st.giorno === 0 ? '🌟 Il primo pezzo: la grotta' : fatto ? (ind ? '✓ Oggi risolto · ' + recupera : '✓ Enigma di oggi risolto') : (ind ? '🔑 L’enigma di oggi · e ' + recupera : '🔑 L’enigma di oggi ti aspetta');
+  $('bollinoEnigmi').hidden = !mancano; $('bollinoEnigmi').textContent = mancano > 9 ? '9+' : mancano;
   $('statoGiochi').textContent = GIOCHI.filter(x => x.g <= st.giorno).length + ' giochini · classifiche';
   const fz = forzieriUsciti().pop(); $('portaForziere').hidden = !fz;
   if (fz) { const n = sigilli(fz.id).filter(Boolean).length; $('fzMini').innerHTML = cassaSvg(sigilli(fz.id), 1); $('statoForziere').textContent = n === 5 ? 'Aperto! 100 ⭐ a tutta la 4a' : (n === 1 ? '1 sigillo aperto' : n + ' sigilli aperti') + ' su 5 · 100 ⭐ per tutti'; }
@@ -1678,7 +1717,6 @@ function disegnaEnigma() {
     else h += `<form class="risposta" data-form><input id="campo" autocomplete="off" autocapitalize="characters" maxlength="${Math.max(R.length, ...(e.alt || []).map(x => x.length)) + 6}" value="${cor.scritto}" aria-label="Risposta" placeholder="${nascondi ? 'La tua risposta' : R.length + ' lettere'}"><button class="azione">Prova</button></form>`;
   }
   h += `<div class="sotto">${vite()}${cor.errori >= 3 && e.k !== 'puzzle' ? `<button class="pill oro" data-aiuto>💡 Aiutino · ⭐ 10</button>` : ''}${e.k === 'puzzle' && !e.guida && !cor.aiuti ? `<button class="pill oro" data-aiuto>💡 Mostra il modello · ⭐ 10</button>` : ''}</div>`;
-  if (ar) h += `<p class="nota">Enigma di un giorno passato: vale metà punti.</p>`;
   $('finestra').innerHTML = h;
   const c = $('campo'); if (c) { c.focus({ preventScroll: true }); c.addEventListener('input', () => { cor.scritto = c.value.toUpperCase().normalize('NFD').replace(/[^A-Z]/g, ''); document.querySelectorAll('.caselle span').forEach((el, i) => { if (i >= cor.aiuti) { el.textContent = cor.scritto[i] || ''; el.className = cor.scritto[i] ? 'piena' : ''; } }); }); }
   if (e.k === 'tessere' && cor.aiuti >= R.length - 1) { }
@@ -1689,7 +1727,7 @@ function prova() { const s = cor.scritto.replace(/[^A-Z]/g, ''); if (s === cor.p
 function vinto() {
   const { p, errori, aiuti, t0 } = cor, sec = (Date.now() - t0) / 1000; clearInterval(cor.timer);
   let pt = (chi() === 'bimbo' ? 100 : 150) - errori * 15 - aiuti * 30 + Math.max(0, 60 - Math.floor(sec));
-  pt = Math.max(10, pt); if (p.g < st.giorno) pt = Math.round(pt / 2);
+  pt = Math.max(10, pt);                                   // 13.42 (Rossana 21/12): i giorni passati valgono come gli altri
   if (!st.risolti.includes(p.id)) { st.punti += pt; st.stelle += STELLE_ENIGMA; st.risolti.push(p.id); manda([{ k: 'e', p: p.id, err: errori, aiuti, sec: Math.floor(sec) }]); }
   $('finestra').innerHTML = `<button class="chiudi" data-chiudi aria-label="Chiudi">✕</button><div class="esito"><span class="tipo oro">Risolto!</span><div class="medaglia">${miniArte(p.id, 1)}</div><h3 class="titolo-oro">${p.nome}</h3><div class="punti">+${pt} punti</div><p class="nota">e ⭐ ${STELLE_ENIGMA} per te · ${errori} errori · ${Math.round(sec)} secondi</p><p><button class="pill azione" data-metti="${p.id}">Mettilo nel presepe</button></p></div>`;
   pannelli();
