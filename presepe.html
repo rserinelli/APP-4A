@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Presepe Ville</title>
 <meta name="robots" content="noindex">
-<!-- v13.33, 21/12/2026: la cometa in viaggio verso la grotta dal 18 al 24/12 (proposta A di Rossana). Prima v13.32, 21/12/2026: tre melodie per le zampogne in ordine casuale (Joy to the World, O Come All Ye Faithful). Prima v13.31, 20/12/2026 notte: LE POSADAS (locanda al 21/12, Maria e Giuseppe bussano fino al 23/12 e poi aspettano alla grotta); pozzo al 30/12, pescatore al 28/12, falegname al 29/12. Prima v13.29 (uguale alla 13.23 BETA), 20/12/2026: correzioni di Rossana (profili veloci, Re Magi, luci del paese, stelle cadenti, forziere). 13.21: il forziere della 4a. Si apre dall'app (index.html) e usa il suo login: da solo non mostra dati. -->
+<!-- v13.36, 21/12/2026: IL PASTORELLO DEI BAMBINI (si veste, va nella Betlemme della 4a con il nome) e L'ORTO E IL GREGGE (crescono con le ore vere e danno stelle), Rossana 21/12 00:31 e 00:43. Prima v13.33, 21/12/2026: la cometa in viaggio verso la grotta dal 18 al 24/12 (proposta A di Rossana). Prima v13.32, 21/12/2026: tre melodie per le zampogne in ordine casuale (Joy to the World, O Come All Ye Faithful). Prima v13.31, 20/12/2026 notte: LE POSADAS (locanda al 21/12, Maria e Giuseppe bussano fino al 23/12 e poi aspettano alla grotta); pozzo al 30/12, pescatore al 28/12, falegname al 29/12. Prima v13.29 (uguale alla 13.23 BETA), 20/12/2026: correzioni di Rossana (profili veloci, Re Magi, luci del paese, stelle cadenti, forziere). 13.21: il forziere della 4a. Si apre dall'app (index.html) e usa il suo login: da solo non mostra dati. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Italianno&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -117,6 +117,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 </header>
 <nav class="comandi">
   <div class="gruppo"><button class="pill crema" id="vistaMio">Il mio presepe</button><button class="pill crema" id="vistaClasse">Betlemme della 4a</button></div>
+  <div class="gruppo"><button class="pill crema" id="tastoPastorello" data-vai="pastorello" hidden>🧑‍🌾 Il mio pastorello</button><button class="pill crema" data-vai="orto">🌱 L’orto</button></div>
   <div class="gruppo" id="barraProva" hidden><span class="prova">solo BETA</span><button class="freccia crema" id="prima" aria-label="Giorno prima">◀</button><span class="data" id="data"></span><button class="freccia crema" id="dopo" aria-label="Giorno dopo">▶</button><button class="pill crema" id="daCapo">↺ Da capo</button><button class="pill crema" id="regalo">+⭐ 200</button></div>
 </nav>
 
@@ -311,6 +312,50 @@ main{max-width:1240px;margin:auto;padding:16px max(4vw,14px) 40px;display:grid;g
   <ol id="fzNomi"></ol>
   <div class="fz-scelte" id="fzProva" hidden><span class="prova">solo BETA</span><button class="pill crema" data-richiudi>↺ Richiudi il forziere</button></div>
 </div>
+</div>
+
+<style>
+.or{max-width:560px;margin:auto;padding:4px max(4vw,14px) 40px;position:relative}
+#orScena{display:block;width:100%;height:auto;border-radius:16px;border:2px solid rgba(232,184,48,.4)}
+#orScena [data-aiuola],#orScena [data-recinto]{cursor:pointer}
+.or-pronto{animation:orPronto 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes orPronto{50%{transform:translateY(-4px)}}
+.or-vola{position:absolute;font-weight:800;font-size:22px;color:#ffe29a;text-shadow:0 2px 6px #000;pointer-events:none;animation:orVola 1.1s ease-out forwards}
+@keyframes orVola{to{transform:translateY(-60px);opacity:0}}
+.or-carta{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;background:#fbf5e3;border:2px solid #e4d6ae;border-radius:16px;padding:6px 10px;margin:0 0 8px;color:var(--marrone)}
+.or-carta.caro{opacity:.45}
+.or-carta svg{width:64px;height:64px}
+.or-carta b{font-size:17px;display:block}
+.or-carta small{font-size:14px;font-weight:700;color:#7a5a20}
+.or-costo{font-weight:800;font-size:16px;background:linear-gradient(180deg,#fff2b8,#f2c94c 45%,#d6a11e);border:1px solid #c99212;border-radius:999px;padding:6px 10px;white-space:nowrap}
+.pv{max-width:980px;margin:auto;padding:4px max(4vw,14px) 40px;display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:640px){.pv{grid-template-columns:minmax(0,1fr)}}
+.pv-figura{border-radius:14px;overflow:hidden;border:2px solid rgba(232,184,48,.4);background:#141c44}
+.pv-figura svg{display:block;width:100%;height:auto;max-height:320px}
+.pv-scelta{margin:0 0 12px}
+.pv-scelta h3{margin:0 0 6px;font-size:15px;color:#ffe29a;font-weight:800}
+.pv-tondi{display:flex;flex-wrap:wrap;gap:8px}
+.pv-tondo{width:44px;height:44px;border-radius:50%;border:3px solid rgba(255,255,255,.25);padding:0}
+.pv-tondo.on{border-color:#f2cf63;box-shadow:0 0 0 2px #0a0f26,0 0 12px #f2cf63}
+.pv-icona{width:58px;height:58px;border-radius:14px;background:#f6efd9;border:2px solid #e4d6ae;padding:2px}
+.pv-icona.on{background:linear-gradient(180deg,#fff2b8,#f2c94c 45%,#d6a11e);border-color:#c99212}
+.pv-icona svg{width:100%;height:100%;display:block}
+.pv-fine{margin-top:6px}
+</style>
+<div id="paginaOrto" hidden>
+<header class="testa">
+  <button class="casa crema" data-vai="presepe" aria-label="Torna al presepe">‹</button>
+  <div style="flex:1"><h1 class="titolo-oro" id="orTitolo">L’orto</h1><div class="giorno">Orto e gregge</div></div>
+  <div class="borsa oro" id="borsa4">⭐ 0</div>
+</header>
+<div class="or" id="orBox"><svg id="orScena" viewBox="0 0 600 640" role="group" aria-label="L’orto e il gregge"></svg></div>
+</div>
+<div id="paginaPastorello" hidden>
+<header class="testa">
+  <button class="casa crema" data-vai="presepe" aria-label="Torna al presepe">‹</button>
+  <div style="flex:1"><h1 class="titolo-oro">Il pastorello</h1><div class="giorno" id="pvSotto"></div></div>
+</header>
+<div class="pv" id="pvCorpo"></div>
 </div>
 
 <style>
@@ -833,12 +878,14 @@ function giornoDi(r) { const g = r.prova ? Number(PONTE.ricorda('giorno') || 0) 
 /* stato di chi gioca = quello dello script + ciò che aspetta ancora nel telefono */
 function prendi(x) {
   const stesso = st.chiave === x.chiave, att = PONTE.coda.di(x.chiave) || { eventi: [] }, u = (a, b) => [...new Set([...a, ...b])];
-  const n = { chiave: x.chiave, nome: x.nome, breve: x.breve, legame: x.legame, livello: x.livello, io: x.io, giorno: st.giorno, stelle: x.stelle, punti: x.punti, record: Object.assign({}, x.record), risolti: x.risolti.slice(), posati: x.posati.slice(), deco: x.deco.map(aDeco), dt: x.dt };
-  att.eventi.forEach(e => { if (e.k === 's') n.stelle += e.n; if (e.k === 'e' && !n.risolti.includes(e.p)) { n.risolti.push(e.p); n.stelle += STELLE_ENIGMA; } if (e.k === 'g') n.record[e.gioco] = Math.max(n.record[e.gioco] || 0, e.punti); });
+  const n = { chiave: x.chiave, nome: x.nome, breve: x.breve, legame: x.legame, livello: x.livello, io: x.io, giorno: st.giorno, stelle: x.stelle, punti: x.punti, record: Object.assign({}, x.record), risolti: x.risolti.slice(), posati: x.posati.slice(), deco: x.deco.map(aDeco), dt: x.dt,
+    orto: x.orto ? JSON.parse(JSON.stringify(x.orto)) : null, ps: Array.isArray(x.pastorello) ? x.pastorello.slice() : null };
+  att.eventi.forEach(e => { if (e.k === 'o') ortoApplica(n, e); if (e.k === 'v') n.ps = e.p.slice(); if (e.k === 's') n.stelle += e.n; if (e.k === 'e' && !n.risolti.includes(e.p)) { n.risolti.push(e.p); n.stelle += STELLE_ENIGMA; } if (e.k === 'g') n.record[e.gioco] = Math.max(n.record[e.gioco] || 0, e.punti); });
   if (att.posati) n.posati = u(n.posati, att.posati);
   if (att.deco) { n.deco = att.deco.map(aDeco); n.dt = att.dt; }
   if (stesso) { n.posati = u(n.posati, st.posati); if (st.dt >= n.dt) { n.deco = st.deco; n.dt = st.dt; } }
   if (stesso && mano && mano.sposta == null) n.stelle -= CAT[mano.t].costo;
+  if (stesso && pstPrima) n.ps = st.ps;                // sta vestendo il pastorello: non gli si cambia sotto le mani
   n.stelle = Math.max(0, n.stelle);
   st = n;
 }
@@ -863,7 +910,7 @@ function salva(deco) { if (deco) st.dt = Math.max(Date.now(), st.dt + 1); manda(
 function spesa(n) { manda([{ k: 's', n }], 10000); }
 function annullaMano() { if (mano && mano.sposta == null) st.stelle += CAT[mano.t].costo; mano = null; }
 function esci() { PONTE.chiudi(); }
-window.PRESEPE_ESCI = () => { try { AUDIO.pause(); } catch (e) { } clearTimeout(tInvio); PONTE.coda.parti(); };
+window.PRESEPE_ESCI = () => { try { AUDIO.pause(); } catch (e) { } try { if (!$('paginaPastorello').hidden) salvaPastorello(); } catch (e) { } clearTimeout(tInvio); PONTE.coda.parti(); };
 function righeClassifica(l) {
   return l.map((r, i) => i < 10 || r[3] === st.io ? `<li class="${r[3] === st.io ? 'io' : ''}"><span>${['🥇', '🥈', '🥉'][i] || (i + 1) + '°'} ${esc(r[0])}${r[1] ? ` <small>(${esc(r[1])})</small>` : ''}</span><span class="n">${fmt(r[2])}</span></li>` : '').join('');
 }
@@ -956,6 +1003,7 @@ function scenaSvg(v, opz) {
   deco.forEach((d, i) => { const c = CAT[d.t]; if (!c) return; const sp = v === 'mio' && mano && mano.sposta === i; L.push([zOf(d.x, d.y), `<g ${v === 'mio' && !opz.statica ? `data-deco="${i}"` : ''} class="${d === appena ? 'nuovo' : ''}${sp ? ' inmano' : ''}">${gira(d, c.art(d.x, d.y))}</g>`]); });
   if (v === 'mio' && scelto && !opz.statica) { const [x, y, w, h] = boxDi(scelto); L.push([97, `<g class="slot" data-pezzo="${scelto}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="rgba(242,207,99,.13)" stroke="#f6d77a" stroke-width="3" stroke-dasharray="10 7"/><circle cx="${x + w / 2}" cy="${y + h / 2}" r="15" fill="#e8b830" stroke="#c99212"/><path d="M${x + w / 2 - 6} ${y + h / 2}h12M${x + w / 2} ${y + h / 2 - 6}v12" stroke="#5c3a00" stroke-width="3"/></g>`]); }
   if (v === 'classe' && !opz.statica) visti.forEach(id => { if (id !== (tagId || visti[visti.length - 1])) return; const [x, y, w] = boxDi(id), n = esc(diChi(id)), t = PZ[id].nome.replace(/^(Il |La |Le |I |Gli |L’)/, ''); const tx = Math.max(90, Math.min(1310, x + w / 2)), ty = Math.max(24, y - 8), lbl = t.length > 22 ? t.slice(0, 20) + '…' : t, ww = (lbl.length + diChi(id).length) * 6.8 + 40; L.push([98, `<g><rect x="${tx - ww / 2}" y="${ty - 17}" width="${ww}" height="24" rx="12" fill="rgba(10,15,38,.85)" stroke="#c99212"/><text x="${tx}" y="${ty}" text-anchor="middle" font-family="Nunito" font-size="13" fill="#ffe7a3"><tspan font-weight="800">${lbl}</tspan> · ${n}</text></g>`]); });
+  if (v === 'classe' && !opz.mini) pastorelliClasse().forEach(l => L.push(l));   // 13.36
   if (!opz.mini) L.push([99.5, grana()]);
   L.sort((a, b) => a[0] - b[0]);
   return L.map(l => l[1]).join('');
@@ -1014,7 +1062,8 @@ function pannelli() {
   $('vistaMio').textContent = 'Il presepe di ' + (st.breve || st.nome);
   $('data').textContent = d.toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short' });
   $('sottotitolo').textContent = 'Giorno ' + (g + 1) + ' di 20 · ' + d.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
-  $('borsa').textContent = $('borsa2').textContent = '⭐ ' + fmt(st.stelle);
+  $('borsa').textContent = $('borsa2').textContent = $('borsa4').textContent = '⭐ ' + fmt(st.stelle);
+  $('tastoPastorello').hidden = st.livello !== 'bimbo';
   [['vistaMio', vista === 'mio'], ['vistaClasse', vista === 'classe']].forEach(([id, on]) => { $(id).className = 'pill ' + (on ? 'oro scelta' : 'crema'); });
   const oggi = oggiPezzo(), ris = st.risolti.includes(oggi.id), pos = st.posati.includes(oggi.id);
   $('cardOggi').innerHTML = `<h2>${g === 0 ? 'Il primo pezzo' : 'L’enigma del giorno'}</h2><div class="oggi"><div class="medaglia ${ris ? '' : 'chiuso'}">${ris || chi() === 'bimbo' ? miniArte(oggi.id, 1) : '<span class="titolo-oro" style="font-size:56px;line-height:1">?</span>'}</div><div>${ris ? `<p><strong>${oggi.nome}</strong></p><p>${pos ? 'È già nel tuo presepe.' : 'Trovato! Mettilo nel presepe.'}</p>${pos ? '' : `<button class="pill azione" data-metti="${oggi.id}">Mettilo nel presepe</button>`}`
@@ -1039,6 +1088,214 @@ function pannelli() {
   $('classifica').innerHTML = righeClassifica(dati.classifiche.enigmi[chi()]) || '<li><span>Nessuno ha ancora risolto un enigma</span></li>';
 }
 
+
+/* ---------- 13.36 (Rossana 21/12, 00:31 e 00:43): IL PASTORELLO DEI BAMBINI e L'ORTO E IL GREGGE ----------
+   Pastorello: solo per i bambini, gratis, nella Betlemme della 4a in un posto fisso con il nome. Si salva come 8 numeri (le scelte).
+   Orto: 6 aiuole e 6 posti nel recinto; cresce con le ore vere; niente secca, niente scappa. Numeri uguali a Presepe.gs (PRESEPE_SEMI, PRESEPE_BESTIE).
+   Lo script conta le ore con la sua ora: qui il telefono mostra subito, poi vale quello che dice lo script. */
+const ORA_MS = 3600000;
+const VESTI = ['#5e7a3a', '#7a5a3a', '#4f6f8f', '#a3262f', '#c4703a', '#7a3f8a', '#2f6f6a'];
+const MANTI = ['', '#d2bf95', '#e8dcc0', '#8a5a33', '#2f5fb0', '#b8323a', '#4a2370'];
+const PELLI = ['#f6d6b8', '#f0c9a0', '#d9a577', '#a8704a', '#6e4428'];
+const CAPELLI = ['#2a1a10', '#6b4a2a', '#c48a3a', '#e8c070', '#a8452a'];
+const TESTE = ['capo', 'cappello', 'fascia', 'nulla'];
+const TINTE_TESTA = ['#8a6a3a', '#e8dcc0', '#4f6f8f', '#b8323a', '#5e7a3a'];
+const MANI = ['bastone', 'agnello', 'lanterna', 'cesto'];
+const AMICI = ['nessuno', 'pecora', 'cane', 'gallina', 'capretta'];
+const PST = [['veste', VESTI], ['manto', MANTI], ['pelle', PELLI], ['capelli', CAPELLI], ['testa', TESTE], ['tinta', TINTE_TESTA], ['mano', MANI], ['amico', AMICI]];   // l'ordine dei numeri salvati
+const PST_BASE = [3, 2, 1, 1, 2, 2, 0, 0];
+const NOMI_TESTA = { capo: 'Cappuccio', cappello: 'Cappello', fascia: 'Fascia', nulla: 'Niente' };
+const NOMI_MANO = { bastone: 'Bastone', agnello: 'Agnellino', lanterna: 'Lanterna', cesto: 'Cesto di pane' };
+const NOMI_AMICO = { nessuno: 'Nessuno', pecora: 'Pecorella', cane: 'Cane', gallina: 'Gallina', capretta: 'Capretta' };
+const IN_MANO = {
+  bastone: '',
+  agnello: `<g><ellipse cx="0" cy="-24" rx="7.5" ry="5.6" fill="#f8f1e1"/><circle cx="-4" cy="-26" r="3" fill="#f8f1e1" stroke="#d6c8a8" stroke-width=".6"/><circle cx="1" cy="-28" r="3" fill="#f8f1e1" stroke="#d6c8a8" stroke-width=".6"/><ellipse cx="7" cy="-26" rx="3.4" ry="2.8" fill="#f3e2cc"/><circle cx="8" cy="-26.6" r=".7" fill="#2a1a10"/><ellipse cx="5.4" cy="-28.4" rx="2" ry=".9" fill="#e6cdb0"/></g>`,
+  lanterna: `<circle cx="6" cy="-12" r="13" fill="url(#gLuce)" class="tremola"/><path d="M4 -23L6 -18" stroke="#3a2414" stroke-width="1"/><path d="M3 -18h6l-1 9h-4Z" fill="#c99212"/><rect x="4.2" y="-16.5" width="3.6" height="6" fill="#ffd56a"/><path d="M2.6 -9h6.8" stroke="#7a5206" stroke-width="1.4"/>`,
+  cesto: `<path d="M-1 -22h12l-1.6 7.5h-8.8Z" fill="#a5794a"/><path d="M-1 -19.5h12M0 -17h10" stroke="#7a5230" stroke-width=".8"/><path d="M0 -22q5 -8 10 0" stroke="#7a5230" stroke-width="1.3" fill="none"/><ellipse cx="3" cy="-23" rx="2.6" ry="2" fill="#d9a55a"/><ellipse cx="7.4" cy="-23.4" rx="2.6" ry="2" fill="#c98a3a"/>`
+};
+const FASCIA = c => `<path d="M-6.9 -48.2Q0 -51.4 6.9 -48.2" stroke="${c}" stroke-width="2.6" fill="none"/><path d="M-6.6 -48.4l-3 4.2" stroke="${c}" stroke-width="1.8"/>`;
+function pstScelte(n) { const o = {}; PST.forEach(([k, l], i) => { const v = Array.isArray(n) ? +n[i] : PST_BASE[i]; o[k] = l[v >= 0 && v < l.length ? v : PST_BASE[i]]; }); return o; }
+function pastorello(n, x, y, s) {
+  const p = pstScelte(n), o = { veste: p.veste, pelle: p.pelle };
+  if (p.manto) o.manto = p.manto;
+  if (p.testa !== 'capo') o.capelli = p.capelli;
+  if (p.testa === 'capo') o.capo = p.tinta;
+  if (p.testa === 'cappello') o.cappello = p.tinta;
+  if (p.mano === 'bastone') o.bastone = 1;
+  o.extra = (IN_MANO[p.mano] || '') + (p.testa === 'fascia' ? FASCIA(p.tinta) : '');
+  const ax = x + 22 * s * (p.mano === 'bastone' ? 1.12 : 1);
+  const a = p.amico === 'pecora' ? pecora(ax, y + 1, .72 * s, false, 'bruca') : p.amico !== 'nessuno' && CAT[p.amico] ? tr(ax, y + 1, .7 * s, false, CAT[p.amico].art(0, 0)) : '';
+  return fig(x, y, s, o) + a;
+}
+function cartellino(x, y, nome, mio) {
+  const w = nome.length * 5.7 + 14;
+  return `<g><rect x="${(x - w / 2).toFixed(1)}" y="${y + 4}" width="${w.toFixed(1)}" height="15" rx="7.5" fill="rgba(10,15,38,.84)" stroke="${mio ? '#f2cf63' : '#8a6a2a'}" stroke-width="${mio ? 1.6 : .8}"/><text x="${x}" y="${y + 15}" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="10.5" fill="${mio ? '#ffe29a' : '#f6ecd4'}">${esc(nome)}</text></g>`;
+}
+/* Betlemme della 4a: posti fissi fuori dai riquadri di tutti i pezzi fino al 6/1. Oltre i 23 si torna al primo, un po' più a destra. */
+const POSTI_PST = [[232, 480], [318, 478], [400, 482], [470, 478], [276, 506], [360, 508], [440, 510], [300, 542], [392, 544], [872, 560], [952, 560], [912, 584], [872, 608], [952, 606], [1150, 478], [1234, 478], [1318, 478], [1192, 502], [1276, 502], [1358, 502], [345, 520], [912, 626], [1110, 482]];
+function listaPastorelli() {                           // il mio appena vestito c'è subito, anche prima che risponda lo script
+  const l = (dati.classe.pastorelli || []).slice();
+  if (st.livello === 'bimbo' && st.ps && !l.some(x => x[2] === st.io)) l.push([st.nome, st.ps, st.io]);
+  return l;
+}
+const mioPosto = () => { const i = Math.max(0, listaPastorelli().findIndex(x => x[2] === st.io)); return POSTI_PST[i % POSTI_PST.length][0] + Math.floor(i / POSTI_PST.length) * 18; };
+function pastorelliClasse() {
+  return listaPastorelli().map(([nome, n, io], i) => {
+    const [x0, y] = POSTI_PST[i % POSTI_PST.length], x = x0 + Math.floor(i / POSTI_PST.length) * 18, mio = io === st.io;
+    return [zOf(x, y), `<g>${pastorello(mio && st.ps ? st.ps : n, x, y, .8)}${cartellino(x, y, String(nome || ''), mio)}</g>`];
+  });
+}
+
+/* --- il pastorello --- */
+let pstPrima = '';
+function vesti() {
+  if (!st.ps) st.ps = PST_BASE.slice();
+  if (!pstPrima) pstPrima = JSON.stringify(st.ps);
+  const p = pstScelte(st.ps), nome = st.nome || '', togli = s => s.replace(/<ellipse cy="1"[^>]*\/><ellipse cy="0"[^>]*\/><ellipse cy="-.8"[^>]*\/>/, '');
+  const tondi = (i, l) => `<div class="pv-tondi">${l.map((c, v) => `<button type="button" class="pv-tondo ${st.ps[i] === v ? 'on' : ''}" data-pv="${i}:${v}" aria-label="${c ? 'colore ' + (v + 1) : 'senza'}" style="background:${c || 'repeating-linear-gradient(45deg,#f6efd9 0 6px,#d9cba8 6px 12px)'}"></button>`).join('')}</div>`;
+  const icone = (i, l, nomi, vb, arte) => `<div class="pv-tondi">${l.map((k, v) => `<button type="button" class="pv-icona ${st.ps[i] === v ? 'on' : ''}" data-pv="${i}:${v}" aria-label="${nomi[k]}"><svg viewBox="${vb}" aria-hidden="true">${arte(k)}</svg></button>`).join('')}</div>`;
+  const base = { fermo: 1, veste: p.veste, pelle: p.pelle };
+  $('pvCorpo').innerHTML = `<div class="pv-figura"><svg viewBox="-60 -84 140 114" role="img" aria-label="Il pastorello di ${esc(nome)}"><rect x="-60" y="-84" width="140" height="114" fill="#1b2452"/><circle cx="58" cy="-70" r="3" fill="#fff7d6"/><circle cx="-44" cy="-60" r="1.6" fill="#fff7d6"/><circle cx="20" cy="-78" r="1.2" fill="#fff7d6"/><path d="M-60 2C-20 -6 30 -4 80 0V30H-60Z" fill="#a0753f"/><path d="M-60 10C-20 4 30 6 80 10V30H-60Z" fill="#8a9a4c" opacity=".45"/>${pastorello(st.ps, 0, 4, 1.25)}${cartellino(0, 4, nome, true)}</svg></div>
+  <div>
+    <div class="pv-scelta"><h3>Veste</h3>${tondi(0, VESTI)}</div>
+    <div class="pv-scelta"><h3>Mantello</h3>${tondi(1, MANTI)}</div>
+    <div class="pv-scelta"><h3>In testa</h3>${icone(4, TESTE, NOMI_TESTA, '-12 -66 24 26', k => togli(fig(0, 0, 1.18, Object.assign({}, base, k === 'capo' ? { capo: p.tinta } : { capelli: p.capelli }, k === 'cappello' ? { cappello: p.tinta } : {}, k === 'fascia' ? { extra: FASCIA(p.tinta) } : {}))))}${p.testa !== 'nulla' ? `<div style="margin-top:8px">${tondi(5, TINTE_TESTA)}</div>` : ''}</div>
+    <div class="pv-scelta"><h3>Pelle e capelli</h3>${tondi(2, PELLI)}<div style="margin-top:8px">${tondi(3, CAPELLI)}</div></div>
+    <div class="pv-scelta"><h3>In mano</h3>${icone(6, MANI, NOMI_MANO, '-14 -58 30 42', k => togli(fig(0, 0, 1.18, Object.assign({}, base, { capelli: p.capelli }, k === 'bastone' ? { bastone: 1 } : { extra: IN_MANO[k] }))))}</div>
+    <div class="pv-scelta"><h3>Con lui</h3>${icone(7, AMICI, NOMI_AMICO, '-26 -46 52 50', k => k === 'nessuno' ? `<path d="M-12 -28l24 24M12 -28l-24 24" stroke="#c9a46a" stroke-width="3" stroke-linecap="round"/>` : k === 'pecora' ? pecora(-2, 0, 1.3, false, 'bruca') : tr(-4, 0, 1.25, false, CAT[k].art(0, 0)))}</div>
+    <div class="pv-fine"><button type="button" class="pill azione" data-pvfatto>Nella Betlemme della 4a ›</button></div>
+  </div>`;
+}
+function salvaPastorello() {                          // parte solo se è cambiato qualcosa, all'uscita dalla pagina
+  if (!st.ps || !pstPrima || JSON.stringify(st.ps) === pstPrima || st.livello !== 'bimbo' || !dati.aperto) { pstPrima = ''; return; }
+  pstPrima = ''; manda([{ k: 'v', p: st.ps.slice() }]);
+}
+
+/* --- l'orto e il gregge --- */
+const SEMI = { grano: { nome: 'Grano', costo: 5, ore: 3, da: 9 }, fave: { nome: 'Fave', costo: 10, ore: 6, da: 20 }, uva: { nome: 'Uva', costo: 20, ore: 12, da: 45 }, olive: { nome: 'Olive', costo: 40, ore: 24, da: 100 } };
+const BESTIE = { gallina: { nome: 'Gallina', costo: 15, ore: 4, da: 5, cosa: '🥚' }, pecora: { nome: 'Pecorella', costo: 30, ore: 8, da: 12, cosa: '☁️' }, capretta: { nome: 'Capretta', costo: 40, ore: 12, da: 20, cosa: '🥛' }, agnello: { nome: 'Agnellino', costo: 0, ore: 24, da: 0, cosa: '' } };
+const ortoVuoto = () => ({ a: [0, 0, 0, 0, 0, 0], b: [0, 0, 0, 0, 0, 0] });
+function ortoCresce(o, ora) { o.b.forEach((x, i) => { if (x && x[0] === 'agnello' && ora - x[1] >= BESTIE.agnello.ore * ORA_MS) o.b[i] = ['pecora', x[1] + BESTIE.agnello.ore * ORA_MS, 0]; }); return o; }
+/* lo stesso conto di presepeOrto_ nello script; n = {orto, stelle}. Torna true se l'evento ha cambiato qualcosa */
+function ortoApplica(n, e) {
+  const o = ortoCresce(n.orto || ortoVuoto(), Date.now()), i = e.i, t = e.t; n.orto = o;
+  const pronto = (x, ore) => Date.now() - x[1] >= ore * ORA_MS;
+  if (e.a === 'p') { const S = SEMI[e.s]; if (o.a[i] || !S || n.stelle < S.costo) return false; n.stelle -= S.costo; o.a[i] = [e.s, t]; return true; }
+  if (e.a === 'r') { const x = o.a[i]; if (!x || !SEMI[x[0]] || !pronto(x, SEMI[x[0]].ore)) return false; o.a[i] = 0; n.stelle += SEMI[x[0]].da; return true; }
+  if (e.a === 'c') { const B = BESTIE[e.b]; if (o.b[i] || !B || e.b === 'agnello' || n.stelle < B.costo) return false; n.stelle -= B.costo; o.b[i] = [e.b, t, 0]; return true; }
+  if (e.a === 'l') {
+    const x = o.b[i]; if (!x || x[0] === 'agnello' || !BESTIE[x[0]] || !pronto(x, BESTIE[x[0]].ore)) return false;
+    n.stelle += BESTIE[x[0]].da; x[1] = t;
+    if (x[0] === 'pecora') { x[2] = (+x[2] || 0) + 1; const v = o.b.indexOf(0); if (x[2] % 3 === 0 && v >= 0) { o.b[v] = ['agnello', t, 0]; n.nato = 1; } }
+    return true;
+  }
+  return false;
+}
+const PIANTE_X = { grano: [-52, -18, 18, 52], fave: [-48, 0, 48], uva: [-38, 38], olive: [0] };
+function pianta(seme, f, x, y) {                     // f: 0 semina, 1 germoglio, 2 cresce, 3 pronta
+  if (f === 0) return `<ellipse cx="${x - 5}" cy="${y - 2}" rx="2.4" ry="1.6" fill="#e8d2a0"/><ellipse cx="${x + 5}" cy="${y - 1}" rx="2.4" ry="1.6" fill="#e8d2a0"/>`;
+  if (f === 1) return `<path d="M${x} ${y}v-9M${x} ${y - 5}q-6 -4 -9 -2M${x} ${y - 7}q6 -4 9 -2" stroke="#7fb04a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  if (seme === 'grano') {
+    const h = f === 3 ? 40 : 28; let s = '';
+    for (let i = -2; i <= 2; i++) { const xx = x + i * 4, hh = h - Math.abs(i) * 4; s += `<path d="M${xx} ${y}Q${xx + i} ${y - hh / 2} ${xx + i * 2} ${y - hh}" stroke="${f === 3 ? '#c9a040' : '#6e9a3a'}" stroke-width="1.8" fill="none"/>`; if (f === 3) s += `<ellipse cx="${xx + i * 2}" cy="${y - hh - 5}" rx="2.6" ry="6.5" fill="#e8c060" stroke="#a87e22" stroke-width=".7" transform="rotate(${i * 8} ${xx + i * 2} ${y - hh - 5})"/>`; }
+    return s;
+  }
+  if (seme === 'fave') {
+    let s = `<path d="M${x} ${y}V${y - 26}" stroke="#5e8a32" stroke-width="2.4"/>` + [[-9, -12], [9, -16], [-8, -24], [8, -28], [0, -32]].map(([a, b]) => `<ellipse cx="${x + a}" cy="${y + b}" rx="7" ry="4.4" fill="#6fa040" transform="rotate(${a * 3} ${x + a} ${y + b})"/>`).join('');
+    if (f === 3) s += [[-12, -6], [12, -10], [-4, -18]].map(([a, b]) => `<path d="M${x + a - 3} ${y + b - 8}q3 10 7 14q1 -9 -4 -15Z" fill="#9cc458" stroke="#4f7a2a" stroke-width=".9"/>`).join('') + `<circle cx="${x + 2}" cy="${y - 36}" r="2.4" fill="#fff"/><circle cx="${x - 6}" cy="${y - 30}" r="2" fill="#fff"/>`;
+    return s;
+  }
+  if (seme === 'uva') {
+    let s = `<path d="M${x} ${y}V${y - 44}" stroke="#6b4a2a" stroke-width="3"/><path d="M${x - 16} ${y - 34}H${x + 16}" stroke="#6b4a2a" stroke-width="2"/><path d="M${x} ${y - 6}C${x - 10} ${y - 16} ${x + 10} ${y - 24} ${x - 4} ${y - 36}" stroke="#5a3a1a" stroke-width="2" fill="none"/>` + [[-12, -36], [12, -38], [-6, -24], [8, -20], [0, -44]].map(([a, b]) => tr(x + a, y + b, 1.5, a < 0, `<path d="M0 0l-6 -3 3 -5 3 3 3 -3 3 5Z" fill="#5f8f34"/><path d="M0 0l0 -6" stroke="#3f6a22" stroke-width=".6"/>`)).join('');
+    if (f === 3) s += [[-9, -26], [9, -30]].map(([a, b]) => [[0, 0], [-3, 4], [3, 4], [0, 8], [-3, 11], [3, 11], [0, 15]].map(([c, d]) => `<circle cx="${x + a + c}" cy="${y + b + d}" r="2.8" fill="#6a2a7a" stroke="#3a123f" stroke-width=".6"/>`).join('')).join('');
+    return s;
+  }
+  if (seme === 'olive') {
+    if (f === 2) return oliva(x, y, .34, 41);
+    return oliva(x, y, .42, 41) + [[-14, -40], [10, -46], [-4, -54], [18, -34], [-20, -30], [4, -36], [-10, -48]].map(([a, b]) => `<ellipse cx="${x + a}" cy="${y + b}" rx="2.6" ry="3.4" fill="#2e3418"/>`).join('');
+  }
+  return '';
+}
+const AIUOLE = [[105, 128], [300, 128], [495, 128], [105, 240], [300, 240], [495, 240]];
+const POSTI_B = [[105, 486], [300, 486], [495, 486], [105, 596], [300, 596], [495, 596]];
+const faseDi = (t, ore) => { const p = (Date.now() - t) / (ore * ORA_MS); return p >= 1 ? 3 : p >= .5 ? 2 : p >= .12 ? 1 : 0; };
+const quanto = ms => { ms = Math.max(0, ms); const h = Math.floor(ms / ORA_MS), m = Math.ceil((ms % ORA_MS) / 60000); return h ? (m === 60 ? h + 1 + ' h' : h + ' h ' + String(m).padStart(2, '0') + '’') : (m || 1) + ' min'; };
+function barraOrto(cx, y, t, ore) {
+  const p = (Date.now() - t) / (ore * ORA_MS), resto = t + ore * ORA_MS - Date.now();
+  return `<rect x="${cx - 50}" y="${y}" width="100" height="9" rx="4.5" fill="rgba(10,15,38,.6)"/><rect x="${cx - 50}" y="${y}" width="${(100 * Math.max(0, Math.min(1, p))).toFixed(1)}" height="9" rx="4.5" fill="#f2cf63"/><text x="${cx}" y="${y + 27}" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="19" fill="#fff6dc" stroke="#2a1a08" stroke-width="3" paint-order="stroke">🕒 ${quanto(resto)}</text>`;
+}
+const premio = (cx, y, n, icona) => `<g class="or-pronto"><rect x="${cx - 60}" y="${y - 30}" width="120" height="38" rx="19" fill="url(#fzO)" stroke="#c99212" stroke-width="1.5"/><text x="${cx}" y="${y - 4}" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="22" fill="#5c3a00">${icona} +${n} ⭐</text></g>`;
+const PIU = (x, y) => `<circle cx="${x}" cy="${y}" r="17" fill="#e8b830" stroke="#c99212" stroke-width="1.5"/><path d="M${x - 7} ${y}h14M${x} ${y - 7}v14" stroke="#5c3a00" stroke-width="3.4" stroke-linecap="round"/>`;
+function bestia(a, x, y) {
+  if (a === 'pecora' || a === 'agnello') return pecora(x, y, a === 'pecora' ? 2.5 : 1.6, x > 300, a === 'agnello' ? 'bela' : (x / 10) % 2 ? 'bruca' : 'bela');
+  return tr(x, y, 2.3, x > 300, CAT[a].art(0, 0));
+}
+function ortoSvg() {
+  const o = ortoCresce(st.orto || ortoVuoto(), Date.now()), r = rng(19), aperto = dati.aperto; st.orto = o;
+  let s = `<defs><linearGradient id="orCielo" x2="0" y2="1"><stop stop-color="#141c44"/><stop offset="1" stop-color="#34396e"/></linearGradient><linearGradient id="orTerra" x2="0" y2="1"><stop stop-color="#b98c4e"/><stop offset="1" stop-color="#9a6c36"/></linearGradient><linearGradient id="orZolla" x2="0" y2="1"><stop stop-color="#6e4526"/><stop offset="1" stop-color="#55331b"/></linearGradient></defs>`;
+  s += `<rect width="600" height="640" fill="url(#orTerra)"/><rect width="600" height="104" fill="url(#orCielo)"/>`;
+  for (let i = 0; i < 40; i++) s += `<circle cx="${(r() * 600).toFixed(0)}" cy="${(r() * 70).toFixed(0)}" r="${(.5 + r() * 1.2).toFixed(1)}" fill="#fff7d6" opacity="${(.4 + r() * .6).toFixed(2)}"/>`;
+  s += `<path d="M0 104L0 78C80 60 150 84 230 70C320 54 400 80 480 66C540 58 580 70 600 66V104Z" fill="#4a4a7a"/>` + muretto(0, 600, () => 112, 0) + ulivo(48, 116, .85) + cipresso(566, 112, .62) + tr(510, 112, 1.3, false, CAT.covone.art(0, 0));
+  o.a.forEach((a, i) => {
+    const [cx, y] = AIUOLE[i];
+    let g = `<rect x="${cx - 84}" y="${y}" width="168" height="74" rx="18" fill="url(#orZolla)" stroke="#4a2c14" stroke-width="2"/><path d="M${cx - 70} ${y + 22}H${cx + 70}M${cx - 74} ${y + 40}H${cx + 74}M${cx - 70} ${y + 58}H${cx + 70}" stroke="#3e2410" stroke-width="2" opacity=".55"/>`;
+    if (!a) { if (aperto) g += `<rect x="${cx - 78}" y="${y + 6}" width="156" height="62" rx="14" fill="rgba(242,207,99,.08)" stroke="#f6d77a" stroke-width="2.4" stroke-dasharray="9 7"/>` + PIU(cx, y + 37); s += `<g data-aiuola="${i}" role="button" aria-label="Aiuola vuota">${g}</g>`; return; }
+    const S = SEMI[a[0]]; if (!S) return; const fa = faseDi(a[1], S.ore);
+    g += `<g class="${fa === 3 ? 'or-pronto' : ''}">` + PIANTE_X[a[0]].map(dx => pianta(a[0], fa, cx + dx, y + 58)).join('') + `</g>` + (fa === 3 ? premio(cx, y - 2, S.da, '') : barraOrto(cx, y + 80, a[1], S.ore));
+    s += `<g data-aiuola="${i}" role="button" aria-label="${S.nome}">${g}</g>`;
+  });
+  s += `<path d="M0 352C150 342 450 342 600 352V392C450 384 150 384 0 392Z" fill="#d9b77a" opacity=".55"/><ellipse cx="300" cy="530" rx="295" ry="112" fill="#d8b86a" opacity=".35"/>`;
+  for (let x = 16; x <= 584; x += 71) s += `<path d="M${x} 412V386" stroke="#6b4a2a" stroke-width="5" stroke-linecap="round"/>`;
+  s += `<path d="M10 394H590M10 405H590" stroke="#8a5a33" stroke-width="4"/>`;
+  s += st.livello === 'bimbo' && st.ps ? pastorello(st.ps, 44, 372, 1.25) + cartellino(50, 372, st.nome || '', true) : lucerna(44, 372, 1.6, 2);
+  o.b.forEach((b, i) => {
+    const [x, y] = POSTI_B[i];
+    if (!b) { s += `<g data-recinto="${i}" role="button" aria-label="Posto vuoto nel recinto">${aperto ? `<ellipse cx="${x}" cy="${y - 20}" rx="80" ry="36" fill="rgba(242,207,99,.08)" stroke="#f6d77a" stroke-width="2.4" stroke-dasharray="9 7"/>${PIU(x, y - 20)}` : ''}</g>`; return; }
+    const B = BESTIE[b[0]]; if (!B) return; const pronto = b[0] !== 'agnello' && Date.now() - b[1] >= B.ore * ORA_MS;
+    s += `<g data-recinto="${i}" role="button" aria-label="${B.nome}"><rect x="${x - 92}" y="${y - 96}" width="184" height="134" fill="#000" fill-opacity="0"/><ellipse cx="${x}" cy="${y + 2}" rx="66" ry="13" fill="#c9a24c" opacity=".55"/><g class="${pronto ? 'or-pronto' : ''}">${bestia(b[0], x, y)}</g>${pronto ? premio(x, y - 60, B.da, B.cosa) : barraOrto(x, y + 8, b[1], B.ore)}</g>`;
+  });
+  s += `<rect width="600" height="640" filter="url(#fGrana)" opacity=".45" pointer-events="none"/>`;
+  return s;
+}
+function disegnaOrto() { $('orScena').innerHTML = ortoSvg(); $('borsa4').textContent = '⭐ ' + fmt(st.stelle); $('orTitolo').textContent = 'L’orto di ' + (st.breve || st.nome); }
+function ortoFa(e) {
+  if (!dati.aperto) return;
+  e.t = Date.now();
+  const n = { orto: st.orto, stelle: st.stelle };
+  if (!ortoApplica(n, e)) { disegnaOrto(); return; }
+  st.orto = n.orto; st.stelle = n.stelle;
+  manda([e]); disegnaOrto();
+  if (n.nato) avviso('🐑 È nato un agnellino!');
+}
+function vola(testo, el) {
+  const q = $('orBox'), r = el.getBoundingClientRect(), b = q.getBoundingClientRect(), v = document.createElement('div');
+  v.className = 'or-vola'; v.textContent = testo; v.style.left = (r.left - b.left + r.width / 2 - 40) + 'px'; v.style.top = (r.top - b.top) + 'px'; q.appendChild(v); setTimeout(() => v.remove(), 1200);
+}
+function toccaOrto(el) {
+  const i = +(el.dataset.aiuola != null ? el.dataset.aiuola : el.dataset.recinto), o = st.orto || ortoVuoto();
+  if (el.dataset.aiuola != null) {
+    const a = o.a[i]; if (!a) return dati.aperto && sceltaOrto('semi', i);
+    const S = SEMI[a[0]]; if (Date.now() - a[1] < S.ore * ORA_MS) return;
+    vola('+' + S.da + ' ⭐', el); ortoFa({ k: 'o', a: 'r', i });
+  } else {
+    const b = o.b[i]; if (!b) return dati.aperto && sceltaOrto('bestie', i);
+    const B = BESTIE[b[0]]; if (b[0] === 'agnello' || Date.now() - b[1] < B.ore * ORA_MS) return;
+    vola('+' + B.da + ' ⭐', el); ortoFa({ k: 'o', a: 'l', i });
+  }
+}
+function sceltaOrto(tipo, i) {
+  const L = tipo === 'semi' ? SEMI : { gallina: BESTIE.gallina, pecora: BESTIE.pecora, capretta: BESTIE.capretta };
+  const arte = k => tipo === 'semi' ? `<svg viewBox="-60 -70 120 84" aria-hidden="true"><rect x="-60" y="-4" width="120" height="18" rx="8" fill="#6e4526"/>${(PIANTE_X[k].length > 2 ? [-30, 0, 30] : PIANTE_X[k].map(x => x * .8)).map(x => pianta(k, 3, x, 2)).join('')}</svg>` : `<svg viewBox="-40 -40 80 50" aria-hidden="true">${k === 'pecora' ? pecora(0, 4, 1.4, false, 'bruca') : tr(-2, 4, 1.4, false, CAT[k].art(0, 0))}</svg>`;
+  $('finestra').innerHTML = `<button class="chiudi" data-chiudi aria-label="Chiudi">✕</button><h3 class="titolo-oro">${tipo === 'semi' ? 'Cosa pianti?' : 'Chi entra nel recinto?'}</h3>` + Object.entries(L).map(([k, S]) => `<button type="button" class="or-carta ${st.stelle < S.costo ? 'caro' : ''}" data-${tipo === 'semi' ? 'semina' : 'alleva'}="${k}:${i}">${arte(k)}<span><b>${S.nome}</b><small>${tipo === 'semi' ? `🕒 ${S.ore} ore · ⭐ ${S.da}` : `${S.cosa} ogni ${S.ore} ore · ⭐ ${S.da}`}</small></span><span class="or-costo">⭐ ${S.costo}</span></button>`).join('');
+  $('velo').classList.add('on');
+}
+function compraOrto(tipo, v) {
+  const [k, i] = v.split(':'), S = tipo === 'semi' ? SEMI[k] : BESTIE[k];
+  if (!S) return; if (st.stelle < S.costo) { avviso('Servono ⭐ ' + S.costo + ': gioca a un giochino!'); return; }
+  chiudi(); ortoFa(tipo === 'semi' ? { k: 'o', a: 'p', i: +i, s: k } : { k: 'o', a: 'c', i: +i, b: k });
+}
+let tOrto = 0;
+
 /* ---------- copertina e giochini ---------- */
 const GIOCHI = [
   { k: 'albero', g: 0, nome: 'Addobbiamo l’albero', ico: '🎄', testo: 'Luci, palline e regali contro gli elfi Sgraffigna.' },
@@ -1046,7 +1303,12 @@ const GIOCHI = [
   { k: 'panettone', g: 1, nome: 'Panettone goloso', ico: '🍞', testo: 'Nel labirinto, mangia i canditi e scappa dagli elfi.' }
 ];
 function pagina(p) {
+  if (p === 'pastorello' && st.livello !== 'bimbo') p = 'presepe';
+  if (!$('paginaPastorello').hidden && p !== 'pastorello') salvaPastorello();
   $('copertina').hidden = p !== 'copertina'; $('paginaPresepe').hidden = p !== 'presepe'; $('paginaGiochi').hidden = p !== 'giochini'; $('paginaForziere').hidden = p !== 'forziere';
+  $('paginaOrto').hidden = p !== 'orto'; $('paginaPastorello').hidden = p !== 'pastorello';
+  clearInterval(tOrto); if (p === 'orto') { disegnaOrto(); tOrto = setInterval(() => { if (!$('paginaOrto').hidden && !$('velo').classList.contains('on')) disegnaOrto(); }, 30000); }
+  if (p === 'pastorello') { $('pvSotto').textContent = st.breve || st.nome; vesti(); }
   window.scrollTo(0, 0);
   if (typeof AUDIO !== 'undefined') musica();
   if (p === 'copertina') copertina();
@@ -1232,6 +1494,7 @@ function vinto() {
 function chiudi() { if (cor) { clearInterval(cor.timer); if (cor.img && cor.img.startsWith('blob:')) URL.revokeObjectURL(cor.img); } $('velo').classList.remove('on'); cor = null; if (sig) { sig = null; ridisegna(); setTimeout(guardaForziere, 300); } }
 
 document.addEventListener('click', e => {
+  const og = !e.target.closest('button') && e.target.closest('[data-aiuola],[data-recinto]'); if (og) { toccaOrto(og); return; }
   const b = e.target.closest('button'); if (!b) { if (e.target.id === 'velo') chiudi(); return; }
   const A = b.dataset;
   if (A.vai) pagina(A.vai);
@@ -1272,6 +1535,10 @@ document.addEventListener('click', e => {
     pannelli(); disegnaEnigma();
   }
   else if (A.gioca) gioca(A.gioca);
+  else if (A.pv) { const [i, v] = A.pv.split(':').map(Number); st.ps[i] = v; const y = window.scrollY; vesti(); window.scrollTo(0, y); }
+  else if (A.pvfatto != null) { salvaPastorello(); $('paginaPastorello').hidden = true; pagina('presepe'); vista = 'classe'; scelto = null; tagId = null; annullaMano(); disegna(); pannelli(); setTimeout(() => mostra(mioPosto()), 120); }
+  else if (A.semina) compraOrto('semi', A.semina);
+  else if (A.alleva) compraOrto('bestie', A.alleva);
 });
 document.addEventListener('submit', e => { if (e.target.matches('[data-form]')) { e.preventDefault(); prova(); } if (e.target.matches('[data-sigform]')) { e.preventDefault(); rispondi($('fzCampo').value); } if (e.target.matches('[data-nuovo]')) { e.preventDefault(); aggiungi(e.target); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') chiudi(); });
