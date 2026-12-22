@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Presepe Ville</title>
 <meta name="robots" content="noindex">
-<!-- v13.42, 21/12/2026 pomeriggio: GLI ENIGMI IN FILA (in «Gli enigmi» tutti quelli usciti, prima quelli da risolvere, che scorrono di lato; in «Nelle tue mani» solo i pezzi da mettere), riga e bollino rosso degli enigmi da fare sulla porta «Fai il presepe», punti pieni anche per i giorni passati. Prima v13.40, 21/12/2026: IL FORNO NUOVO con la fiamma luminosa, 8 STATUINE NUOVE e 9 OGGETTI DEL PAESE (giare, ceste, sacchi, pesce, legna, formaggi, bancarelle del pesce, della carne e delle verdure), mercato con pomodori e agli appesi al posto della tenda, il pastorello dei bambini con più vestiti e capelli, cordone in testa agli uomini col velo e la barba, AUREOLE LUMINOSE di Maria e Giuseppe, GESÙ BAMBINO di fronte nella raggiera di paglia, il bue con due occhi e le corna in su (Rossana 21/12, 01:22–12:15). Prima v13.36, 21/12/2026: IL PASTORELLO DEI BAMBINI (si veste, va nella Betlemme della 4a con il nome) e L'ORTO E IL GREGGE (crescono con le ore vere e danno stelle), Rossana 21/12 00:31 e 00:43. Prima v13.33, 21/12/2026: la cometa in viaggio verso la grotta dal 18 al 24/12 (proposta A di Rossana). Prima v13.32, 21/12/2026: tre melodie per le zampogne in ordine casuale (Joy to the World, O Come All Ye Faithful). Prima v13.31, 20/12/2026 notte: LE POSADAS (locanda al 21/12, Maria e Giuseppe bussano fino al 23/12 e poi aspettano alla grotta); pozzo al 30/12, pescatore al 28/12, falegname al 29/12. Prima v13.29 (uguale alla 13.23 BETA), 20/12/2026: correzioni di Rossana (profili veloci, Re Magi, luci del paese, stelle cadenti, forziere). 13.21: il forziere della 4a. Si apre dall'app (index.html) e usa il suo login: da solo non mostra dati. -->
+<!-- v13.46, 22/12/2026: SI APRE SUBITO con l'ultima situazione ricordata dal telefono e intanto chiede la nuova; le decorazioni si toccano solo con i dati freschi. Prima v13.42, 21/12/2026 pomeriggio: GLI ENIGMI IN FILA (in «Gli enigmi» tutti quelli usciti, prima quelli da risolvere, che scorrono di lato; in «Nelle tue mani» solo i pezzi da mettere), riga e bollino rosso degli enigmi da fare sulla porta «Fai il presepe», punti pieni anche per i giorni passati. Prima v13.40, 21/12/2026: IL FORNO NUOVO con la fiamma luminosa, 8 STATUINE NUOVE e 9 OGGETTI DEL PAESE (giare, ceste, sacchi, pesce, legna, formaggi, bancarelle del pesce, della carne e delle verdure), mercato con pomodori e agli appesi al posto della tenda, il pastorello dei bambini con più vestiti e capelli, cordone in testa agli uomini col velo e la barba, AUREOLE LUMINOSE di Maria e Giuseppe, GESÙ BAMBINO di fronte nella raggiera di paglia, il bue con due occhi e le corna in su (Rossana 21/12, 01:22–12:15). Prima v13.36, 21/12/2026: IL PASTORELLO DEI BAMBINI (si veste, va nella Betlemme della 4a con il nome) e L'ORTO E IL GREGGE (crescono con le ore vere e danno stelle), Rossana 21/12 00:31 e 00:43. Prima v13.33, 21/12/2026: la cometa in viaggio verso la grotta dal 18 al 24/12 (proposta A di Rossana). Prima v13.32, 21/12/2026: tre melodie per le zampogne in ordine casuale (Joy to the World, O Come All Ye Faithful). Prima v13.31, 20/12/2026 notte: LE POSADAS (locanda al 21/12, Maria e Giuseppe bussano fino al 23/12 e poi aspettano alla grotta); pozzo al 30/12, pescatore al 28/12, falegname al 29/12. Prima v13.29 (uguale alla 13.23 BETA), 20/12/2026: correzioni di Rossana (profili veloci, Re Magi, luci del paese, stelle cadenti, forziere). 13.21: il forziere della 4a. Si apre dall'app (index.html) e usa il suo login: da solo non mostra dati. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Italianno&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -1049,7 +1049,8 @@ const esc = x => String(x == null ? '' : x).replace(/[&<>"']/g, c => ({ '&': '&a
 const VUOTA = () => ({ bimbo: [], grande: [] });
 let dati = { aperto: false, giorno: 0, giocatori: [], classe: { pezzi: {}, deco: [], stelle: 0 }, classifiche: { enigmi: VUOTA(), albero: VUOTA(), stella: VUOTA(), panettone: VUOTA() } };
 let st = { chiave: '', nome: '', livello: 'bimbo', giorno: 0, stelle: 0, punti: 0, risolti: ['capanna'], posati: [], deco: [], dt: 0, record: {} };
-let lettoAlle = 0;
+let lettoAlle = 0, aggiorna = null;                     // 13.46: aggiorna = lettura in corso
+const FRESCHI = 60000;
 const aDeco = a => ({ t: a[0], x: a[1], y: a[2], f: !!a[3] }), daDeco = d => d.f ? [d.t, d.x, d.y, 1] : [d.t, d.x, d.y];
 const diChi = id => id === 'capanna' ? 'tutta la 4a' : (dati.classe.pezzi[id] || ['…'])[0];
 function giornoDi(r) { const g = r.prova ? Number(PONTE.ricorda('giorno') || 0) : r.giorno; return Math.max(0, Math.min(19, g)); }
@@ -1067,8 +1068,8 @@ function prendi(x) {
   n.stelle = Math.max(0, n.stelle);
   st = n;
 }
-function adotta(r) {
-  dati = r; st.giorno = giornoDi(r); lettoAlle = Date.now();
+function adotta(r, quando) {                          // quando = ora della copia del telefono; senza, sono dati appena arrivati
+  dati = r; st.giorno = giornoDi(r); lettoAlle = quando || Date.now(); if (!quando) vecchi = false;
   const k = st.chiave || PONTE.ricorda('chi'), x = r.giocatori.find(g => g.chiave === k) || r.giocatori[0];
   prendi(x);
   $('barraProva').hidden = !r.prova; $('tastoPioggia').hidden = !(r.admin && r.aperto);
@@ -1114,17 +1115,43 @@ function levaPersona(k) { PONTE.togli(k).then(r => { if (st.chiave === k) st.chi
 function ridisegna() {
   if (!$('copertina').hidden) copertina(); else if (!$('paginaGiochi').hidden) { pannelli(); giochini(); } else if (!$('paginaForziere').hidden) forziere(); else { disegna(); pannelli(); }
 }
+/* 13.46: la copia può essere di ieri: il giorno del presepe si ricalcola con l'orologio di Roma */
+const giornoRoma = t => Math.round(Date.parse(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit' }).format(t) + 'T12:00:00Z') / 86400000);
+/* vecchi = sullo schermo c'è la copia e i dati nuovi non sono ancora arrivati. Le decorazioni si salvano tutte insieme: spostarle
+   partendo da una copia vecchia cancellerebbe quelle messe da un altro telefono, quindi per quelle si aspetta. */
+let vecchi = false;
+function aspettaFreschi() {
+  if (!vecchi) return false;
+  if (!aggiorna) rileggi();
+  avviso('Un attimo: arrivano gli ultimi dati…'); return true;
+}
+function rileggi() {
+  if (aggiorna) return aggiorna;
+  return aggiorna = PONTE.leggi().then(r => { aggiorna = null; adotta(r); if (!cor || !$('velo').classList.contains('on')) ridisegna(); PONTE.coda.parti(); },
+    e => { aggiorna = null; if (e.codice !== 'SESSIONE') avviso('Non riesco a collegarmi: vedi la situazione di prima'); });
+}
+function subito() {                                   // apre con la copia del telefono; false = copia assente o rovinata
+  let c = null; try { c = PONTE.copia && PONTE.copia(); } catch (e) { }
+  if (!c) return false;
+  const prima = [dati, st];
+  try {
+    if (!c.r.prova) { c.r.giorno += Math.max(0, giornoRoma(Date.now()) - giornoRoma(c.q)); if (c.r.giorno > 19) c.r.aperto = false; }
+    vecchi = Date.now() - c.q > FRESCHI;
+    adotta(c.r, c.q); document.querySelectorAll('.porta').forEach(b => b.disabled = false); pagina('copertina'); return true;
+  } catch (e) { console.log('Presepe, copia: ' + e); [dati, st] = prima; vecchi = false; document.querySelectorAll('.porta').forEach(b => b.disabled = true); return false; }
+}
 function avvia() {
   document.querySelectorAll('.porta').forEach(b => b.disabled = true);
   if (!PONTE) { $('statoEnigma').textContent = 'Si apre dall’app della 4a'; return; }
   $('chiLista').innerHTML = '<span>Un momento…</span>';
   PONTE.ascolta(r => { adotta(r); if (!cor || !$('velo').classList.contains('on')) ridisegna(); });
+  if (subito()) { rileggi(); return; }
   PONTE.leggi().then(r => { adotta(r); document.querySelectorAll('.porta').forEach(b => b.disabled = false); pagina('copertina'); PONTE.coda.parti(); },
     e => { $('chiLista').innerHTML = `<span>${esc(e.codice === 'AZIONE' ? 'Manca lo script 13.29' : 'Non riesco a collegarmi')}</span> <button class="pill oro" data-riprova>Riprova</button>`; });
 }
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { if (PONTE && st.chiave) { clearTimeout(tInvio); PONTE.coda.parti(); } }
-  else if (PONTE && lettoAlle && Date.now() - lettoAlle > 600000) PONTE.leggi().then(r => { adotta(r); if (!cor) ridisegna(); }, () => { });
+  else if (PONTE && lettoAlle && Date.now() - lettoAlle > 600000) rileggi();
 });
 
 /* ---------- pioggia di stelle: il regalo di Rossana a tutti, si vede una volta per telefono ---------- */
@@ -1224,7 +1251,7 @@ scena.addEventListener('click', e => {
     if (nuovo) avviso('✨ ' + CAT[t].nome + ' nel presepe'); return;
   }
   const q = e.target.closest('[data-deco]');
-  if (q) { const i = +q.dataset.deco; mano = { t: st.deco[i].t, sposta: i }; disegna(); pannelli(); avviso('Tocca il nuovo posto'); }
+  if (q) { if (aspettaFreschi()) return; const i = +q.dataset.deco; mano = { t: st.deco[i].t, sposta: i }; disegna(); pannelli(); avviso('Tocca il nuovo posto'); }
 });
 
 /* ---------- pannelli ---------- */
@@ -1542,6 +1569,7 @@ const GIOCHI = [
   { k: 'panettone', g: 1, nome: 'Panettone goloso', ico: '🍞', testo: 'Nel labirinto, mangia i canditi e scappa dagli elfi.' }
 ];
 function pagina(p) {
+  if (p === 'pastorello' && aspettaFreschi()) return;
   if (p === 'pastorello' && st.livello !== 'bimbo') p = 'presepe';
   if (!$('paginaPastorello').hidden && p !== 'pastorello') salvaPastorello();
   $('copertina').hidden = p !== 'copertina'; $('paginaPresepe').hidden = p !== 'presepe'; $('paginaGiochi').hidden = p !== 'giochini'; $('paginaForziere').hidden = p !== 'forziere';
@@ -1755,7 +1783,7 @@ document.addEventListener('click', e => {
   else if (A.leva) levaPersona(A.leva);
   else if (A.enigma) apriEnigma(A.enigma);
   else if (A.metti || A.scegli) { const id = A.metti || A.scegli; if (dati.aperto && scelto === id && vista === 'mio' && !$('velo').classList.contains('on')) { posa(); return; } annullaMano(); chiudi(); vista = 'mio'; scelto = id; mano = null; disegna(); pannelli(); const bx = boxDi(id); setTimeout(() => mostra(bx[0] + bx[2] / 2), 60); }
-  else if (A.compra) { const c = CAT[A.compra]; if (st.stelle < c.costo) { avviso('Servono ⭐ ' + c.costo + ': gioca a un giochino!'); return; } if (st.deco.length >= 400) { avviso('Il presepe è pieno: togli qualcosa'); return; } annullaMano(); st.stelle -= c.costo; mano = { t: c.id }; scelto = null; vista = 'mio'; disegna(); pannelli(); avviso(c.nome + ': tocca il presepe dove vuoi metterla'); $('cornice').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  else if (A.compra) { if (aspettaFreschi()) return; const c = CAT[A.compra]; if (st.stelle < c.costo) { avviso('Servono ⭐ ' + c.costo + ': gioca a un giochino!'); return; } if (st.deco.length >= 400) { avviso('Il presepe è pieno: togli qualcosa'); return; } annullaMano(); st.stelle -= c.costo; mano = { t: c.id }; scelto = null; vista = 'mio'; disegna(); pannelli(); avviso(c.nome + ': tocca il presepe dove vuoi metterla'); $('cornice').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   else if (A.cat) { cat = A.cat; pannelli(); }
   else if (A.gira != null) { const d = st.deco[mano.sposta]; d.f = !d.f; salva(1); disegna(); }
   else if (A.togli != null) { const ind = Math.floor(CAT[mano.t].costo / 2); st.stelle += ind; st.deco.splice(mano.sposta, 1); mano = null; spesa(ind); salva(1); disegna(); pannelli(); }
