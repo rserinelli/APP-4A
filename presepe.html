@@ -104,6 +104,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .tovaglia{width:100%;max-width:230px;padding:8px 10px;border-radius:14px;background:radial-gradient(ellipse at 50% 30%,#2f8a4f,#1e6b3c 60%,#0f4022);border:1.5px solid #e8b84a90;display:grid;place-items:center}.tovaglia img{width:100%;max-width:190px;height:auto;display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
 .giochetti{display:flex;justify-content:center;gap:6px;height:46px;align-items:center;font-size:clamp(28px,8.6vw,44px);white-space:nowrap}
 .fz-porta{width:min(640px,100%);display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center;text-align:left;border-radius:24px;padding:8px 14px 8px 10px;margin:12px 0 0;color:var(--ink);background:linear-gradient(180deg,rgba(94,24,38,.96),rgba(48,10,24,.96));border:2px solid #f2c94c;box-shadow:0 0 26px rgba(242,207,99,.45),0 14px 40px rgba(0,0,0,.55)}
+.fz-porta.fz-grandi{background:linear-gradient(180deg,rgba(38,52,120,.96),rgba(14,20,58,.97))}
 .fz-porta svg{width:100%;max-height:84px;display:block}
 .fz-porta strong{display:block;font:400 clamp(32px,9.4vw,44px)/.95 Italianno,serif;color:#ffe29a}
 .fz-porta span{display:block;font-size:14px;font-weight:600;line-height:1.3;margin-top:4px}
@@ -122,7 +123,7 @@ button{font:inherit;cursor:pointer;color:inherit}
     <button class="porta notte" data-sala id="portaSala" hidden><div class="tovaglia"><img src="giochi/icona-giochi.webp" width="600" height="233" alt=""></div><strong>Giochi di società</strong><span>Tombola · Mercante · Sette e mezzo</span></button>
   </div>
   <button class="fz-porta tz-porta" id="portaTesori" data-vai="tesori" hidden><svg id="tzMini" viewBox="0 0 150 96" aria-hidden="true"></svg><div><strong>I tesori</strong><span id="statoTesori"></span></div></button>
-  <button class="fz-porta" id="portaForziere" data-vai="forziere" hidden><svg id="fzMini" viewBox="60 45 440 325" aria-hidden="true"></svg><div><strong>Il forziere della 4a</strong><span id="statoForziere"></span></div></button>
+  <button class="fz-porta" id="portaForziere" data-vai="forziere" hidden><svg id="fzMini" viewBox="60 45 440 325" aria-hidden="true"></svg><div><strong id="nomeForziere">Il forziere della 4a</strong><span id="statoForziere"></span></div></button>
 </section>
 
 <style>
@@ -374,7 +375,7 @@ main{max-width:1240px;margin:auto;padding:16px max(4vw,14px) 40px;display:grid;g
   <div class="borsa oro" id="borsa3">⭐ 0</div>
 </header>
 <div class="fz">
-  <p>Chi risolve un sigillo lo apre per tutta la classe.</p>
+  <p id="fzFrase">Chi risolve un sigillo lo apre per tutta la classe.</p>
   <div class="fz-scelte" id="fzScelte"></div>
   <svg id="fzCassa" viewBox="0 0 560 400" role="group" aria-label="Forziere con cinque sigilli"></svg>
   <div id="fzStato" aria-live="polite"></div>
@@ -1223,7 +1224,7 @@ function zOf(x, y) {
   return 70.2 + cl((y - p) / 70 * 24, 0, 24);
 }
 
-document.body.insertAdjacentHTML('afterbegin', `<svg aria-hidden="true" width="0" height="0" style="position:absolute">${DEFS}<defs><linearGradient id="fzO" x2="0" y2="1"><stop stop-color="#fff2b8"/><stop offset=".45" stop-color="#e9bb3c"/><stop offset="1" stop-color="#a8740c"/></linearGradient><linearGradient id="fzW" x2="0" y2="1"><stop stop-color="#8a5228"/><stop offset="1" stop-color="#43230f"/></linearGradient><radialGradient id="fzL"><stop stop-color="#fff7cf"/><stop offset=".4" stop-color="#f2cf63" stop-opacity=".7"/><stop offset="1" stop-color="#f2cf63" stop-opacity="0"/></radialGradient><radialGradient id="fzR" cx=".35" cy=".3"><stop stop-color="#ff8d7a"/><stop offset="1" stop-color="#8f1420"/></radialGradient></defs></svg>`);
+document.body.insertAdjacentHTML('afterbegin', `<svg aria-hidden="true" width="0" height="0" style="position:absolute">${DEFS}<defs><radialGradient id="fzB" cx=".38" cy=".3" r=".8"><stop stop-color="#8fb4f0"/><stop offset=".5" stop-color="#3563b5"/><stop offset="1" stop-color="#1a3a78"/></radialGradient><linearGradient id="fzO" x2="0" y2="1"><stop stop-color="#fff2b8"/><stop offset=".45" stop-color="#e9bb3c"/><stop offset="1" stop-color="#a8740c"/></linearGradient><linearGradient id="fzW" x2="0" y2="1"><stop stop-color="#8a5228"/><stop offset="1" stop-color="#43230f"/></linearGradient><radialGradient id="fzL"><stop stop-color="#fff7cf"/><stop offset=".4" stop-color="#f2cf63" stop-opacity=".7"/><stop offset="1" stop-color="#f2cf63" stop-opacity="0"/></radialGradient><radialGradient id="fzR" cx=".35" cy=".3"><stop stop-color="#ff8d7a"/><stop offset="1" stop-color="#8f1420"/></radialGradient></defs></svg>`);
 
 /* ---------- stato ---------- */
 /* I dati veri arrivano dall'app che apre questa pagina (PRESEPE_PONTE): login, script e coda dei salvataggi sono i suoi. */
@@ -1645,7 +1646,7 @@ function tesori(qui) {
   $('tzFrase').textContent = bimbo ? 'Vinci un tesoro per il presepe e un vestito per il pastorello.' : 'Vinci un tesoro per il tuo presepe.';
   $('tzLista').innerHTML = TESORI.map(c => { const v = vinto5(c.id), m = st.deco.some(d => d.t === c.id);
     const via = ([ico, testo, q, dove, elenco]) => { const [n, su] = q(st.ts); return `<div class="tz-via"><b><span>${ico}</span><span>${testo}</span><em>${mila(Math.min(n, su))} su ${mila(su)}</em></b><span class="ts-barra"><i style="width:${Math.round(100 * Math.min(1, n / Math.max(1, su)))}%"></i></span>${elenco ? `<div class="tz-g">${GIOCHI.filter(x => x.g <= st.giorno).map(x => `<span class="${st.ts.g[x.k] ? 'f' : ''}" role="img" aria-label="${x.nome}">${x.ico}</span>`).join('')}</div>` : ''}<div class="tz-b">${dove.map(([p, t]) => `<button class="pill oro" data-vai="${p}">${t} ›</button>`).join('')}</div></div>`; };
-    return `<li id="tz_${c.id}" class="${v ? 'si' : ''} ${qui === c.id ? 'qui' : ''}"><div class="tz-d">${miniDeco(c.id)}${bimbo ? '<i>+</i>' + vestitoDi(c.id) : ''}</div><h2>${v ? '✓ ' : ''}${c.nome}${bimbo ? ` <small>e il vestito «${PREMI[c.id][1]}»</small>` : ''}</h2>${v ? `<div class="tz-b"><button class="pill ${m ? 'crema' : 'oro'}" data-tesoro="${c.id}">${m ? 'Spostalo nel presepe' : 'Mettilo nel presepe'}</button>${bimbo ? `<button class="pill oro" data-vestipremio="${c.id}">Vesti il pastorello</button>` : ''}</div>` : VIE[c.id].map(via).join('<div class="tz-o">oppure</div>')}</li>`; }).join('');
+    return `<li id="tz_${c.id}" class="${v ? 'si' : ''} ${qui === c.id ? 'qui' : ''}"><div class="tz-d">${miniDeco(c.id)}${bimbo ? '<i>+</i>' + vestitoDi(c.id) : ''}</div><h2>${v ? '✓ ' : ''}${c.nome}${bimbo ? ` <small>e il vestito «${PREMI[c.id][1]}»</small>` : ''}</h2>${v ? `<div class="tz-b"><button class="pill ${m ? 'crema' : 'oro'}" data-tesoro="${c.id}">${m ? 'Spostalo nel presepe' : 'Mettilo nel presepe'}</button>${bimbo ? `<button class="pill oro" data-vestipremio="${c.id}">Vesti il pastorello</button>` : ''}</div>` : VIE[c.id].filter(x => bimbo || !dati.forzieri['f1.g'] || x[0] !== '🔴').map(via).join('<div class="tz-o">oppure</div>')}</li>`; }).join('');
   if (qui) setTimeout(() => { const e = $('tz_' + qui); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60);
 }
 function portaTesori() {
@@ -1654,13 +1655,14 @@ function portaTesori() {
   metti('tzMini', 't', () => `<g transform="translate(40 62) scale(.72)">${CAT.tsAngelo.art(0, 0)}</g><g transform="translate(108 90) scale(.92)">${CAT.tsPavone.art(0, 0)}</g>`);
   $('statoTesori').textContent = n === 5 ? '✓ Li hai vinti tutti!' : n ? `${n} ${n === 1 ? 'vinto' : 'vinti'} su 5 · scopri come vincere gli altri` : 'Scopri come vincere i cinque tesori' + (st.livello === 'bimbo' ? ' e i vestiti speciali' : '');
 }
+const comeSi = c => c.id === 'tsPavone' && deiGrandi() ? 'Batti 3 volte un tuo record nei giochini' : c.come;
 function bottegaTesori() {
   return TESORI.map(c => { const v = vinto5(c.id), m = st.deco.some(d => d.t === c.id), [n, q] = c.quanti(st.ts);
-    return `<button class="merce crema ts ${v ? 'si' : 'no'}${v && !m ? ' att' : ''}" data-tesoro="${c.id}">${miniDeco(c.id)}<span class="ts-n">${c.nome}</span>${v ? `<b class="ts-ok">${m ? '✓ nel presepe' : 'Mettilo!'}</b>` : `<small>${c.come}</small><span class="ts-barra"><i style="width:${Math.round(100 * Math.min(1, n / Math.max(1, q)))}%"></i></span><b>${fmt(Math.min(n, q))} su ${fmt(q)}</b>`}</button>`; }).join('');
+    return `<button class="merce crema ts ${v ? 'si' : 'no'}${v && !m ? ' att' : ''}" data-tesoro="${c.id}">${miniDeco(c.id)}<span class="ts-n">${c.nome}</span>${v ? `<b class="ts-ok">${m ? '✓ nel presepe' : 'Mettilo!'}</b>` : `<small>${comeSi(c)}</small><span class="ts-barra"><i style="width:${Math.round(100 * Math.min(1, n / Math.max(1, q)))}%"></i></span><b>${fmt(Math.min(n, q))} su ${fmt(q)}</b>`}</button>`; }).join('');
 }
 function toccaTesoro(id) {
   const c = CAT[id]; if (!c) return;
-  if (!vinto5(id)) { avviso(c.come + ' e sarà tuo!'); return; }
+  if (!vinto5(id)) { avviso(comeSi(c) + ' e sarà tuo!'); return; }
   if (!dati.aperto || aspettaFreschi()) return;
   chiudi(); annullaMano();
   const i = st.deco.findIndex(d => d.t === id);
@@ -1978,7 +1980,7 @@ function copertina() {
   $('statoGiochi').textContent = GIOCHI.filter(x => x.g <= st.giorno).length + ' giochini · classifiche';
   portaTesori();
   const fz = forzieriUsciti().pop(); $('portaForziere').hidden = !fz;
-  if (fz) { const n = sigilli(fz.id).filter(Boolean).length; $('fzMini').innerHTML = cassaSvg(sigilli(fz.id), 1); $('statoForziere').textContent = n === 5 ? 'Aperto! 100 ⭐ a tutta la 4a' : (n === 1 ? '1 sigillo aperto' : n + ' sigilli aperti') + ' su 5 · 100 ⭐ per tutti'; }
+  if (fz) { $('nomeForziere').textContent = nomeForziere(); $('portaForziere').classList.toggle('fz-grandi', deiGrandi()); const n = sigilli(fz.id).filter(Boolean).length; $('fzMini').innerHTML = cassaSvg(sigilli(fz.id), 1); $('statoForziere').textContent = n === 5 ? 'Aperto! 100 ⭐ ' + (fz.id === 'f1' && !deiGrandi() ? 'a tutta la 4a' : aChi()) : (n === 1 ? '1 sigillo aperto' : n + ' sigilli aperti') + ' su 5 · 100 ⭐ ' + (deiGrandi() ? 'per tutti i grandi' : 'per tutti'); }
 }
 function giochini() {
   $('borsa2').textContent = '⭐ ' + fmt(st.stelle);
@@ -2029,8 +2031,12 @@ const FORZIERI = [
 ];
 let fzId = '', sig = null, inviati = [];                 // sig = sigillo nella finestra; inviati = risposte giuste di cui lo script non ha ancora detto l'esito
 const forzieriUsciti = () => FORZIERI.filter(f => f.g <= st.giorno);
-const veri = f => dati.forzieri && dati.forzieri[f] || [null, null, null, null, null];   // quelli confermati dallo script
-const sigilli = f => veri(f).map((a, i) => { const q = !a && inviati.find(q => q.f === f && q.s === i && !q.tardi); return a || (q ? [q.nome, q.io, 0] : null); });   // risposta giusta = aperto subito, senza aspettare Google
+/* 13.59 (Rossana 23/12): due forzieri separati, dei bambini (f1…) e dei grandi (f1.g…). Con lo script di prima resta quello solo */
+const deiGrandi = () => chi() !== 'bimbo' && !!(dati.forzieri && dati.forzieri['f1.g']);
+const chiaveF = (f, l) => (l || chi()) !== 'bimbo' && dati.forzieri && dati.forzieri[f + '.g'] ? f + '.g' : f;
+const nomeForziere = () => deiGrandi() ? 'Il forziere dei grandi' : 'Il forziere della 4a', aChi = () => deiGrandi() ? 'a tutti i grandi' : dati.forzieri['f1.g'] ? 'a tutti i bambini' : 'a tutta la 4a';
+const veri = (f, l) => dati.forzieri && dati.forzieri[chiaveF(f, l)] || [null, null, null, null, null];   // quelli confermati dallo script
+const sigilli = f => veri(f).map((a, i) => { const q = !a && inviati.find(q => q.f === f && q.l === chi() && q.s === i && !q.tardi); return a || (q ? [q.nome, q.io, 0] : null); });   // risposta giusta = aperto subito, senza aspettare Google
 const pulita = x => String(x || '').slice(0, 60).toUpperCase().replace(/[‘’]/g, "'").normalize('NFD').replace(/[^A-Z0-9 ']/g, '').trim().replace(/^(UN|UNA|UNO|IL|LO|LA|L|I|GLI|LE)[ ']+/, '').replace(/[^A-Z0-9]/g, '');   // come presepeRisposta4a_
 const inArrivo = (f, s) => ((PONTE.coda.di(st.chiave) || {}).eventi || []).some(e => e.k === 'f' && e.f === f && e.s === s);
 const POSTI = [[150, 272], [215, 300], [280, 310], [345, 300], [410, 272]], STELLINA = 'M0-11 3-3 11-3 5 2 7 10 0 5-7 10-5 2-11-3-3-3Z';
@@ -2043,17 +2049,18 @@ function cassaSvg(ap, mini) {
  <g class="fz-cop"><path d="M76 196V130Q76 58 170 58H390Q484 58 484 130V196Z" fill="url(#fzW)" stroke="#2b1508" stroke-width="3"/>${[88, 118, 150].map(y => `<path d="M84 ${y}H476" stroke="#2b1508" stroke-width="2" opacity=".55"/>`).join('')}${[118, 202, 358, 442].map(x => `<rect x="${x - 9}" y="60" width="18" height="136" fill="url(#fzO)"/><circle cx="${x}" cy="88" r="4" fill="#7a5206"/><circle cx="${x}" cy="150" r="4" fill="#7a5206"/>`).join('')}<rect x="74" y="178" width="412" height="20" rx="5" fill="url(#fzO)"/></g>
  <path d="M80 196H480L468 358H92Z" fill="url(#fzW)" stroke="#2b1508" stroke-width="3"/>${[236, 278, 320].map(y => `<path d="M86 ${y}H474" stroke="#2b1508" stroke-width="2" opacity=".55"/>`).join('')}${chiodi}
  <rect x="76" y="194" width="408" height="16" rx="5" fill="url(#fzO)"/><path d="M250 190H310V232Q280 256 250 232Z" fill="url(#fzO)" stroke="#7a5206" stroke-width="2"/><circle cx="280" cy="214" r="7" fill="#3a1d08"/><path d="M277 216H283L286 232H274Z" fill="#3a1d08"/></g>`
-  + POSTI.map(([x, y], i) => `<g ${mini ? '' : `class="fz-sig" data-sigillo="${i}" role="button" tabindex="0" aria-label="Sigillo ${i + 1}, ${F.sigilli[i].n}${ap[i] ? ', aperto' : ''}"`}>${mini ? '' : `<circle cx="${x}" cy="${y}" r="34" fill="transparent"/>`}<circle class="fz-bordo" cx="${x}" cy="${y}" r="29" fill="url(#${ap[i] ? 'fzO' : 'fzR'})" stroke="${ap[i] ? '#fff2b8' : '#5a0a12'}" stroke-width="3"/>${ap[i] ? `<path d="M${x - 12} ${y}l9 10 16-19" fill="none" stroke="#5c3a00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>` : mini ? '' : `<text x="${x}" y="${y + 9}" text-anchor="middle" font-family="Cinzel" font-weight="800" font-size="26" fill="#ffd9c9">${i + 1}</text>`}</g>`).join('');
+  + POSTI.map(([x, y], i) => `<g ${mini ? '' : `class="fz-sig" data-sigillo="${i}" role="button" tabindex="0" aria-label="Sigillo ${i + 1}, ${F.sigilli[i].n}${ap[i] ? ', aperto' : ''}"`}>${mini ? '' : `<circle cx="${x}" cy="${y}" r="34" fill="transparent"/>`}<circle class="fz-bordo" cx="${x}" cy="${y}" r="29" fill="url(#${ap[i] ? 'fzO' : deiGrandi() ? 'fzB' : 'fzR'})" stroke="${ap[i] ? '#fff2b8' : deiGrandi() ? '#0f2a5e' : '#5a0a12'}" stroke-width="3"/>${ap[i] ? `<path d="M${x - 12} ${y}l9 10 16-19" fill="none" stroke="#5c3a00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>` : mini ? '' : `<text x="${x}" y="${y + 9}" text-anchor="middle" font-family="Cinzel" font-weight="800" font-size="26" fill="#ffd9c9">${i + 1}</text>`}</g>`).join('');
 }
 function forziere() {
   const us = forzieriUsciti(); if (!us.length) return pagina('copertina');
   const F = us.find(f => f.id === fzId) || us[us.length - 1]; fzId = F.id;
   const ap = sigilli(F.id), n = ap.filter(Boolean).length, gg = f => dataDi(f.g).toLocaleDateString('it-IT', { day: 'numeric', month: 'long' });
   $('fzGiorno').textContent = dataDi(F.g).toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' }) + ' · ' + (chi() === 'bimbo' ? 'Bambini' : 'Grandi');
+  $('fzFrase').textContent = deiGrandi() ? 'Chi risolve un sigillo lo apre per tutti i grandi.' : 'Chi risolve un sigillo lo apre per tutta la classe.'; $('paginaForziere').classList.toggle('fz-grandi', deiGrandi());
   $('borsa3').textContent = '⭐ ' + fmt(st.stelle);
   $('fzScelte').innerHTML = us.length > 1 ? us.map(f => `<button class="pill ${f === F ? 'oro scelta' : 'crema'}" data-forziere="${f.id}">${gg(f)}</button>`).join('') : '';
   $('fzCassa').innerHTML = cassaSvg(ap);
-  $('fzStato').textContent = n === 5 ? 'Forziere aperto! +100 ⭐ a tutta la 4a' : n + ' su 5 aperti' + (dati.aperto ? ' · c’è tempo fino al 6 gennaio' : '');
+  $('fzStato').textContent = n === 5 ? 'Forziere aperto! +100 ⭐ ' + (F.id === 'f1' && !deiGrandi() ? 'a tutta la 4a' : aChi()) : n + ' su 5 aperti' + (dati.aperto ? ' · c’è tempo fino al 6 gennaio' : '');
   $('fzNomi').innerHTML = F.sigilli.map((s, i) => `<li>${ap[i] ? `<div class="fz-ok"><b>${i + 1} · ${s.n}</b>aperto da ${esc(ap[i][0])} · +30 ⭐</div>` : `<button data-sigillo="${i}" ${dati.aperto ? '' : 'disabled'}><b>${i + 1} · ${s.n}</b>${inArrivo(F.id, i) ? '⏳ risposta in arrivo' : dati.aperto ? 'da risolvere' : 'rimasto chiuso'}</button>`}</li>`).join('');
   $('fzProva').hidden = !dati.prova;
 }
@@ -2067,8 +2074,8 @@ function rispondi(x) {
   if (!sig || sig.via) return;
   if (!pulita(x)) return;
   if (!sig.e.r.includes(pulita(x))) { $('fzErr').textContent = 'Non è questa: riprova.'; const f = $('finestra'); f.classList.remove('scuoti'); void f.offsetWidth; f.classList.add('scuoti'); return; }
-  const q = { f: sig.f, s: sig.s, io: sig.io, nome: st.nome + (st.legame ? ' (' + st.legame + ')' : '') }; sig.via = 1; inviati.push(q);
-  esitoSigillo('Sigillo aperto!', 'L’hai aperto tu, per tutta la 4a.\n+30 ⭐');
+  const q = { f: sig.f, l: chi(), s: sig.s, io: sig.io, nome: st.nome + (st.legame ? ' (' + st.legame + ')' : '') }; sig.via = 1; inviati.push(q);
+  esitoSigillo('Sigillo aperto!', `L’hai aperto tu, ${deiGrandi() ? 'per tutti i grandi' : 'per tutta la 4a'}.\n+30 ⭐`);
   Promise.resolve(manda([{ k: 'f', f: q.f, s: q.s, r: pulita(x) }])).then(ok => {
     if (!inviati.includes(q)) return;                    // l'esito è già arrivato
     if (ok) { inviati.splice(inviati.indexOf(q), 1); if (eQui(q) || (!$('paginaForziere').hidden && !$('velo').classList.contains('on'))) { sig = { f: q.f, s: q.s, via: 1 }; $('velo').classList.add('on'); esitoSigillo('Non ancora', 'Il sigillo non si è aperto: riprova.'); } }
@@ -2081,22 +2088,22 @@ function esitoSigillo(titolo, testo) { $('finestra').classList.remove('scuoti');
 /* lo script ha risposto: il sigillo è mio o l'ha appena aperto un compagno */
 function guardaInviati() {
   inviati.slice().forEach(q => {
-    const a = veri(q.f)[q.s]; if (!a) return;
+    const a = veri(q.f, q.l)[q.s]; if (!a) return;
     inviati.splice(inviati.indexOf(q), 1);
     if (a[1] === q.io && !q.tardi) return;                // già detto al tocco
     if (!eQui(q) && ($('velo').classList.contains('on') || $('paginaForziere').hidden)) return;   // sta facendo altro: lo vede nel forziere
     sig = { f: q.f, s: q.s, via: 1 }; $('velo').classList.add('on');
-    if (a[1] === q.io) esitoSigillo('Sigillo aperto!', 'L’hai aperto tu, per tutta la 4a.\n+30 ⭐');
+    if (a[1] === q.io) esitoSigillo('Sigillo aperto!', `L’hai aperto tu, ${deiGrandi() ? 'per tutti i grandi' : 'per tutta la 4a'}.\n+30 ⭐`);
     else esitoSigillo('Giusto!', `Bravo, ma ${esc(a[0])} è arrivato\nun attimo prima: il sigillo è già aperto.`);
   });
 }
 /* le 100 stelle a tutta la classe: le conta lo script, qui si vedono cadere una volta per telefono */
 function guardaForziere() {
-  const pieni = forzieriUsciti().filter(f => veri(f.id).every(Boolean)).map(f => f.id), visti = (PONTE.ricorda('forzieri') || '').split(','), nuovi = pieni.filter(f => !visti.includes(f));
+  const id = f => chiaveF(f), pieni = forzieriUsciti().filter(f => veri(f.id).every(Boolean)).map(f => id(f.id)), visti = (PONTE.ricorda('forzieri') || '').split(','), nuovi = pieni.filter(f => !visti.includes(f));
   if (!nuovi.length || cor || $('velo').classList.contains('on')) return;
   if (document.querySelector('.pioggia')) { setTimeout(guardaForziere, 2000); return; }
-  PONTE.ricorda('forzieri', pieni.join(','));
-  piovono(nuovi.length * 100, 'Forziere aperto!', 'a tutta la 4a');
+  PONTE.ricorda('forzieri', visti.concat(nuovi).filter(Boolean).join(','));
+  piovono(nuovi.length * 100, 'Forziere aperto!', aChi());
 }
 function richiudi(b) { b.disabled = true; PONTE.richiudi(fzId).then(r => { PONTE.ricorda('forzieri', ''); b.disabled = false; adotta(r); forziere(); }, e => { b.disabled = false; $('fzStato').textContent = e.message; }); }
 $('fzCassa').addEventListener('click', e => { const g = e.target.closest('[data-sigillo]'); if (g) apriSigillo(+g.dataset.sigillo); });
