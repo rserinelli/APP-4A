@@ -1047,7 +1047,7 @@ const STELLE_ENIGMA = 60;
 const CIELO = 45000;                                   // stelle di tutta la classe per accendere tutto il cielo
 const esc = x => String(x == null ? '' : x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const VUOTA = () => ({ bimbo: [], grande: [] });
-let dati = { aperto: false, giorno: 0, giocatori: [], classe: { pezzi: {}, deco: [], stelle: 0 }, classifiche: { enigmi: VUOTA(), albero: VUOTA(), stella: VUOTA(), panettone: VUOTA() } };
+let dati = { aperto: false, giorno: 0, giocatori: [], classe: { pezzi: {}, deco: [], stelle: 0 }, classifiche: { enigmi: VUOTA(), albero: VUOTA(), stella: VUOTA(), panettone: VUOTA(), barchette: VUOTA(), mercato: VUOTA(), desideri: VUOTA() } };
 let st = { chiave: '', nome: '', livello: 'bimbo', giorno: 0, stelle: 0, punti: 0, risolti: ['capanna'], posati: [], deco: [], dt: 0, record: {} };
 let lettoAlle = 0, aggiorna = null;                     // 13.46: aggiorna = lettura in corso
 const FRESCHI = 60000;
@@ -1094,10 +1094,11 @@ function righeClassifica(l) {
   return l.map((r, i) => i < 10 || r[3] === st.io ? `<li class="${r[3] === st.io ? 'io' : ''}"><span>${['🥇', '🥈', '🥉'][i] || (i + 1) + '°'} ${esc(r[0])}${r[1] ? ` <small>(${esc(r[1])})</small>` : ''}</span><span class="n">${fmt(r[2])}</span></li>` : '').join('');
 }
 function gioca(k) {
+  if (!PONTE.giochi && GIOCHI.findIndex(x => x.k === k) > 2) { avviso('È nuovo! Chiudi l’app del tutto e riaprila.'); return; }   // 13.54: l'app aperta è ancora quella di prima
   if (suona) AUDIO.pause();
   PONTE.gioca(k, { nome: st.nome, livello: st.livello, record: st.record[k] || 0, io: st.io }, punti => {
     st.record[k] = Math.max(st.record[k] || 0, punti); const liv = st.livello; if (!$('paginaGiochi').hidden) giochini();
-    return Promise.resolve(manda([{ k: 'g', gioco: k, punti }])).then(ok => ok ? dati.classifiche[k][liv] : null);
+    return Promise.resolve(manda([{ k: 'g', gioco: k, punti }])).then(ok => ok ? (dati.classifiche[k] || VUOTA())[liv] : null);
   });
 }
 function cambiaGiorno(n) { const g = Math.max(0, Math.min(19, st.giorno + n)); PONTE.ricorda('giorno', String(g)); st.giorno = g; scelto = null; annullaMano(); disegna(); pannelli(); }
@@ -1566,8 +1567,11 @@ let tOrto = 0;
 const GIOCHI = [
   { k: 'albero', g: 0, nome: 'Addobbiamo l’albero', ico: '🎄', testo: 'Luci, palline e regali contro gli elfi Sgraffigna.' },
   { k: 'stella', g: 0, nome: 'Missione stella', ico: '⭐', testo: 'Porta la stella alla grotta tra nuvole e vento.' },
-  { k: 'panettone', g: 1, nome: 'Panettone goloso', ico: '🍞', testo: 'Nel labirinto, mangia i canditi e scappa dagli elfi.' }
-];
+  { k: 'panettone', g: 1, nome: 'Panettone goloso', ico: '🍞', testo: 'Nel labirinto, mangia i canditi e scappa dagli elfi.' },
+  { k: 'barchette', g: 4, nome: 'Barchette sul ruscello', ico: '⛵', testo: 'Porta la barchetta tra i sassi e raccogli i lumini.' },
+  { k: 'mercato', g: 9, nome: 'Il banco del mercato', ico: '🍊', testo: 'Servi i clienti nell’ordine giusto, prima che se ne vadano.' },
+  { k: 'desideri', g: 14, nome: 'Acchiappa i desideri', ico: '🌠', testo: 'Unisci le stelle uguali prima che tocchino terra.' }
+];   // gli ultimi tre dalla 13.54
 function pagina(p) {
   if (p === 'pastorello' && aspettaFreschi()) return;
   if (p === 'pastorello' && st.livello !== 'bimbo') p = 'presepe';
@@ -1607,7 +1611,7 @@ function copertina() {
 function giochini() {
   $('borsa2').textContent = '⭐ ' + fmt(st.stelle);
   $('sottoGiochi').textContent = 'Classifiche ' + (chi() === 'bimbo' ? 'Bambini' : 'Grandi') + ' · un record per ognuno';
-  $('listaGiochi').innerHTML = GIOCHI.map(x => { const ok = x.g <= st.giorno, t = dati.classifiche[x.k][chi()], mio = st.record[x.k]; return `<section class="card gioco ${ok ? '' : 'chiuso'}"><div class="ico">${ok ? x.ico : '🔒'}</div><div><h3>${x.nome}</h3><p>${ok ? x.testo : 'Si apre il ' + dataDi(x.g).toLocaleDateString('it-IT', { day: 'numeric', month: 'long' })}</p>${ok ? `<ol>${t.slice(0, 3).map((r, i) => `<li>${['🥇', '🥈', '🥉'][i]} ${esc(r[0])} · ${fmt(r[2])}</li>`).join('') || '<li>Classifica ancora vuota</li>'}<li>${mio ? 'Il tuo record · ' + fmt(mio) : 'Non hai ancora un record'}</li></ol>` : ''}${ok && dati.aperto ? `<button class="pill azione" data-gioca="${x.k}">▶ Gioca</button>` : ''}</div></section>`; }).join('');
+  $('listaGiochi').innerHTML = GIOCHI.map(x => { const ok = x.g <= st.giorno, t = (dati.classifiche[x.k] || VUOTA())[chi()], mio = st.record[x.k]; return `<section class="card gioco ${ok ? '' : 'chiuso'}"><div class="ico">${ok ? x.ico : '🔒'}</div><div><h3>${x.nome}</h3><p>${ok ? x.testo : 'Si apre il ' + dataDi(x.g).toLocaleDateString('it-IT', { day: 'numeric', month: 'long' })}</p>${ok ? `<ol>${t.slice(0, 3).map((r, i) => `<li>${['🥇', '🥈', '🥉'][i]} ${esc(r[0])} · ${fmt(r[2])}</li>`).join('') || '<li>Classifica ancora vuota</li>'}<li>${mio ? 'Il tuo record · ' + fmt(mio) : 'Non hai ancora un record'}</li></ol>` : ''}${ok && dati.aperto ? `<button class="pill azione" data-gioca="${x.k}">▶ Gioca</button>` : ''}</div></section>`; }).join('');
 }
 
 /* ---------- il forziere della 4a: 5 sigilli, il primo che risolve apre per tutti ----------
@@ -1625,6 +1629,30 @@ const FORZIERI = [
       grande: { t: 'Sei parole in fila, un posto solo.\n\nSera · Tramonto · Alba\nLuna · Lume · Aurora', r: ['STALLA'] } },
     { n: 'La domanda', bimbo: { t: 'Chi annuncia ai pastori che è nato Gesù?', o: ['I Re Magi', 'Un angelo', 'Erode', 'Un fornaio'], r: ['ANGELO'] },
       grande: { t: 'Tre scrigni: oro, incenso, mirra.\nLe etichette sono tutte e tre sbagliate.\nApri quello con scritto «Oro» e dentro c’è la mirra.\nDov’è l’oro?', o: ['Nello scrigno «Oro»', 'Nello scrigno «Incenso»', 'Nello scrigno «Mirra»', 'Non si può sapere'], r: ['NELLOSCRIGNOINCENSO'] } }
+  ] },
+  { id: 'f2', g: 9, sigilli: [
+    { n: 'I numeri', bimbo: { t: 'Quale numero viene dopo?', seq: ['1', '1', '2', '3', '5', '8', '?'], o: ['10', '11', '13', '15'], r: ['13'] },
+      grande: { t: 'Una bilancia a due piatti e quattro pesi soltanto.\nMettendoli su uno o su tutti e due i piatti pesi ogni chilo intero, da 1 a 40.\nQuanti chili è il peso più grande?', r: ['27'] } },
+    { n: 'L’indovinello', bimbo: { t: 'Più mi togli,\npiù divento grande.', r: ['BUCO', 'BUCA', 'FOSSA', 'FOSSO'] },
+      grande: { t: 'Il malato\nCon uno sta bene, con due è in pericolo,\ncon tre è già morto.\nE chi ce l’ha muore dalla voglia di darlo via.', r: ['SEGRETO'] } },
+    { n: 'Il mercato', bimbo: { t: '3 galline fanno 3 uova in 3 giorni.\nQuante uova fanno 6 galline in 6 giorni?', o: ['6', '9', '12', '18'], r: ['12'] },
+      grande: { t: 'Al primo cliente vende metà delle arance più mezza arancia.\nAl secondo, metà di quelle rimaste più mezza. Al terzo, lo stesso.\nOra non ne ha più, e non ne ha mai tagliata una.\nQuante arance aveva?', r: ['7'] } },
+    { n: 'Le lettere', bimbo: { t: 'Rimetti in ordine le lettere:\nqui ha dormito Gesù.', seq: ['T', 'A', 'G', 'I', 'M', 'O', 'N', 'A', 'I', 'A'], r: ['MANGIATOIA'] },
+      grande: { t: 'C’è una parola nascosta, con le lettere tutte in fila.\n\n«La neve sorprese perfino i più vecchi»', r: ['PRESEPE'] } },
+    { n: 'La domanda', bimbo: { t: 'In quale città l’angelo porta l’annuncio a Maria?', o: ['Betlemme', 'Nazareth', 'Gerusalemme', 'Gerico'], r: ['NAZARETH'] },
+      grande: { t: 'Il Vangelo di Luca racconta il censimento.\nChi governava la Siria in quel momento?', r: ['QUIRINIO', 'CIRENIO'] } }
+  ] },
+  { id: 'f3', g: 16, sigilli: [
+    { n: 'I numeri', bimbo: { t: 'Quale numero viene dopo?', seq: ['10', '20', '15', '25', '20', '?'], o: ['15', '25', '30', '35'], r: ['30'] },
+      grande: { t: 'Quale numero viene dopo?', seq: ['77', '49', '36', '18', '?'], r: ['8'] } },
+    { n: 'L’indovinello', bimbo: { t: 'Ho città senza case,\nboschi senza alberi\ne fiumi senz’acqua.', r: ['MAPPA', 'CARTA', 'CARTINA', 'CARTAGEOGRAFICA', 'ATLANTE'] },
+      grande: { t: 'La viaggiatrice pigra\nVa dappertutto e non si muove mai.\nSale e scende nello stesso punto.\nE chi la perde la chiede al primo che passa.', r: ['STRADA', 'VIA'] } },
+    { n: 'La fattoria', bimbo: { t: 'Nel recinto ci sono pecore e galline:\n5 teste e 16 zampe.\nQuante sono le pecore?', o: ['1', '2', '3', '4'], r: ['3'] },
+      grande: { t: 'I Magi e una carovana sono a 60 km e si vengono incontro, tutti a 5 km all’ora.\nUn falco parte dai Magi e vola avanti e indietro tra loro a 20 km all’ora, finché s’incontrano.\nQuanti chilometri fa il falco?', r: ['120', '120KM', '120CHILOMETRI'] } },
+    { n: 'Le lettere', bimbo: { t: 'Rimetti in ordine le lettere:\nogni re ne ha una.', seq: ['N', 'O', 'C', 'A', 'R', 'O'], r: ['CORONA'] },
+      grande: { t: 'Con la C canta, con la T carica,\ncon la F lascia passare, con la L non siamo noi.\nSenza niente davanti, lo portò un re.', r: ['ORO'] } },
+    { n: 'La domanda', bimbo: { t: 'Quale re chiese ai Magi di tornare da lui?', o: ['Davide', 'Erode', 'Salomone', 'Augusto'], r: ['ERODE'] },
+      grande: { t: 'In quale città tedesca\nsi venerano le reliquie dei Re Magi?', r: ['COLONIA'] } }
   ] }
 ];
 let fzId = '', sig = null, inviati = [];                 // sig = sigillo nella finestra; inviati = risposte giuste di cui lo script non ha ancora detto l'esito

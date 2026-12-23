@@ -3542,6 +3542,9 @@ body .pv-gioco .fs-grande{color:#4a2c00}
 .pv-stella .fs-campo{background:linear-gradient(180deg,#0a1238,#33428a)}
 .pv-stella .fs-msg,.pv-panettone .fs-msg{background:rgba(12,20,56,.88);color:#fff;overflow-y:auto}
 .pv-stella .fs-esito,.pv-panettone .fs-esito{color:#ffd257}
+.pv-barchette .fs-msg,.pv-mercato .fs-msg,.pv-desideri .fs-msg{background:rgba(12,20,56,.88);color:#fff;overflow-y:auto}
+.pv-barchette .fs-esito,.pv-mercato .fs-esito,.pv-desideri .fs-esito{color:#ffd257}
+.gn-campo{background:#0a1238;display:grid;place-items:center}.gn-campo canvas{outline:none;position:static;inset:auto;touch-action:none;user-select:none;-webkit-user-select:none}
 .pv-gioco .fs-azioni{flex:none}
 .pv-class{width:min(340px,100%)}
 .pv-vinte{font-size:24px;text-align:center}
@@ -4037,7 +4040,7 @@ body .pv-gioco .fs-grande{color:#4a2c00}
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '13.53', SCRIPT_NECESSARIO = '13.48';   // v13.48: note del calendario intere; v13.39: Presepe Ville anche in Visualizza come; v13.38: link nelle note del calendario; v13.37: Presepe Ville in Home per tutti i profili, anche gli ospiti senza Avvisi; v13.35: statistiche di Presepe Ville per Rossana (Gestione accessi → Statistiche → Presepe Ville);   // v13.30: inviti ai tavoli in tutta l'app; v13.29.1: Arcade, il punteggio conta anche chiudendo a metà e il tuo record si vede sempre; v13.28 BETA: Mercante in Fiera (sala.html, file Sala) e icona dei Giochi di società; v13.23 BETA: correzioni del presepe e del forziere; v13.21 BETA: il forziere della 4a; v13.19 BETA: Presepe Ville   // v13.14: revisione grafica punti 5–14 (solo pagina); v13.12: giochino «Addobbiamo l'albero» con la classifica della 4a (script 13.12) e revisione grafica punti 1–4; v13.11: icone delle feste (1/1 brindisi, 6/1 re magi, 25/4 fazzoletto rosso, 1/5 garofano, 2/6 bandiera, 29/6 chiavi di San Pietro), anche nei ponti; nelle chiusure con più feste solo sul giorno della festa; v13.10: «Come vale l'orario?» (ogni giorno / tutto di seguito) con lo script 13.10, 📎 nelle fasce della Home, fasce viola senza «Niente scuola», Istituto blu navy per i docenti; v13.9: Compleanni in Gestione accessi → Classe (aggiungi, cambia data, togli), «+ Alunno» crea il compleanno, chiusure «lun 7 dic – mar 8 dic»; v13.8: appuntamenti di più giorni in una scheda sola nell'elenco; icona dei giorni senza lezione: 🎄 Immacolata, presepe a Natale, uovo dipinto a Pasqua, altrimenti la stagione (❄️ 🌸 ☀️ 🍂); v13.7: calendario (9:00–9:00, più documenti, BARBARIGO istituto grigio per le famiglie e normale per i docenti, giorni senza lezione in una fascia sola) e statistiche anche di scuola e ospiti; v13.6: le richieste che leggono si riprovano da sole quando Google le respinge (sera del 3/12); v13.4: «Firma online» (prima Moduli) e in Documenti la pillola «MODULISTICA»; v13.3: la pagina Moduli si apre subito (dati già letti, riletti intanto); v13.0: release della classe (BETA 12.47 + script 13.0 sui fogli nuovi veri); v12.47: pillole Vota / Risultati / Chi manca / Azioni nei sondaggi (Rossana e rappresentanti) e Firma / Risultati / Azioni nei moduli (Rossana), «Chiudi» blu che chiude la pagina; v12.46: circolare da tutti i Documenti, la foto non si salva; v12.44: lettura della circolare più veloce (foto rimpicciolita) e messaggio giusto quando si interrompe; v12.43: in Visualizza come → Rappresentante c'è il pulsante grigio «🗳️ Vota per …» sotto i risultati del sondaggio; v12.42: tela «Moduli: novità dal confronto» (chiude solo Rossana, PAGA al posto di Autorizzo, domanda in più, si pubblica se i fondi coprono, calendario dopo la pubblicazione); v12.41: modulo chiuso con «Da ricevere» (foglio e contanti, maestra principale e Rossana) e quote dal fondo cassa a mano fino a «Ho pagato la scuola»; v12.40: situazione del modulo con l'elenco degli alunni chiuso in fondo («Mostra tutti gli alunni»); v12.39: correzioni di Rossana del 28/11 sera (moduli, contabilità, classe); v12.38: Classe in Gestione accessi (alunni anche a metà anno, chi esce, persone, insegnanti), operazioni salvate nelle caselle, Da versare che aggiorna le richieste, pulsanti a pillola, MANCA LA QUOTA; v12.37: moduli come i sondaggi (bozze, cartaceo, Resetta, situazione a tre colonne, sollecito), matita e «Elimina» con «Sei sicura?» in contabilità; v12.32: scene più grandi accanto al titolo; v12.31: ogni pagina con l'illustrazione della Home accanto al titolo; v12.30: sondaggi, «📸 Continua solo per i numeri» (copia con i voti, «Vuoi partecipare?», Tutti insieme a confronto, cambi dopo la chiusura; script 12.16); v12.29: in «Tutti insieme» i totali in alto, poi la distinta; v12.28: «Tutti insieme» dei sondaggi contato a parte nelle statistiche (script 12.15); v12.27: nei sondaggi le date in ordine di giorno e ora (anche le proposte delle famiglie); v12.26: «Tutti insieme» in fondo ai risultati dei sondaggi; v12.21: apertura istantanea (copia dell'ultimo avvio sul telefono); v12.20: accesso più veloce (l'accesso si conta a parte, segnaAccesso); v12.19: Home più veloce (sondaggi in parallelo, dati e illustrazioni insieme all'accesso); v12.18: chi ha già votato vede sempre i risultati (tutti i sondaggi), «Comunicazioni & Moduli» → «Documenti» nelle statistiche; v12.17: statistiche di uso (In breve, pillole Visite / Famiglie, dettaglio del genitore; Sondaggi contato una volta per visita); v12.16: matrice in una sola schermata, Mi adeguo; v12.15: classifica e chi manca su WhatsApp; v12.14: profilo Rappresentante che gestisce i sondaggi, Visualizza come → Rappresentante (script 12.10); v12.13: chi ha già votato vede subito i risultati; v12.12: Flipper della festa, gioco del compleanno di Francesco Lotti; v12.11: Torta golosa, gioco del compleanno di Ludovica; v12.10: numero rosso di Documenti e Sondaggi dentro il riquadro, in alto a destra; v12.9: sondaggi per la maestra principale, foto nelle proposte, numero rosso dei sondaggi da votare; v12.8: Classe e ricevute nascosta al profilo docente; v12.7: avvisi dei colloqui tolti; v12.6: Esci non fa più sparire le cassette dei sondaggi; v12.5: Quanti siete per data e voto a tabella; v12.4: stelle a ogni risposta, proposte senza approvazione, orari 8–21; v12.3: bordo dorato su Avvisi, Fondo cassa e Prossimi 7 giorni; v12.2: sondaggi, step 2; v12.0: sondaggi (n. 8)                          // v11.24: in Il mio profilo, solo per Rossana
+  var VERSIONE_PAGINA = '13.54', SCRIPT_NECESSARIO = '13.48';   // v13.48: note del calendario intere; v13.39: Presepe Ville anche in Visualizza come; v13.38: link nelle note del calendario; v13.37: Presepe Ville in Home per tutti i profili, anche gli ospiti senza Avvisi; v13.35: statistiche di Presepe Ville per Rossana (Gestione accessi → Statistiche → Presepe Ville);   // v13.30: inviti ai tavoli in tutta l'app; v13.29.1: Arcade, il punteggio conta anche chiudendo a metà e il tuo record si vede sempre; v13.28 BETA: Mercante in Fiera (sala.html, file Sala) e icona dei Giochi di società; v13.23 BETA: correzioni del presepe e del forziere; v13.21 BETA: il forziere della 4a; v13.19 BETA: Presepe Ville   // v13.14: revisione grafica punti 5–14 (solo pagina); v13.12: giochino «Addobbiamo l'albero» con la classifica della 4a (script 13.12) e revisione grafica punti 1–4; v13.11: icone delle feste (1/1 brindisi, 6/1 re magi, 25/4 fazzoletto rosso, 1/5 garofano, 2/6 bandiera, 29/6 chiavi di San Pietro), anche nei ponti; nelle chiusure con più feste solo sul giorno della festa; v13.10: «Come vale l'orario?» (ogni giorno / tutto di seguito) con lo script 13.10, 📎 nelle fasce della Home, fasce viola senza «Niente scuola», Istituto blu navy per i docenti; v13.9: Compleanni in Gestione accessi → Classe (aggiungi, cambia data, togli), «+ Alunno» crea il compleanno, chiusure «lun 7 dic – mar 8 dic»; v13.8: appuntamenti di più giorni in una scheda sola nell'elenco; icona dei giorni senza lezione: 🎄 Immacolata, presepe a Natale, uovo dipinto a Pasqua, altrimenti la stagione (❄️ 🌸 ☀️ 🍂); v13.7: calendario (9:00–9:00, più documenti, BARBARIGO istituto grigio per le famiglie e normale per i docenti, giorni senza lezione in una fascia sola) e statistiche anche di scuola e ospiti; v13.6: le richieste che leggono si riprovano da sole quando Google le respinge (sera del 3/12); v13.4: «Firma online» (prima Moduli) e in Documenti la pillola «MODULISTICA»; v13.3: la pagina Moduli si apre subito (dati già letti, riletti intanto); v13.0: release della classe (BETA 12.47 + script 13.0 sui fogli nuovi veri); v12.47: pillole Vota / Risultati / Chi manca / Azioni nei sondaggi (Rossana e rappresentanti) e Firma / Risultati / Azioni nei moduli (Rossana), «Chiudi» blu che chiude la pagina; v12.46: circolare da tutti i Documenti, la foto non si salva; v12.44: lettura della circolare più veloce (foto rimpicciolita) e messaggio giusto quando si interrompe; v12.43: in Visualizza come → Rappresentante c'è il pulsante grigio «🗳️ Vota per …» sotto i risultati del sondaggio; v12.42: tela «Moduli: novità dal confronto» (chiude solo Rossana, PAGA al posto di Autorizzo, domanda in più, si pubblica se i fondi coprono, calendario dopo la pubblicazione); v12.41: modulo chiuso con «Da ricevere» (foglio e contanti, maestra principale e Rossana) e quote dal fondo cassa a mano fino a «Ho pagato la scuola»; v12.40: situazione del modulo con l'elenco degli alunni chiuso in fondo («Mostra tutti gli alunni»); v12.39: correzioni di Rossana del 28/11 sera (moduli, contabilità, classe); v12.38: Classe in Gestione accessi (alunni anche a metà anno, chi esce, persone, insegnanti), operazioni salvate nelle caselle, Da versare che aggiorna le richieste, pulsanti a pillola, MANCA LA QUOTA; v12.37: moduli come i sondaggi (bozze, cartaceo, Resetta, situazione a tre colonne, sollecito), matita e «Elimina» con «Sei sicura?» in contabilità; v12.32: scene più grandi accanto al titolo; v12.31: ogni pagina con l'illustrazione della Home accanto al titolo; v12.30: sondaggi, «📸 Continua solo per i numeri» (copia con i voti, «Vuoi partecipare?», Tutti insieme a confronto, cambi dopo la chiusura; script 12.16); v12.29: in «Tutti insieme» i totali in alto, poi la distinta; v12.28: «Tutti insieme» dei sondaggi contato a parte nelle statistiche (script 12.15); v12.27: nei sondaggi le date in ordine di giorno e ora (anche le proposte delle famiglie); v12.26: «Tutti insieme» in fondo ai risultati dei sondaggi; v12.21: apertura istantanea (copia dell'ultimo avvio sul telefono); v12.20: accesso più veloce (l'accesso si conta a parte, segnaAccesso); v12.19: Home più veloce (sondaggi in parallelo, dati e illustrazioni insieme all'accesso); v12.18: chi ha già votato vede sempre i risultati (tutti i sondaggi), «Comunicazioni & Moduli» → «Documenti» nelle statistiche; v12.17: statistiche di uso (In breve, pillole Visite / Famiglie, dettaglio del genitore; Sondaggi contato una volta per visita); v12.16: matrice in una sola schermata, Mi adeguo; v12.15: classifica e chi manca su WhatsApp; v12.14: profilo Rappresentante che gestisce i sondaggi, Visualizza come → Rappresentante (script 12.10); v12.13: chi ha già votato vede subito i risultati; v12.12: Flipper della festa, gioco del compleanno di Francesco Lotti; v12.11: Torta golosa, gioco del compleanno di Ludovica; v12.10: numero rosso di Documenti e Sondaggi dentro il riquadro, in alto a destra; v12.9: sondaggi per la maestra principale, foto nelle proposte, numero rosso dei sondaggi da votare; v12.8: Classe e ricevute nascosta al profilo docente; v12.7: avvisi dei colloqui tolti; v12.6: Esci non fa più sparire le cassette dei sondaggi; v12.5: Quanti siete per data e voto a tabella; v12.4: stelle a ogni risposta, proposte senza approvazione, orari 8–21; v12.3: bordo dorato su Avvisi, Fondo cassa e Prossimi 7 giorni; v12.2: sondaggi, step 2; v12.0: sondaggi (n. 8)                          // v11.24: in Il mio profilo, solo per Rossana
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -9997,6 +10000,7 @@ body .pv-gioco .fs-grande{color:#4a2c00}
     sala: function (x) { return chiama('sala', x); }, firebase: { sdk: FIREBASE.sdk, config: FIREBASE.config },
     coda: PRESEPE_CODA, ascolta: function (f) { PRESEPE.ascolta = f; },
     ricorda: function (k, v) { if (v === undefined) return leggi('app4a_pv_' + k); scrivi('app4a_pv_' + k, v); },
+    giochi: ['albero', 'stella', 'panettone', 'barchette', 'mercato', 'desideri'],   // v13.54: quelli che questa pagina sa aprire
     gioca: function (quale, g, fine) { apriGiocoPresepe(quale, g, fine); },
     chiudi: function () { chiudiPresepe(); }
   };
@@ -10087,7 +10091,7 @@ body .pv-gioco .fs-grande{color:#4a2c00}
     ridisegnaSeServe(); controllaNovita();                                 // si riprende a chiedere le novità
   }
   // giochini: stesso motore dell'albero e dei compleanni. g = { nome, livello, record, io }; fine(punti) salva e restituisce la classifica
-  function stellePartita(quale, punti, record) { var b = Math.floor(punti / { albero: 50, stella: 20, panettone: 100 }[quale]); return b + (punti > record && b >= 5 ? 10 : 0); }   // come Presepe.gs
+  function stellePartita(quale, punti, record) { var b = Math.floor(punti / { albero: 50, stella: 20, panettone: 100, barchette: 20, mercato: 100, desideri: 100 }[quale]); return b + (punti > record && b >= 5 ? 10 : 0); }   // come Presepe.gs
   function apriGiocoPresepe(quale, g, salva) {
     var record = g.record || 0;
     chiudiSorpresa();
@@ -10138,7 +10142,137 @@ body .pv-gioco .fs-grande{color:#4a2c00}
       SORPRESA.gioco = alberoInsieme(corpo, function () { chiudiSorpresa(); }, { presepe: function (dove, punti, gia) {
         if (dove && punti > 0 && !gia) classifica(dove, punti); else if (!dove) salva(punti); else dove.remove();
       } });
-    } else if (quale === 'stella') missioneTorta(corpo); else tortaGolosa(corpo);
+    } else if (quale === 'stella') missioneTorta(corpo); else if (quale === 'panettone') tortaGolosa(corpo); else giochinoPresepe(corpo, quale, g.livello);
+  }
+
+  // ---------- v13.54: PRESEPE VILLE, TRE GIOCHINI NUOVI (approvati da Rossana il 18/12, stessa grafica e stessa difficoltà dell'anteprima) ----------
+  // Barchette sul ruscello (dal 22/12), Il banco del mercato (dal 27/12), Acchiappa i desideri (dal 1/1). Campo 360x540 disegnato su un canvas.
+  function giochinoPresepe(corpo, pag, liv) {
+    var S = SORPRESA, N = S.natale; corpo.innerHTML = '';
+    const R=Math.random,TAU=Math.PI*2,cv=el('canvas',{'aria-label':'Campo di gioco',tabindex:'0'}),x=cv.getContext('2d');
+    let G=null,run=false,ult=0,giro=0,vivo=true,scala=2,record=N.record;
+    const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),num=n=>Math.round(n).toLocaleString('it-IT');
+    const ov=(X,Y,a,b,f)=>{x.fillStyle=f;x.beginPath();x.ellipse(X,Y,a,b||a,0,0,TAU);x.fill()};
+    const rr=(X,Y,w,h,r,f)=>{x.fillStyle=f;x.beginPath();x.roundRect(X,Y,w,h,r);x.fill()};
+    const gr=(a,b,c,d,...s)=>{const g=x.createLinearGradient(a,b,c,d);s.forEach((k,i)=>g.addColorStop(i/(s.length-1),k));return g};
+    const al=(X,Y,r,c)=>{const g=x.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,c);g.addColorStop(1,c.slice(0,7)+'00');ov(X,Y,r,r,g)};
+    const tx=(t,X,Y,s,f,a='left')=>{x.font=`800 ${s}px Nunito,sans-serif`;x.textAlign=a;x.fillStyle=f;x.fillText(t,X,Y)};
+    function ast(X,Y,r,f,p=5,k=.45,rot=0){x.beginPath();for(let i=0;i<p*2;i++){const a=rot-Math.PI/2+i*Math.PI/p,q=i%2?r*k:r;x.lineTo(X+Math.cos(a)*q,Y+Math.sin(a)*q)}x.closePath();x.fillStyle=f;x.fill()}
+    function barra(g){rr(8,8,344,34,17,'#070c26cc');tx(num(g.pt)+' punti',22,31,17,'#ffe29a');for(let i=0;i<g.vmax;i++)ast(336-i*22,25,9,i<g.v?'#f2cf63':'#3a4068')}
+    let part=[];
+    const scoppio=(X,Y,c,n=12)=>{for(let i=0;i<n;i++)part.push({X,Y,a:R()*140-70,b:-R()*140,t:.7,c})};
+    const volo=(X,Y,t,c='#ffe29a')=>part.push({X,Y,a:0,b:-45,t:1,c,s:t});
+    function particelle(d){part=part.filter(p=>(p.t-=d)>0);for(const p of part){p.X+=p.a*d;p.Y+=p.b*d;if(!p.s)p.b+=260*d;x.globalAlpha=cl(p.t*2,0,1);p.s?tx(p.s,p.X,p.Y,18,p.c,'center'):ast(p.X,p.Y,5,p.c);x.globalAlpha=1}}
+    
+    /* ---------- 1 · barchette ---------- */
+    const riva=(y,l)=>l?46+Math.sin(y/90)*14+Math.sin(y/37)*6:314+Math.sin(y/80+2)*14+Math.sin(y/41)*6;
+    const barchette={nome:'Barchette sul ruscello',quando:'dal 22 dicembre, con la cascata e il ruscello',come:'Trascina il dito per guidare la barchetta. Prendi i lumini, evita i sassi: i mulinelli ti tirano dentro.',
+     inizia(){return{pt:0,v:3,vmax:3,X:180,m:180,s:0,c:[],pr:60,inv:0,serie:0}},
+     passo(g,d){
+      const vel=(liv==='bimbo'?135:165)+Math.min(230,g.s/34);g.s+=vel*d;g.pt+=vel*d/14;g.inv-=d;
+      if((g.pr-=vel*d)<0){g.pr=Math.max(78,135-g.s/170);const k=R(),X=80+R()*200;g.c.push(k<.5?{k:'s',X,Y:-40,r:17+R()*9}:k<.66?{k:'m',X,Y:-40,r:25}:{k:'l',X,Y:-40,r:13});if(k<.5&&g.s>3500&&R()<.5)g.c.push({k:'s',X:X>180?X-120:X+120,Y:-55,r:18})}
+      for(const o of g.c){o.Y+=vel*d;if(o.k==='m'&&Math.hypot(o.X-g.X,o.Y-440)<95)g.X+=Math.sign(o.X-g.X)*95*d;
+       if(Math.hypot(o.X-g.X,(o.Y-440)*.8)<o.r+(o.k==='l'?20:10)){if(o.k==='l'){o.Y=999;g.serie++;const q=20+Math.min(80,g.serie*5);g.pt+=q;volo(o.X,420,'+'+q);scoppio(o.X,430,'#ffd257',8)}else if(g.inv<=0){g.v--;g.serie=0;g.inv=1.6;scoppio(g.X,440,'#bfe6ff',18)}}}
+      g.c=g.c.filter(o=>o.Y<590);g.X+=cl(g.m-g.X,-430*d,430*d);g.X=cl(g.X,72,288);
+      return g.v>0},
+     muovi(g,X){g.m=X},tasto(g,k){if(k==='ArrowLeft')g.m=cl(g.m-38,60,300);if(k==='ArrowRight')g.m=cl(g.m+38,60,300)},
+     disegna(g){
+      x.fillStyle=gr(0,0,360,0,'#12315f','#2a72ad','#12315f');x.fillRect(0,0,360,540);
+      x.lineWidth=2;for(let i=0;i<26;i++){const Y=((i*83+g.s*1.15)%600)-30,X=74+(i*61%212);x.strokeStyle=i%3?'#8fd0ff3d':'#e6f7ff70';x.beginPath();x.moveTo(X,Y);x.quadraticCurveTo(X+6,Y+12,X,Y+26);x.stroke()}
+      al(180,30,190,'#ffe7a52e');
+      for(const l of[1,0]){x.beginPath();x.moveTo(l?0:360,0);for(let y=0;y<=540;y+=12)x.lineTo(riva(y-g.s,l),y);x.lineTo(l?0:360,540);x.closePath();x.strokeStyle='#d8f1ff88';x.lineWidth=5;x.stroke();x.fillStyle=l?gr(0,0,60,0,'#15301f','#335a34'):gr(300,0,360,0,'#335a34','#15301f');x.fill()}
+      for(let i=0;i<14;i++){const Y=((i*97+g.s)%690)-60,l=i%2,X=l?18:342;if(i%3){ov(X,Y,17,15,'#1d4427');ov(X-4,Y-5,10,8,'#3f7443')}else{rr(X-3,Y-10,6,22,2,'#5a3b22');al(X,Y-14,36,'#ffc45c88');ast(X,Y-14,6,'#fff0b0',4)}}
+      for(const o of g.c){
+       if(o.k==='s'){ov(o.X,o.Y+6,o.r+7,o.r*.75,'#cfeeff66');ov(o.X,o.Y,o.r,o.r*.85,gr(0,o.Y-o.r,0,o.Y+o.r,'#b9b2a4','#59564f'));ov(o.X-o.r*.3,o.Y-o.r*.35,o.r*.35,o.r*.2,'#e4dccb88')}
+       if(o.k==='m'){x.strokeStyle='#dff5ff';x.lineWidth=2.5;ov(o.X,o.Y,o.r+6,o.r*.85,'#0a234899');for(let j=0;j<3;j++){x.beginPath();x.ellipse(o.X,o.Y,o.r-j*8,(o.r-j*8)*.75,0,g.s/22+j,g.s/22+j+4.4);x.stroke()}}
+       if(o.k==='l'){al(o.X,o.Y,34,'#ffc24dcc');ov(o.X,o.Y+7,13,6,'#b7602d');x.beginPath();x.moveTo(o.X-5,o.Y+3);x.quadraticCurveTo(o.X,o.Y-18,o.X+5,o.Y+3);x.fillStyle='#fff2b0';x.fill()}}
+      if(g.inv<=0||Math.floor(g.inv*10)%2){const X=g.X,Y=440;x.save();x.translate(X,Y);x.rotate(cl((g.m-g.X)/260,-.35,.35));al(0,-4,62,'#ffce6a99');x.strokeStyle='#dff5ff77';x.lineWidth=3;x.beginPath();x.moveTo(-14,24);x.lineTo(-26,56);x.moveTo(14,24);x.lineTo(26,56);x.stroke();
+       x.beginPath();x.moveTo(0,-36);x.bezierCurveTo(26,-12,22,22,12,30);x.lineTo(-12,30);x.bezierCurveTo(-22,22,-26,-12,0,-36);x.fillStyle=gr(-20,0,20,0,'#c98a4b','#7a4420');x.fill();x.strokeStyle='#4a2610';x.lineWidth=2.5;x.stroke();
+       x.beginPath();x.moveTo(0,-24);x.bezierCurveTo(15,-8,14,16,8,22);x.lineTo(-8,22);x.bezierCurveTo(-14,16,-15,-8,0,-24);x.fillStyle='#4a2610';x.fill();ov(0,8,8,5,'#e7d2a4');x.beginPath();x.moveTo(-5,6);x.quadraticCurveTo(0,-20,5,6);x.fillStyle='#fff6cf';x.fill();x.restore()}
+     }};
+    
+    /* ---------- 2 · banco del mercato ---------- */
+    const FR=[['arance'],['mele'],['uva'],['melagrane'],['limoni'],['fichi']];
+    function frutto(k,X,Y,s){x.save();x.translate(X,Y);x.scale(s,s);const f=(a,b)=>{const g=x.createRadialGradient(-5,-6,1,0,0,18);g.addColorStop(0,a);g.addColorStop(1,b);return g},foglia=()=>{x.save();x.translate(4,-15);x.rotate(-.5);ov(4,0,8,4,'#4f9a45');x.restore()};
+     if(k===0){ov(0,0,15,15,f('#ffc56b','#e8761c'));foglia()}
+     if(k===1){ov(-5,0,11,14,f('#ff8f80','#b3202b'));ov(5,0,11,14,f('#ff8f80','#b3202b'));x.strokeStyle='#5a3a1a';x.lineWidth=2.5;x.beginPath();x.moveTo(0,-11);x.lineTo(2,-19);x.stroke();foglia()}
+     if(k===2){for(const[a,b]of[[-9,-6],[0,-8],[9,-6],[-5,1],[5,1],[0,9],[-9,3]])ov(a,b,6,6,f('#c59aff','#5a2a96'));foglia()}
+     if(k===3){ov(0,2,15,14,f('#f08a9c','#8f1f3f'));ast(0,-14,8,'#b5344f',5,.4);x.fillStyle='#ffdfe2';for(const[a,b]of[[-4,2],[2,-1],[4,6],[-2,8]])ov(a,b,2.4,3.2,'#ffc9d2')}
+     if(k===4){x.rotate(-.5);ov(0,0,17,11,f('#fff7a3','#e0b81a'));ov(17,0,4,3,'#e0b81a')}
+     if(k===5){x.beginPath();x.moveTo(0,-18);x.bezierCurveTo(5,-6,16,0,14,9);x.bezierCurveTo(11,19,-11,19,-14,9);x.bezierCurveTo(-16,0,-5,-6,0,-18);x.fillStyle=f('#9a7bb8','#3d2650');x.fill();x.strokeStyle='#ffffff30';x.lineWidth=1.5;x.beginPath();x.moveTo(0,-12);x.quadraticCurveTo(6,2,4,14);x.stroke()}
+     x.restore()}
+    const CAS=i=>[18+(i%3)*110,388+(i>2?74:0),104,68];
+    const mercato={nome:'Il banco del mercato',quando:'dal 27 dicembre, con il mercato della frutta',come:'Il cliente dice cosa vuole: tocca le cassette nello stesso ordine, prima che perda la pazienza. Poi l’ordine si nasconde e va ricordato.',
+     inizia(){const g={pt:0,v:3,vmax:3,n:0,serie:0,flash:[0,0,0,0,0,0]};this.cliente(g);return g},
+     cliente(g){g.n++;const L=Math.min(7,(liv==='bimbo'?2:3)+Math.floor(g.n/4));g.ord=[...Array(L)].map(()=>Math.floor(R()*6));g.fatti=0;g.e=0;g.max=Math.max(1.8+L*.62,3.4+L*1.35-g.n*.16)*(liv==='bimbo'?1.25:1);g.paz=g.max;g.vedi=g.n<4?99:Math.max(1.1,.75+L*.33);g.asp=[['#2f5fa8','#f2e6c8'],['#9a2f3a','#e7c06a'],['#3f7a4c','#f4efe0'],['#75508f','#e9a9a0'],['#b0692a','#8fc0cf']][Math.floor(R()*5)];g.barba=R()<.45;g.esce=0},
+     passo(g,d){g.e+=d;g.flash=g.flash.map(v=>Math.max(-1,v>0?v-d*4:v<0?Math.min(0,v+d*4):0));if(g.esce>0){if((g.esce-=d)<=0)this.cliente(g);return true}
+      if(g.e>.35)g.paz-=d;if(g.paz<=0){g.v--;g.serie=0;volo(180,170,'Me ne vado!','#ff9c8f');g.esce=.8;g.via=1;if(g.v<=0)return false}return true},
+     tocca(g,X,Y){for(let i=0;i<6;i++){const[a,b,w,h]=CAS(i);if(X>a&&X<a+w&&Y>b&&Y<b+h)this.scegli(g,i)}},
+     tasto(g,k){if(k>='1'&&k<='6')this.scegli(g,k-1)},
+     scegli(g,i){if(g.esce>0)return;if(g.ord[g.fatti]===i){g.flash[i]=1;g.fatti++;scoppio(CAS(i)[0]+52,CAS(i)[1]+20,'#ffe29a',6);if(g.fatti===g.ord.length){g.serie++;const q=Math.round((g.ord.length*25+g.paz/g.max*60)*(1+Math.min(10,g.serie-1)*.1));g.pt+=q;volo(180,180,'+'+q);g.esce=.7;g.via=0}}else{g.flash[i]=-1;g.paz-=g.max*.22;g.serie=0;g.vedi=Math.max(g.vedi,g.e+.7)}},
+     disegna(g){
+      x.fillStyle=gr(0,0,0,380,'#131b4a','#5b4a78','#c98a5a');x.fillRect(0,0,360,540);
+      for(let i=0;i<30;i++)ov(i*97%360,50+i*41%110,1.2,1.2,'#fff6cfaa');
+      for(const[X,Y,w,h]of[[-10,170,90,210],[70,200,70,180],[226,190,64,190],[282,160,90,220]]){rr(X,Y,w,h,4,gr(0,Y,0,Y+h,'#b98f62','#6e4d35'));for(let i=0;i<4;i++){const a=X+14+(i%2)*(w-44),b=Y+20+Math.floor(i/2)*48;al(a+8,b+10,22,'#ffc86477');rr(a,b,16,22,[8,8,0,0],'#ffd98a')}}
+      const s=g.esce>0?(g.via?1:.5):0,X=180+(g.esce>0?(1-g.esce/.8)*s*260:(1-cl(g.e/.35,0,1))*-220),Y=300,u=g.paz/g.max,[m,v]=g.asp;
+      x.save();x.translate(X,Y+Math.sin(g.e*3)*2);ov(0,-2,50,60,m);x.beginPath();x.moveTo(-52,90);x.quadraticCurveTo(-56,-36,0,-44);x.quadraticCurveTo(56,-36,52,90);x.fillStyle=gr(-50,0,50,0,m,m+'cc',m);x.fill();rr(-9,-46,18,20,6,'#d9a37c');
+      ov(0,-76,36,40,v);ov(0,-70,26,30,'#eec09a');x.beginPath();x.moveTo(-29,-84);x.quadraticCurveTo(0,-112,29,-84);x.quadraticCurveTo(0,-92,-29,-84);x.fillStyle=v;x.fill();x.strokeStyle='#00000033';x.lineWidth=2;x.stroke();
+      if(g.barba){x.beginPath();x.moveTo(-25,-64);x.quadraticCurveTo(0,-14,25,-64);x.quadraticCurveTo(0,-52,-25,-64);x.fillStyle='#e9e2d2';x.fill()}
+      ov(-10,-74,3.2,4,'#2b1a10');ov(10,-74,3.2,4,'#2b1a10');ov(-17,-63,5,3,'#e58a7a77');ov(17,-63,5,3,'#e58a7a77');x.strokeStyle='#8a3a2a';x.lineWidth=3;x.lineCap='round';x.beginPath();u>.35?x.arc(0,-61,8,.3,2.8):x.arc(0,-50,8,3.5,5.9);x.stroke();if(u<.35){x.strokeStyle='#5a3a20';x.beginPath();x.moveTo(-16,-86);x.lineTo(-6,-82);x.moveTo(16,-86);x.lineTo(6,-82);x.stroke()}x.restore();
+      if(g.esce<=0){const L=g.ord.length,w=Math.min(330,L*42+28),k=Math.min(42,(w-28)/L),a=180-w/2;x.beginPath();x.moveTo(168,134);x.lineTo(180,160);x.lineTo(196,134);x.fillStyle='#fffaf0';x.fill();rr(a,62,w,74,20,'#fffaf0');
+       g.ord.forEach((f,i)=>{const X=a+14+k*(i+.5),n=g.e>g.vedi&&i>=g.fatti;if(n)tx('?',X,104,28,'#b98f3a','center');else{x.globalAlpha=i<g.fatti?.3:1;frutto(f,X,96,Math.min(1,k/40));x.globalAlpha=1}});
+       rr(a+14,121,w-28,8,4,'#e4d6ae');rr(a+14,121,Math.max(0,(w-28)*u),8,4,u>.35?'#2a6fdb':'#c8323a')}
+      x.fillStyle=gr(0,350,0,540,'#8a5a30','#3d2210');x.fillRect(0,372,360,168);
+      for(let i=0;i<9;i++){x.beginPath();x.moveTo(i*40,346);x.lineTo(i*40+40,346);x.lineTo(i*40+40,366);x.arc(i*40+20,366,20,0,Math.PI);x.fillStyle=i%2?'#fff3d6':'#b3342e';x.fill()}
+      for(let i=0;i<6;i++){const[a,b,w,h]=CAS(i),f=g.flash[i],o=f<0?Math.sin(f*20)*5:0;rr(a+o,b,w,h,10,f>0?'#ffe29a':f<0?'#c8323a':'#c08a4e');rr(a+5+o,b+5,w-10,h-10,7,'#4a2a14');for(let j=0;j<5;j++)frutto(i,a+o+22+(j%3)*30+(j>2?15:0),b+(j>2?46:27),.92);x.fillStyle='#00000022';x.fillRect(a+o,b+h-13,w,3)}
+     }};
+    
+    /* ---------- 3 · desideri ---------- */
+    const CO=[['#ffd257',5,.45],['#ff7f8e',4,.4],['#7fc4ff',6,.5],['#a5e887',8,.62]];
+    const desideri={nome:'Acchiappa i desideri',quando:'dal 1° gennaio, con le stelle cadenti',come:'Unisci con il dito almeno due stelle uguali e lascia. Più ne unisci, più vale. Se toccano terra perdi una vita.',
+     inizia(){return{pt:0,v:5,vmax:5,s:[],pr:0,e:0,cat:[],P:null}},
+     passo(g,d){g.e+=d;const q=liv==='bimbo'?3:4;
+      if((g.pr-=d)<0){g.pr=Math.max(.42,(liv==='bimbo'?1.15:.95)-g.e/190);const alti=g.s.filter(o=>o.Y<300&&g.s.filter(z=>z.k===o.k).length===1),k=alti.length&&R()<.6?alti[0].k:Math.floor(R()*q);g.s.push({X:34+R()*292,Y:30,k,f:R()*6,v:(30+R()*14)*(1+g.e/75)})}
+      for(const o of g.s)if(!g.cat.includes(o)){o.Y+=o.v*d;o.X=cl(o.X+Math.sin(g.e*1.4+o.f)*9*d,24,336)}
+      for(const o of g.s)if(o.Y>468){g.v--;scoppio(o.X,468,'#9aa3c8',8);o.via=1}
+      g.s=g.s.filter(o=>!o.via);return g.v>0},
+     prendi(g,X,Y){let b=null,m=33;for(const o of g.s){const q=Math.hypot(o.X-X,o.Y-Y);if(q<m&&!g.cat.includes(o)&&(!g.cat.length||g.cat[0].k===o.k)){m=q;b=o}}if(b)g.cat.push(b)},
+     tocca(g,X,Y){g.cat=[];g.P=[X,Y];this.prendi(g,X,Y)},
+     muovi(g,X,Y,giu){if(!giu||!g.P)return;const[a,b]=g.P,n=Math.ceil(Math.hypot(X-a,Y-b)/14)||1;for(let i=1;i<=n;i++)this.prendi(g,a+(X-a)*i/n,b+(Y-b)*i/n);g.P=[X,Y]},
+     lascia(g){const n=g.cat.length;if(n>1){const q=n*n*10,u=g.cat[n-1];g.pt+=q;volo(u.X,u.Y-14,(n>3?n+' desideri! +':'+')+q);for(const o of g.cat)scoppio(o.X,o.Y,CO[o.k][0],7);g.s=g.s.filter(o=>!g.cat.includes(o))}g.cat=[];g.P=null},
+     disegna(g){
+      x.fillStyle=gr(0,0,0,540,'#070c2a','#1c2766','#5a4a86');x.fillRect(0,0,360,540);for(let i=0;i<70;i++){x.globalAlpha=.35+.35*Math.sin(g.e*2+i);ov(i*131%360,i*67%430,i%7?1:1.8,0,'#fff8dc')}x.globalAlpha=1;
+      x.beginPath();x.moveTo(0,540);for(let X=0;X<=360;X+=12)x.lineTo(X,462+Math.sin(X/58)*13);x.lineTo(360,540);x.fillStyle='#2c3350';x.fill();
+      for(const[X,w,h]of[[30,34,30],[66,26,44],[96,38,28],[206,30,36],[238,40,54],[280,32,30]]){rr(X,490-h,w,h+10,2,'#6e5440');if(w>35){ov(X+w/2,490-h,w/2-3,13,'#8a6a50')}for(let i=0;i<2;i++){al(X+9+i*(w-18),500-h,12,'#ffcf7099');rr(X+6+i*(w-18),495-h,6,9,[3,3,0,0],'#ffdf9a')}}
+      x.beginPath();x.moveTo(0,540);x.quadraticCurveTo(180,478,360,540);x.fillStyle='#17203a';x.fill();
+      if(g.cat.length){x.beginPath();g.cat.forEach(o=>x.lineTo(o.X,o.Y));if(g.P)x.lineTo(...g.P);x.strokeStyle=CO[g.cat[0].k][0]+'66';x.lineWidth=14;x.lineJoin=x.lineCap='round';x.stroke();x.strokeStyle='#fffbe6';x.lineWidth=4;x.stroke()}
+      for(const o of g.s){const[c,p,k]=CO[o.k],t=g.cat.includes(o);x.beginPath();x.moveTo(o.X-8,o.Y);x.lineTo(o.X+6,o.Y-64);x.lineTo(o.X+8,o.Y);x.fillStyle=gr(0,o.Y-64,0,o.Y,'#ffffff00',c+'99');x.fill();al(o.X,o.Y,t?46:30,c+'88');ast(o.X,o.Y,t?24:20,'#fffdf2',p,k,Math.sin(g.e+o.f)*.25);ast(o.X,o.Y,t?20:16,c,p,k,Math.sin(g.e+o.f)*.25)}
+     }};
+    const GI={barchette,mercato,desideri},J=GI[pag];
+    var tit=fe('h2','fs-titolo',J.nome),campo=fe('div','fs-campo gn-campo'),msg=fe('div','fs-msg');
+    campo.appendChild(cv);campo.appendChild(msg);corpo.appendChild(tit);corpo.appendChild(campo);
+    function misura(){const w=campo.clientWidth,h=campo.clientHeight,k=Math.max(.1,Math.min(w/360,h/540));cv.style.width=360*k+'px';cv.style.height=540*k+'px';scala=Math.min(3,k*Math.min(window.devicePixelRatio||1,2.5));cv.width=Math.round(360*scala);cv.height=Math.round(540*scala)}
+    function quadro(d){x.setTransform(scala,0,0,scala,0,0);J.disegna(G);particelle(d);barra(G)}
+    function ciclo(t,io){if(io!==giro||!run||!vivo)return;const d=Math.max(0,Math.min(.04,(t-ult)/1000));ult=t;if(!J.passo(G,d))return fine();quadro(d);requestAnimationFrame(z=>ciclo(z,io))}
+    function riparti(){run=true;ult=performance.now();msg.hidden=true;cv.focus({preventScroll:true});const io=++giro;requestAnimationFrame(z=>ciclo(z,io))}
+    function via(){part=[];G=J.inizia();misura();riparti()}
+    function fine(){run=false;G.chiuso=true;quadro(0);const p=Math.round(G.pt),nuovo=p>record;record=Math.max(record,p);N.fine(msg,p,'Il tuo record: '+num(record),via,nuovo)}
+    function pausa(){if(!run)return;run=false;giro++;msg.innerHTML='';msg.appendChild(fe('div','fs-esito','Pausa'));const b=el('button',{type:'button',classe:'fs-grande',testo:'▶ Riprendi',onclick:riparti});msg.appendChild(b);msg.hidden=false;b.focus()}
+    const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*360/r.width,(e.clientY-r.top)*540/r.height]};
+    cv.onpointerdown=e=>{if(!run)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}const p=pos(e);if(J.tocca)J.tocca(G,...p);else J.muovi(G,...p)};
+    cv.onpointermove=e=>{if(run&&J.muovi)J.muovi(G,...pos(e),e.buttons>0)};
+    cv.onpointerup=cv.onpointercancel=()=>{if(run&&J.lascia)J.lascia(G)};
+    function tasto(e){if(run&&J.tasto){if(e.key.indexOf('Arrow')===0)e.preventDefault();J.tasto(G,e.key)}}
+    function nascosta(){if(document.hidden)pausa()}
+    function gira(){misura();if(!run)quadro(0)}
+    document.addEventListener('keydown',tasto);document.addEventListener('visibilitychange',nascosta);window.addEventListener('resize',gira);
+    S.gioco={stop:function(){if(vivo&&G&&!G.chiuso&&G.pt>=1&&G.iniziata!==0)N.meta(Math.round(G.pt));vivo=run=false;giro++;document.removeEventListener('keydown',tasto);document.removeEventListener('visibilitychange',nascosta);window.removeEventListener('resize',gira)}};
+    G=J.inizia();G.iniziata=0;
+    if(pag==='desideri')for(let i=0;i<9;i++)G.s.push({X:40+i*71%290,Y:70+i*43%330,k:i%4,f:i,v:30});
+    if(pag==='barchette')G.c=[{k:'l',X:130,Y:120,r:13},{k:'s',X:240,Y:190,r:24},{k:'m',X:120,Y:300,r:25}];
+    if(pag==='mercato')G.e=.4;
+    msg.appendChild(fe('p',null,J.come));var go=el('button',{type:'button',classe:'fs-grande',testo:'▶ Gioca',onclick:via});msg.appendChild(go);
+    misura();quadro(0);go.focus();
   }
 
   // ---------- v13.12: GIOCHINO «ADDOBBIAMO L'ALBERO» (ponte dell'Immacolata, Rossana 6/12) ----------
@@ -17523,13 +17657,13 @@ body .pv-gioco .fs-grande{color:#4a2c00}
           if (S.errore) { box.appendChild(el('div', { classe: 'card ga-stat' }, [el('p', { classe: 'stato', testo: S.errore })])); return; }
           var num = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
           var piu = function (n, uno, tanti) { return n + ' ' + (n === 1 ? uno : tanti); };
-          var NOMI = { enigma: 'Enigma del giorno', bottega: 'Bottega del presepe', albero: 'Addobbiamo l’albero', stella: 'Missione stella', panettone: 'Panettone goloso',
+          var NOMI = { enigma: 'Enigma del giorno', bottega: 'Bottega del presepe', albero: 'Addobbiamo l’albero', stella: 'Missione stella', panettone: 'Panettone goloso', barchette: 'Barchette sul ruscello', mercato: 'Il banco del mercato', desideri: 'Acchiappa i desideri',
             forziere: 'Il forziere della 4a', quiz: 'Quiz del presepe', sala: 'Giochi di società' };
           var nomeG = function (x) { return NOMI[x.id] || x.id.replace(/^sala:/, ''); };
           var sottoG = function (x) {
             if (x.id === 'enigma') return piu(x.n, 'enigma risolto', 'enigmi risolti');
             if (x.id === 'bottega') return piu(x.n, 'decorazione', 'decorazioni') + (S.decoTop ? ' · la più presa: ' + S.decoTop[0] + ' (' + S.decoTop[1] + ')' : '');
-            if (x.id === 'forziere') return x.n + ' sigilli su 5';
+            if (x.id === 'forziere') return piu(x.n, 'sigillo aperto', 'sigilli aperti');
             if (x.id === 'quiz') return piu(x.n, 'giro', 'giri');
             if (/^sala/.test(x.id)) return piu(x.n, 'mano', 'mani');
             return (x.conta ? piu(x.conta, 'partita', 'partite') + ' · ' : '') + 'record ' + num(x.record) + (x.di ? ' (' + x.di + ')' : '');
