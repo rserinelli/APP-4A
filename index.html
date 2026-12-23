@@ -1853,7 +1853,7 @@
   .doc-wrap.nuovo > .piu { background: #fbf1d4; border-color: #c9962a; color: #8a5d06; }
   .doc.nuovo .tx strong { color: #8a5d06; font-weight: 800; }
   .doc.nuovo .badge { background: #a8740d; }
-  .doc-wrap.nuovo.aperto > .doc, .doc-wrap.nuovo.aperto > .piu { border-color: #a8740d; }
+  .doc-wrap.nuovo.aperto > .doc, .doc-wrap.nuovo.aperto > .piu { border-color: #c99212; }
   .mf-voce.letto { background: linear-gradient(180deg, #f3d77c, var(--oro)); color: #2a1f05; letter-spacing: .03em; margin-bottom: 4px;
     box-shadow: inset 0 -2px 0 rgba(120,85,10,.25); }
   .mf-voce.letto:hover, .mf-voce.letto:focus-visible { background: linear-gradient(180deg, #f6df90, #e2bf55); }
@@ -3303,14 +3303,13 @@
 .hf-r .tx b{font-size:15px;font-weight:900;line-height:1.25;overflow-wrap:anywhere}
 .hf-m .tx b{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hf-ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none}.hf-ico.p{width:22px;height:22px;border-radius:6px}
-.hf-ico.mod{background:#efe7fa}.hf-ico.sd{background:#fff4d4}.hf-ico.av{background:#fff1e6}
 .hf-dx{display:flex;align-items:center;gap:5px;flex:none;flex-wrap:wrap;justify-content:flex-end;max-width:58%}
 .hf-r .hf-dx{justify-content:flex-start;max-width:none}
 .hf-r .tx>.hf-p{align-self:flex-start}.hf-ico svg{display:block}
 .hf-p{display:inline-block;padding:4px 9px;border-radius:999px;font-size: 12px;font-weight:900;white-space:nowrap}
 .hf-m .hf-p{padding:3px 8px;font-size: 12px}
 .hf-p.blu{background:#1c4587;color:#FDCA0D}.hf-p.giallo{background:#FDCA0D;color:#15243b}.hf-p.crema{background:#f3e9d2;color:#5b4632;border:1.5px solid #c9a227}
-.hf-p.cel{background:#d9f1fe;color:#8a6212}.hf-p.grigio{background:#eef2f6;color:#5a6b80}.hf-p.forte{background:#b07d1a;color:#fff}
+.hf-p.cel{background:#d9f1fe;color:#8a6212}.hf-p.grigio{background:#eef2f6;color:#5a6b80}
 .hf-sotto{align-self:flex-start;font-size:12px;font-weight:800;color:#5a6b80;white-space:pre-line}
 .hf-sotto.giallo{background:#FDCA0D;color:#15243b;padding:1px 7px;border-radius:6px}.hf-sotto.marr{color:#5b4632}.hf-sotto.cel{background:#d9f1fe;color:#8a6212;padding:1px 7px;border-radius:6px}
 .hf-r.urgente{background:#fff1c2;border:2px solid #b07d1a;border-radius:12px;padding:8px 8px;margin:4px 0}
@@ -3503,6 +3502,32 @@
   body .schede-tab:not(.principali) .tab:not(.attiva), body .doc-pill button:not(.attiva) { background: #f8eed6; border: 1.5px solid #ecd9a6; color: #8a6212; }
   .schede-tab:not(.principali) { display: flex; gap: 6px; padding: 2px 0 4px; }
   .schede-tab:not(.principali) .tab { flex: 1 1 auto; padding: 8px 8px; }
+  /* ---------- v13.53 (Rossana, 23/12; tela «Home: bordo oro e icone piccole») ---------- */
+  /* via il marroncino pieno: etichette e barre in oro D */
+  body .badge, body .doc.nuovo .badge, body .ag-giorno.oggi .ag-data b, body .cal-g.oggi .cal-n, body .ric-oggi, body .rm .pren, body .ga-pos.oro,
+  body .pv-riga .ga-bar i, body .ga-uso-riga:not(.pv-gioco) .ga-bar i, body .ga-fasce .ga-bar i, body .barra-prog.oro i, body .barre-riga.oro:not(.zero) .tr i {
+    background: linear-gradient(180deg, #fff6c8 0%, #f9dc6e 22%, #eebc2c 52%, #d99f12 78%, #f2cb52 100%); color: #5c3a00; }
+  body .pv-giorni i:not(.zero) { background: linear-gradient(90deg, #f9dc6e 0%, #eebc2c 50%, #d99f12 100%); }
+  /* Home: «In corso» bianco con il bordo giallo, riquadri più bassi, illustrazioni in piccolo */
+  body .hf-corso { border-color: #FDCA0D; padding: 3px 12px 2px; }
+  body .hf-fare { padding: 6px 14px 4px; }
+  body .hf-testa { min-height: 26px; }
+  body .hf-r { min-height: 48px; padding: 6px 0; gap: 12px; }
+  body .hf-m { min-height: 34px; padding: 2px 0; gap: 8px; }
+  body .hf-ico { width: 40px; height: 40px; background: none; border-radius: 0; }
+  body .hf-ico.p { width: 28px; height: 28px; }
+  .hf-ico img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .hf-ico.k-av img { transform: scaleX(-1); }   /* «k-»: la classe «av» spostava l'icona in basso */
+  .hf-su { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 6px; }
+  .hf-tempo { font-size: 12px; font-weight: 800; color: #5a6b80; }
+  /* urgenze: scade oggi o domani, rosino del fondo cassa da versare */
+  .hf-p.rosso, .md5-et.rosso { background: #d33a2f; color: #fff; }
+  body .hf-r.urgente { background: #fdf0ef; border: 2px solid #d33a2f; border-radius: 12px; padding: 6px 8px; margin: 2px 0; }
+  .hf-r.urgente + .hf-r:not(.urgente) { border-top-color: transparent; }
+  body .md5-r.urgente { background: #fdf0ef; border: 2px solid #d33a2f; }
+  body .md5-r.urgente .md5-ic { border-color: #d33a2f; color: #a3302f; }
+  body .md5-r.urgente .md5-avviso { border-color: #d33a2f; }
+
   /* v13.14: oro D con la scritta marrone */
   body .schede-tab:not(.principali) .tab.attiva, body .doc-pill button.attiva, body .schede-tab.principali .tab.attiva { color: #5c3a00; text-shadow: 0 1px 0 rgba(255,246,200,.7); }
 /* v13.18: Presepe Ville, scheda della Home e pagina a schermo intero */
@@ -4012,7 +4037,7 @@ body .pv-gioco .fs-grande{color:#4a2c00}
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '13.52', SCRIPT_NECESSARIO = '13.48';   // v13.48: note del calendario intere; v13.39: Presepe Ville anche in Visualizza come; v13.38: link nelle note del calendario; v13.37: Presepe Ville in Home per tutti i profili, anche gli ospiti senza Avvisi; v13.35: statistiche di Presepe Ville per Rossana (Gestione accessi → Statistiche → Presepe Ville);   // v13.30: inviti ai tavoli in tutta l'app; v13.29.1: Arcade, il punteggio conta anche chiudendo a metà e il tuo record si vede sempre; v13.28 BETA: Mercante in Fiera (sala.html, file Sala) e icona dei Giochi di società; v13.23 BETA: correzioni del presepe e del forziere; v13.21 BETA: il forziere della 4a; v13.19 BETA: Presepe Ville   // v13.14: revisione grafica punti 5–14 (solo pagina); v13.12: giochino «Addobbiamo l'albero» con la classifica della 4a (script 13.12) e revisione grafica punti 1–4; v13.11: icone delle feste (1/1 brindisi, 6/1 re magi, 25/4 fazzoletto rosso, 1/5 garofano, 2/6 bandiera, 29/6 chiavi di San Pietro), anche nei ponti; nelle chiusure con più feste solo sul giorno della festa; v13.10: «Come vale l'orario?» (ogni giorno / tutto di seguito) con lo script 13.10, 📎 nelle fasce della Home, fasce viola senza «Niente scuola», Istituto blu navy per i docenti; v13.9: Compleanni in Gestione accessi → Classe (aggiungi, cambia data, togli), «+ Alunno» crea il compleanno, chiusure «lun 7 dic – mar 8 dic»; v13.8: appuntamenti di più giorni in una scheda sola nell'elenco; icona dei giorni senza lezione: 🎄 Immacolata, presepe a Natale, uovo dipinto a Pasqua, altrimenti la stagione (❄️ 🌸 ☀️ 🍂); v13.7: calendario (9:00–9:00, più documenti, BARBARIGO istituto grigio per le famiglie e normale per i docenti, giorni senza lezione in una fascia sola) e statistiche anche di scuola e ospiti; v13.6: le richieste che leggono si riprovano da sole quando Google le respinge (sera del 3/12); v13.4: «Firma online» (prima Moduli) e in Documenti la pillola «MODULISTICA»; v13.3: la pagina Moduli si apre subito (dati già letti, riletti intanto); v13.0: release della classe (BETA 12.47 + script 13.0 sui fogli nuovi veri); v12.47: pillole Vota / Risultati / Chi manca / Azioni nei sondaggi (Rossana e rappresentanti) e Firma / Risultati / Azioni nei moduli (Rossana), «Chiudi» blu che chiude la pagina; v12.46: circolare da tutti i Documenti, la foto non si salva; v12.44: lettura della circolare più veloce (foto rimpicciolita) e messaggio giusto quando si interrompe; v12.43: in Visualizza come → Rappresentante c'è il pulsante grigio «🗳️ Vota per …» sotto i risultati del sondaggio; v12.42: tela «Moduli: novità dal confronto» (chiude solo Rossana, PAGA al posto di Autorizzo, domanda in più, si pubblica se i fondi coprono, calendario dopo la pubblicazione); v12.41: modulo chiuso con «Da ricevere» (foglio e contanti, maestra principale e Rossana) e quote dal fondo cassa a mano fino a «Ho pagato la scuola»; v12.40: situazione del modulo con l'elenco degli alunni chiuso in fondo («Mostra tutti gli alunni»); v12.39: correzioni di Rossana del 28/11 sera (moduli, contabilità, classe); v12.38: Classe in Gestione accessi (alunni anche a metà anno, chi esce, persone, insegnanti), operazioni salvate nelle caselle, Da versare che aggiorna le richieste, pulsanti a pillola, MANCA LA QUOTA; v12.37: moduli come i sondaggi (bozze, cartaceo, Resetta, situazione a tre colonne, sollecito), matita e «Elimina» con «Sei sicura?» in contabilità; v12.32: scene più grandi accanto al titolo; v12.31: ogni pagina con l'illustrazione della Home accanto al titolo; v12.30: sondaggi, «📸 Continua solo per i numeri» (copia con i voti, «Vuoi partecipare?», Tutti insieme a confronto, cambi dopo la chiusura; script 12.16); v12.29: in «Tutti insieme» i totali in alto, poi la distinta; v12.28: «Tutti insieme» dei sondaggi contato a parte nelle statistiche (script 12.15); v12.27: nei sondaggi le date in ordine di giorno e ora (anche le proposte delle famiglie); v12.26: «Tutti insieme» in fondo ai risultati dei sondaggi; v12.21: apertura istantanea (copia dell'ultimo avvio sul telefono); v12.20: accesso più veloce (l'accesso si conta a parte, segnaAccesso); v12.19: Home più veloce (sondaggi in parallelo, dati e illustrazioni insieme all'accesso); v12.18: chi ha già votato vede sempre i risultati (tutti i sondaggi), «Comunicazioni & Moduli» → «Documenti» nelle statistiche; v12.17: statistiche di uso (In breve, pillole Visite / Famiglie, dettaglio del genitore; Sondaggi contato una volta per visita); v12.16: matrice in una sola schermata, Mi adeguo; v12.15: classifica e chi manca su WhatsApp; v12.14: profilo Rappresentante che gestisce i sondaggi, Visualizza come → Rappresentante (script 12.10); v12.13: chi ha già votato vede subito i risultati; v12.12: Flipper della festa, gioco del compleanno di Francesco Lotti; v12.11: Torta golosa, gioco del compleanno di Ludovica; v12.10: numero rosso di Documenti e Sondaggi dentro il riquadro, in alto a destra; v12.9: sondaggi per la maestra principale, foto nelle proposte, numero rosso dei sondaggi da votare; v12.8: Classe e ricevute nascosta al profilo docente; v12.7: avvisi dei colloqui tolti; v12.6: Esci non fa più sparire le cassette dei sondaggi; v12.5: Quanti siete per data e voto a tabella; v12.4: stelle a ogni risposta, proposte senza approvazione, orari 8–21; v12.3: bordo dorato su Avvisi, Fondo cassa e Prossimi 7 giorni; v12.2: sondaggi, step 2; v12.0: sondaggi (n. 8)                          // v11.24: in Il mio profilo, solo per Rossana
+  var VERSIONE_PAGINA = '13.53', SCRIPT_NECESSARIO = '13.48';   // v13.48: note del calendario intere; v13.39: Presepe Ville anche in Visualizza come; v13.38: link nelle note del calendario; v13.37: Presepe Ville in Home per tutti i profili, anche gli ospiti senza Avvisi; v13.35: statistiche di Presepe Ville per Rossana (Gestione accessi → Statistiche → Presepe Ville);   // v13.30: inviti ai tavoli in tutta l'app; v13.29.1: Arcade, il punteggio conta anche chiudendo a metà e il tuo record si vede sempre; v13.28 BETA: Mercante in Fiera (sala.html, file Sala) e icona dei Giochi di società; v13.23 BETA: correzioni del presepe e del forziere; v13.21 BETA: il forziere della 4a; v13.19 BETA: Presepe Ville   // v13.14: revisione grafica punti 5–14 (solo pagina); v13.12: giochino «Addobbiamo l'albero» con la classifica della 4a (script 13.12) e revisione grafica punti 1–4; v13.11: icone delle feste (1/1 brindisi, 6/1 re magi, 25/4 fazzoletto rosso, 1/5 garofano, 2/6 bandiera, 29/6 chiavi di San Pietro), anche nei ponti; nelle chiusure con più feste solo sul giorno della festa; v13.10: «Come vale l'orario?» (ogni giorno / tutto di seguito) con lo script 13.10, 📎 nelle fasce della Home, fasce viola senza «Niente scuola», Istituto blu navy per i docenti; v13.9: Compleanni in Gestione accessi → Classe (aggiungi, cambia data, togli), «+ Alunno» crea il compleanno, chiusure «lun 7 dic – mar 8 dic»; v13.8: appuntamenti di più giorni in una scheda sola nell'elenco; icona dei giorni senza lezione: 🎄 Immacolata, presepe a Natale, uovo dipinto a Pasqua, altrimenti la stagione (❄️ 🌸 ☀️ 🍂); v13.7: calendario (9:00–9:00, più documenti, BARBARIGO istituto grigio per le famiglie e normale per i docenti, giorni senza lezione in una fascia sola) e statistiche anche di scuola e ospiti; v13.6: le richieste che leggono si riprovano da sole quando Google le respinge (sera del 3/12); v13.4: «Firma online» (prima Moduli) e in Documenti la pillola «MODULISTICA»; v13.3: la pagina Moduli si apre subito (dati già letti, riletti intanto); v13.0: release della classe (BETA 12.47 + script 13.0 sui fogli nuovi veri); v12.47: pillole Vota / Risultati / Chi manca / Azioni nei sondaggi (Rossana e rappresentanti) e Firma / Risultati / Azioni nei moduli (Rossana), «Chiudi» blu che chiude la pagina; v12.46: circolare da tutti i Documenti, la foto non si salva; v12.44: lettura della circolare più veloce (foto rimpicciolita) e messaggio giusto quando si interrompe; v12.43: in Visualizza come → Rappresentante c'è il pulsante grigio «🗳️ Vota per …» sotto i risultati del sondaggio; v12.42: tela «Moduli: novità dal confronto» (chiude solo Rossana, PAGA al posto di Autorizzo, domanda in più, si pubblica se i fondi coprono, calendario dopo la pubblicazione); v12.41: modulo chiuso con «Da ricevere» (foglio e contanti, maestra principale e Rossana) e quote dal fondo cassa a mano fino a «Ho pagato la scuola»; v12.40: situazione del modulo con l'elenco degli alunni chiuso in fondo («Mostra tutti gli alunni»); v12.39: correzioni di Rossana del 28/11 sera (moduli, contabilità, classe); v12.38: Classe in Gestione accessi (alunni anche a metà anno, chi esce, persone, insegnanti), operazioni salvate nelle caselle, Da versare che aggiorna le richieste, pulsanti a pillola, MANCA LA QUOTA; v12.37: moduli come i sondaggi (bozze, cartaceo, Resetta, situazione a tre colonne, sollecito), matita e «Elimina» con «Sei sicura?» in contabilità; v12.32: scene più grandi accanto al titolo; v12.31: ogni pagina con l'illustrazione della Home accanto al titolo; v12.30: sondaggi, «📸 Continua solo per i numeri» (copia con i voti, «Vuoi partecipare?», Tutti insieme a confronto, cambi dopo la chiusura; script 12.16); v12.29: in «Tutti insieme» i totali in alto, poi la distinta; v12.28: «Tutti insieme» dei sondaggi contato a parte nelle statistiche (script 12.15); v12.27: nei sondaggi le date in ordine di giorno e ora (anche le proposte delle famiglie); v12.26: «Tutti insieme» in fondo ai risultati dei sondaggi; v12.21: apertura istantanea (copia dell'ultimo avvio sul telefono); v12.20: accesso più veloce (l'accesso si conta a parte, segnaAccesso); v12.19: Home più veloce (sondaggi in parallelo, dati e illustrazioni insieme all'accesso); v12.18: chi ha già votato vede sempre i risultati (tutti i sondaggi), «Comunicazioni & Moduli» → «Documenti» nelle statistiche; v12.17: statistiche di uso (In breve, pillole Visite / Famiglie, dettaglio del genitore; Sondaggi contato una volta per visita); v12.16: matrice in una sola schermata, Mi adeguo; v12.15: classifica e chi manca su WhatsApp; v12.14: profilo Rappresentante che gestisce i sondaggi, Visualizza come → Rappresentante (script 12.10); v12.13: chi ha già votato vede subito i risultati; v12.12: Flipper della festa, gioco del compleanno di Francesco Lotti; v12.11: Torta golosa, gioco del compleanno di Ludovica; v12.10: numero rosso di Documenti e Sondaggi dentro il riquadro, in alto a destra; v12.9: sondaggi per la maestra principale, foto nelle proposte, numero rosso dei sondaggi da votare; v12.8: Classe e ricevute nascosta al profilo docente; v12.7: avvisi dei colloqui tolti; v12.6: Esci non fa più sparire le cassette dei sondaggi; v12.5: Quanti siete per data e voto a tabella; v12.4: stelle a ogni risposta, proposte senza approvazione, orari 8–21; v12.3: bordo dorato su Avvisi, Fondo cassa e Prossimi 7 giorni; v12.2: sondaggi, step 2; v12.0: sondaggi (n. 8)                          // v11.24: in Il mio profilo, solo per Rossana
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -6892,16 +6917,29 @@ body .pv-gioco .fs-grande{color:#4a2c00}
   /* ---------- v12.41 (Rossana, 29/11; tela «Home più compatta e stato dei moduli», 3 · B, 4 · A, 7): Home in due riquadri ----------
    * «DA FARE» oro in alto (moduli e sondaggi su cui devi fare qualcosa, righe grandi) e «IN CORSO» blu sotto, piccolo (moduli e sondaggi
    * aperti in cui sei a posto, e gli avvisi). Il compleanno resta il suo riquadro festoso. Sostituisce moduliHome, sondaggiHome e avvisi. */
-  var HF_ICO = {
-    mod: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5e3796" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M10 12h5M10 16h3"/></svg>',
-    sd: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b07d1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="8" rx="2"/><rect x="13" y="4" width="8" height="8" rx="2"/><path d="M5 19h14"/></svg>',
-    av: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v3l11 5V6z"/><path d="M14 9a4 4 0 0 1 0 6"/><path d="M6 14l1 5h3"/></svg>'
-  };
-  function hfIco(k, piccola) { var s = el('span', { classe: 'hf-ico ' + k + (piccola ? ' p' : '') }); s.innerHTML = piccola ? HF_ICO[k].replace(/width="22" height="22"/, 'width="16" height="16"') : HF_ICO[k]; return s; }
+  // v13.53 (Rossana, 23/12): le illustrazioni dell'app in piccolo al posto dei disegnini; il megafono è girato verso il testo (CSS)
+  var HF_ICO = { mod: 'moduli', sd: 'sondaggi-mini', av: 'megafono' };
+  function hfIco(k, piccola) { return el('span', { classe: 'hf-ico k-' + k + (piccola ? ' p' : ''), 'aria-hidden': 'true' }, [el('img', { src: DIR_SEZIONI + HF_ICO[k] + '.webp', alt: '', width: piccola ? '28' : '40', height: piccola ? '28' : '40' })]); }
   function hfPill(testo, cls) { return el('span', { classe: 'hf-p ' + (cls || ''), testo: testo }); }
   /** Quanto manca alla scadenza del modulo, in ms. */
   function mdMsScadenza(m) { var p = String(m.entro || '').split('-'), o = String(m.alle || '08:00').split(':'); return p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2], +o[0] || 0, +o[1] || 0).getTime() - Date.now() : Infinity; }
-  function mdScadeTesto(m) { if (m.scaduto || mdMsScadenza(m) < 0) return 'SCADUTO'; var g = Math.floor(mdMsScadenza(m) / 864e5); return g <= 0 ? 'SCADE OGGI' : g === 1 ? 'SCADE DOMANI' : 'SCADE TRA 2 GIORNI'; }
+  /** v13.53: giorni di calendario da oggi (0 = oggi, 1 = domani). Prima si contavano blocchi di 24 ore. */
+  function giorniAlla(ms) { if (!isFinite(ms)) return Infinity; var d = new Date(ms), o = new Date(); return Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(o.getFullYear(), o.getMonth(), o.getDate())) / 864e5); }
+  function mdGiorni(m) { return giorniAlla(Date.now() + mdMsScadenza(m)); }
+  function mdScadeTesto(m) { if (m.scaduto || mdMsScadenza(m) < 0) return 'SCADUTO'; return mdGiorni(m) <= 0 ? 'SCADE OGGI' : 'SCADE DOMANI'; }
+  /** v13.53 (Rossana, 23/12): rosso solo se c'è ancora da fare e scade oggi o domani (o è scaduto e si firma ancora). */
+  function mdRosso(m) { return !!m.scaduto || mdMsScadenza(m) < 0 || mdGiorni(m) <= 1; }
+  /** Accanto alle pillole di «Da fare»: { rosso: 'SCADE OGGI' } oppure { t: 'entro mer 30 dic' }. */
+  function mdTempo(m) {
+    if (!m.entro) return null;
+    if (mdRosso(m)) { var g = mdScadeTesto(m); return { rosso: g }; }
+    return { t: 'entro ' + GIORNI_LUNGHI[dataDa(m.entro).getDay()].slice(0, 3) + ' ' + mdGiorno(m.entro).replace(/(\d+ \w{3})\w*/, '$1') };
+  }
+  function sdTempo(s, tocca) {
+    var ms = msChiude(s.chiude), g = giorniAlla(ms);
+    if (tocca && ms > Date.now() && g <= 1) return { rosso: g <= 0 ? 'CHIUDE OGGI' : 'CHIUDE DOMANI' };
+    return { t: sdRovescia(s.chiude).t };
+  }
   /** «porta …» secondo il pagamento (Rossana, 29/11). */
   function mdPorta(m, x) {
     if (m.tipo !== 'dal fondo cassa') return 'porta il modulo a scuola';
@@ -6910,11 +6948,11 @@ body .pv-gioco .fs-grande{color:#4a2c00}
   function mdPortaUrg(m) { return m.tipo === 'dal fondo cassa' ? 'porta modulo e ' + eur2(m.quota) + ' € in contanti in busta chiusa a scuola' : 'porta il modulo firmato a scuola'; }
   /** v12.41 (3 · B): la riga colorata della pagina Moduli per la famiglia. */
   function mdRigaB(m, x, f, due) {
-    var ico = { firma: '<path d="M4 20h4L19 9l-4-4L4 16z"/>', mezza: null, urgente: null, sospeso: '<path d="M8 4v16M16 4v16"/>', ok: '<path d="M5 12l5 5 9-10"/>', carta: '<path d="M7 3h7l4 4v14H7z"/><path d="M10 13l2 2 4-4"/>', no: '<path d="M6 6l12 12M18 6L6 18"/>' }[f.riga];
+    var ico = { firma: '<path d="M4 20h4L19 9l-4-4L4 16z"/>', mezza: null, urgente: null, sospeso: '<path d="M8 4v16M16 4v16"/>', ok: '<path d="M5 12l5 5 9-10"/>', carta: '<path d="M7 3h7l4 4v14H7z"/><path d="M10 13l2 2 4-4"/>', no: '<path d="M6 6l12 12M18 6L6 18"/>' }[f.ico || f.riga];
     var tondo = el('span', { classe: 'md5-ic' }, ico ? [mdSvg(ico, 18)] : ['1/2']);
     var info = (m.tipo === 'dal fondo cassa' && m.quota ? 'quota ' + eur2(m.quota) + ' €' : 'solo modulo') + ' · entro ' + (m.alle ? mdOra(m.alle) + ' del ' : '') + dataMedia(m.entro).replace(/(\d+ \w{3})\w*/, '$1');
     return el('button', { type: 'button', classe: 'md5-r ' + f.riga, onclick: function () { mdApri(m.id, x.id); } }, [tondo,
-      el('span', { classe: 'tx' }, [el('span', { classe: 'md5-st' }, [x.richieste === 2 || f.omini ? mdOmini(x.richieste || 1) : null, f.etichetta ? el('span', { classe: 'md5-et ' + (f.fare ? (f.riga === 'carta' ? 'marr' : 'giallo') : 'cel'), testo: f.etichetta }) : null]),
+      el('span', { classe: 'tx' }, [el('span', { classe: 'md5-st' }, [x.richieste === 2 || f.omini ? mdOmini(x.richieste || 1) : null, f.riga === 'urgente' ? el('span', { classe: 'md5-et rosso', testo: mdScadeTesto(m) }) : null, f.etichetta ? el('span', { classe: 'md5-et ' + (f.fare ? (f.riga === 'carta' ? 'marr' : 'giallo') : 'cel'), testo: f.etichetta }) : null]),
         el('b', { testo: m.titolo + (due ? ' · ' + x.nome : '') }), el('small', { testo: info }),
         f.riga === 'carta' ? el('small', { classe: 'md5-porta', testo: f.sotto }) : null,
         f.avviso ? el('span', { classe: 'md5-avviso', testo: f.avviso }) : null])]);
@@ -6925,15 +6963,15 @@ body .pv-gioco .fs-grande{color:#4a2c00}
     if (x.cartaceo && !x.arrivato && (!m.chiuso || mdAncora(m))) return { fare: true, tag: 'PORTA A SCUOLA', cls: 'crema', sotto: mdPorta(m, x), sottoCls: 'marr', riga: 'carta', etichetta: 'CARTACEO' };
     if (m.chiuso) return { chiuso: true };
     if (mdDevoFirmare(m, x)) {
-      if (x.blocco === 'soldi') return { fare: true, tag: 'IN SOSPESO', cls: 'giallo', sotto: 'manca la quota · tocca per i dettagli', sottoCls: 'giallo', riga: 'sospeso', etichetta: 'IN SOSPESO · MANCA LA QUOTA' };
-      if (x.blocco === 'altro') return { fare: true, tag: 'IN SOSPESO', cls: 'giallo', sotto: mdNonUsa(x.altroRuolo).toLowerCase() + ' · tocca per i dettagli', sottoCls: 'giallo', riga: 'sospeso', etichetta: mdNonUsa(x.altroRuolo) };
-      if (m.scaduto) return { fare: true, tag: 'FIRMA', cls: 'blu', sotto: 'scaduto · si firma ancora', sottoCls: 'giallo', riga: 'urgente', etichetta: 'SCADUTO · SI FIRMA ANCORA', omini: true };   // v12.42: chiude solo Rossana
-      return { fare: true, tag: 'FIRMA', cls: 'blu', sotto: x.stato === '1 su 2' ? 'manca la tua firma' : 'manca la tua scelta', sottoCls: 'giallo', riga: 'firma', etichetta: x.stato === '1 su 2' ? 'MANCA LA TUA FIRMA' : 'MANCA LA TUA SCELTA', omini: true };
+      if (x.blocco === 'soldi') return { fare: true, tag: 'IN SOSPESO', cls: 'giallo', sotto: 'manca la quota · tocca per i dettagli', sottoCls: 'giallo', riga: mdRosso(m) ? 'urgente' : 'sospeso', ico: 'sospeso', etichetta: 'IN SOSPESO · MANCA LA QUOTA' };
+      if (x.blocco === 'altro') return { fare: true, tag: 'IN SOSPESO', cls: 'giallo', sotto: mdNonUsa(x.altroRuolo).toLowerCase() + ' · tocca per i dettagli', sottoCls: 'giallo', riga: mdRosso(m) ? 'urgente' : 'sospeso', ico: 'sospeso', etichetta: mdNonUsa(x.altroRuolo) };
+      if (m.scaduto) return { fare: true, tag: 'FIRMA', cls: 'blu', sotto: '', riga: 'urgente', ico: 'firma', etichetta: 'SI FIRMA ANCORA', omini: true };   // v12.42: chiude solo Rossana
+      return { fare: true, tag: 'FIRMA', cls: 'blu', sotto: '', riga: mdRosso(m) ? 'urgente' : 'firma', ico: 'firma', etichetta: x.stato === '1 su 2' ? 'MANCA LA TUA FIRMA' : 'MANCA LA TUA SCELTA', omini: true };
     }
     if (x.stato === '1 su 2') {
-      var chi = mdGen(x.altroRuolo), urg = mdMsScadenza(m) <= 2 * 864e5;   // v12.41 (Rossana, 29/11): 2 giorni prima della scadenza
-      return { fare: true, tag: urg ? mdScadeTesto(m) : 'MANCA ' + (/^l’/.test(chi) ? chi.toUpperCase() : chi.replace(/^(il|la) /, '').toUpperCase()), cls: urg ? 'forte' : 'giallo',
-        sotto: urg ? 'se ' + chi + ' non firma: ' + mdPortaUrg(m) : 'manca la firma ' + chi.replace(/^il /, 'del ').replace(/^la /, 'della ').replace(/^l’/, 'dell’'), sottoCls: 'giallo', riga: urg ? 'urgente' : 'mezza', etichetta: (urg ? mdScadeTesto(m) + ' · ' : '') + 'MANCA LA FIRMA ' + chi.replace(/^il /, 'DEL ').replace(/^la /, 'DELLA ').replace(/^l’/, 'DELL’').toUpperCase(),
+      var chi = mdGen(x.altroRuolo), urg = mdGiorni(m) <= 2;   // v12.41 (Rossana, 29/11): 2 giorni prima della scadenza c'è l'avviso; v13.53: il rosso solo oggi e domani
+      return { fare: true, tag: 'MANCA ' + (/^l’/.test(chi) ? chi.toUpperCase() : chi.replace(/^(il|la) /, '').toUpperCase()), cls: 'giallo',
+        sotto: urg ? 'se ' + chi + ' non firma: ' + mdPortaUrg(m) : '', soloScade: mdRosso(m), sottoCls: 'giallo', riga: mdRosso(m) ? 'urgente' : 'mezza', etichetta: 'MANCA LA FIRMA ' + chi.replace(/^il /, 'DEL ').replace(/^la /, 'DELLA ').replace(/^l’/, 'DELL’').toUpperCase(),
         avviso: urg ? 'se ' + chi + ' non firma: ' + mdPortaUrg(m) : '', omini: true };
     }
     if (x.stato === 'non partecipa' || mdNegatoAltro(x)) return { fare: false, tag: '✓ NON PARTECIPA', cls: 'cel', sotto: '✓ tutto a posto', sottoCls: 'cel', riga: 'no', etichetta: '✓ NON PARTECIPA · TUTTO A POSTO' };
@@ -6965,13 +7003,13 @@ body .pv-gioco .fs-grande{color:#4a2c00}
     var box = el('div', { classe: 'hf' });
     var dati = { m: null, s: null, a: null };
     var admin = !!(STATO.sessione && STATO.sessione.amministratore) && !mdVista();
-    function riga(ico, titolo, sotto, dx, fai, grande, cls) {
-      if (grande) return el('button', { type: 'button', classe: 'hf-r' + (cls ? ' ' + cls : ''), onclick: fai }, [hfIco(ico, false),   // v12.41: pillole sotto il titolo (a 375 px il titolo resta largo)
-        el('span', { classe: 'tx' }, [el('b', { testo: titolo }), dx, sotto ? el('small', { classe: 'hf-sotto ' + (sotto.cls || ''), testo: sotto.t }) : null])]);
-      return el('button', { type: 'button', classe: 'hf-m' + (cls ? ' ' + cls : ''), onclick: fai }, [hfIco(ico, true), el('span', { classe: 'tx' }, [el('b', { testo: titolo })]), dx]);
+    function riga(ico, titolo, sotto, dx, fai, grande, tempo) {   // v13.53: tempo = scadenza accanto alla pillola (rossa oggi e domani)
+      if (grande) return el('button', { type: 'button', classe: 'hf-r' + (tempo && tempo.rosso ? ' urgente' : ''), onclick: fai }, [hfIco(ico, false),   // v12.41: pillole sotto il titolo (a 375 px il titolo resta largo)
+        el('span', { classe: 'tx' }, [el('b', { testo: titolo }), el('span', { classe: 'hf-su' }, [dx, tempo && tempo.rosso ? hfPill(tempo.rosso, 'rosso') : null, tempo && tempo.t ? el('small', { classe: 'hf-tempo', testo: tempo.t }) : null]), sotto && sotto.t ? el('small', { classe: 'hf-sotto ' + (sotto.cls || ''), testo: sotto.t }) : null])]);
+      return el('button', { type: 'button', classe: 'hf-m', onclick: fai }, [hfIco(ico, true), el('span', { classe: 'tx' }, [el('b', { testo: titolo })]), dx]);
     }
     function dxModulo(m, x, f) {
-      return el('span', { classe: 'hf-dx' }, [f.omini || x.richieste === 2 ? mdOmini(x.richieste || 1) : null, hfPill(f.tag, f.cls)]);
+      return el('span', { classe: 'hf-dx' }, [f.omini || x.richieste === 2 ? mdOmini(x.richieste || 1) : null, f.soloScade ? null : hfPill(f.tag, f.cls)]);
     }
     function disegna() {
       var fare = [], corso = [];
@@ -6988,7 +7026,7 @@ body .pv-gioco .fs-grande{color:#4a2c00}
           var dxA = el('span', { classe: 'hf-dx' }, [mia ? dxModulo(m, mia.x, mia.f) : null, pagare && !mia ? hfPill('DA PAGARE', 'giallo') : null, hfPill(mdFatti(m), m.chiuso ? 'grigio' : 'cel')]);
           var urgA = !!(mia && mia.f.riga === 'urgente');
           var apriA = function () { mdSituazione(m.id, mia ? 'firma' : pagare ? 'ris' : null); };   // v12.47: pillola «Firma» se tocca a lei firmare
-          if (mia || pagare) fare.push({ o: urgA ? 0 : 1, n: riga('mod', m.titolo, { t: mia ? mia.f.sotto : 'segna «Ho pagato la scuola»', cls: 'giallo' }, dxA, apriA, true, urgA ? 'urgente' : '') });
+          if (mia || pagare) fare.push({ o: urgA ? 0 : 1, n: riga('mod', m.titolo, { t: mia ? mia.f.sotto : 'segna «Ho pagato la scuola»', cls: 'giallo' }, dxA, apriA, true, mia && mia.f.riga !== 'carta' ? mdTempo(m) : null) });
           else corso.push({ o: 1, n: riga('mod', m.titolo, null, dxA, apriA, false) });
           return;
         }
@@ -7001,7 +7039,7 @@ body .pv-gioco .fs-grande{color:#4a2c00}
           var f = mdFase(m, x);
           if (f.chiuso) return;
           var tit = m.titolo + (due ? ' · ' + x.nome : '');
-          if (f.fare) fare.push({ o: f.riga === 'urgente' ? 0 : 1, n: riga('mod', tit, { t: f.sotto, cls: f.sottoCls }, dxModulo(m, x, f), apri(x), true, f.riga === 'urgente' ? 'urgente' : '') });
+          if (f.fare) fare.push({ o: f.riga === 'urgente' ? 0 : 1, n: riga('mod', tit, { t: f.sotto, cls: f.sottoCls }, dxModulo(m, x, f), apri(x), true, f.riga !== 'carta' ? mdTempo(m) : null) });
           else corso.push({ o: 2, n: riga('mod', tit, null, el('span', { classe: 'hf-dx' }, [x.richieste === 2 ? mdOmini(2) : null, hfPill(f.tag, 'cel')]), apri(x), false) });
         });
       });
@@ -7017,12 +7055,14 @@ body .pv-gioco .fs-grande{color:#4a2c00}
           if (sdUscitoDaPoco(s)) pills.push(hfPill('DA MANDARE', 'crema'));
           if ((sdDaVotare(s) || sdDaConfermare(s)) && s.io) pills.push(hfPill(sdDaConfermare(s) ? 'CONFERMA' : 'VOTA', 'blu'));
           var conta = hfPill(s.votati + ' su ' + s.totale, 'cel');
-          if (pills.length) fare.push({ o: 1, n: riga('sd', s.titolo, { t: sdRovescia(s.chiude).t, cls: 'tempo' }, el('span', { classe: 'hf-dx' }, pills.concat([conta])), apriS, true) });
+          var toccaA = !!((sdDaVotare(s) || sdDaConfermare(s)) && s.io), tA = sdTempo(s, toccaA);
+          if (pills.length) fare.push({ o: tA.rosso ? 0 : 1, n: riga('sd', s.titolo, null, el('span', { classe: 'hf-dx' }, pills.concat([conta])), apriS, true, tA) });
           else corso.push({ o: 3, n: riga('sd', s.titolo, null, conta, apriS, false) });
           return;
         }
-        if (sdDaVotare(s)) fare.push({ o: 1, n: riga('sd', s.titolo, { t: sdRovescia(s.chiude).t, cls: 'tempo' }, hfPill('VOTA', 'blu'), apriS, true) });
-        else if (sdDaConfermare(s)) fare.push({ o: 1, n: riga('sd', s.titolo, { t: sdHaSi(s) ? 'conferma quanti siete · ' + sdRovescia(s.chiude).t : 'vuoi partecipare? · ' + sdRovescia(s.chiude).t, cls: 'giallo' }, hfPill('CONFERMA', 'blu'), apriS, true) });
+        var tS = sdTempo(s, true);                                       // v13.53: rosso se chiude oggi o domani e manca il voto o la conferma
+        if (sdDaVotare(s)) fare.push({ o: tS.rosso ? 0 : 1, n: riga('sd', s.titolo, null, hfPill('VOTA', 'blu'), apriS, true, tS) });
+        else if (sdDaConfermare(s)) fare.push({ o: tS.rosso ? 0 : 1, n: riga('sd', s.titolo, { t: sdHaSi(s) ? 'conferma quanti siete' : 'vuoi partecipare?', cls: 'giallo' }, hfPill('CONFERMA', 'blu'), apriS, true, tS) });
         else if (s.mio) corso.push({ o: 3, n: riga('sd', s.titolo, null, hfPill(s.continua && sdHaSi(s) ? '✓ CI SIETE · ' + sdPersone(s.mio.voto) : '✓ VOTATO', 'cel'), apriS, false) });
         else corso.push({ o: 3, n: riga('sd', s.titolo, null, hfPill('APRI', 'cel'), apriS, false) });
       });
