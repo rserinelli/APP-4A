@@ -121,6 +121,7 @@ button{font:inherit;cursor:pointer;color:inherit}
     <button class="porta notte" id="portaArcade" data-vai="giochini"><div class="giochetti">🎄⭐🍞</div><strong>Arcade</strong><span id="statoGiochi"></span></button>
     <button class="porta notte" data-sala id="portaSala" hidden><div class="tovaglia"><img src="giochi/icona-giochi.webp" width="600" height="233" alt=""></div><strong>Giochi di società</strong><span>Tombola · Mercante · Sette e mezzo</span></button>
   </div>
+  <button class="fz-porta tz-porta" id="portaTesori" data-vai="tesori" hidden><svg id="tzMini" viewBox="0 0 150 96" aria-hidden="true"></svg><div><strong>I tesori</strong><span id="statoTesori"></span></div></button>
   <button class="fz-porta" id="portaForziere" data-vai="forziere" hidden><svg id="fzMini" viewBox="60 45 440 325" aria-hidden="true"></svg><div><strong>Il forziere della 4a</strong><span id="statoForziere"></span></div></button>
 </section>
 
@@ -344,6 +345,28 @@ main{max-width:1240px;margin:auto;padding:16px max(4vw,14px) 40px;display:grid;g
 .fz-scelte{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;margin:4px 0 8px}
 #fzErr{color:#ffc9c9;font-weight:700;min-height:1.6em;margin:8px 0 0}
 </style>
+<style>
+.tz-porta{background:linear-gradient(180deg,rgba(24,70,84,.96),rgba(9,32,48,.97))}
+.tz{max-width:760px;margin:auto;padding:4px max(4vw,14px) 40px}.tz>p{text-align:center;margin:4px 0 12px;font-size:16px}
+.tz-l{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.tz-l>li{border-radius:20px;padding:12px;background:rgba(255,255,255,.06);border:1.5px solid var(--linea);scroll-margin:14px}
+.tz-l>li.si{border:2px solid #f2c94c;box-shadow:0 0 14px #f2cf6355}.tz-l>li.qui{animation:tzQui 1.1s ease-in-out 2}@keyframes tzQui{50%{background:rgba(242,201,76,.32)}}
+.tz-d{display:flex;align-items:center;justify-content:center;gap:4px;border-radius:14px;background:radial-gradient(circle at 50% 38%,#33407e,#151d44)}
+.tz-d svg{width:42%;max-width:150px;height:118px;display:block}.tz-d i{font:800 26px Nunito,sans-serif;color:#ffd873}
+.tz-l h2{margin:9px 0 0;font:800 18px/1.2 Nunito,sans-serif;color:#ffe29a}.tz-l h2 small{font-size:14px;font-weight:600;color:var(--muto)}
+.tz-via{margin-top:8px}.tz-via>b{display:flex;gap:8px;font-size:16.5px;line-height:1.25;align-items:baseline}.tz-via>b em{margin-left:auto;font-style:normal;white-space:nowrap;color:#ffd873}
+.tz-via .ts-barra{height:11px;margin:7px 0 0}.tz-g{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.tz-g span{position:relative;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:#0b112c;opacity:.6}.tz-g .f{opacity:1;box-shadow:0 0 0 2px #f2c94c}.tz-g .f::after{content:'✓';position:absolute;right:-5px;top:-6px;width:18px;height:18px;border-radius:50%;background:#f2c94c;color:#5c3a00;font:800 12px/18px Nunito,sans-serif;text-align:center}
+.tz-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}.tz-b .pill{flex:1 1 auto}.tz-o{text-align:center;font-weight:800;color:var(--muto);font-size:14px;margin:9px 0 -2px}
+.tz-come{display:block;margin:0 0 10px}
+</style>
+<div id="paginaTesori" hidden>
+<header class="testa">
+  <button class="casa crema" data-vai="copertina" aria-label="Torna all'inizio">🏠</button>
+  <div style="flex:1"><h1 class="titolo-oro">I tesori</h1></div>
+  <div class="borsa oro" id="borsaT">⭐ 0</div>
+</header>
+<div class="tz"><p id="tzFrase"></p><ol class="tz-l" id="tzLista"></ol></div>
+</div>
 <div id="paginaForziere" hidden>
 <header class="testa">
   <button class="casa crema" data-vai="copertina" aria-label="Torna all'inizio">🏠</button>
@@ -1277,7 +1300,7 @@ function aggiungi(f) {
 }
 function levaPersona(k) { PONTE.togli(k).then(r => { if (st.chiave === k) st.chiave = ''; adotta(r); chiudi(); copertina(); }, e => { const er = $('erroreNuovo'); er.textContent = e.message; er.hidden = false; }); }
 function ridisegna() {
-  if (!$('copertina').hidden) copertina(); else if (!$('paginaGiochi').hidden) { pannelli(); giochini(); } else if (!$('paginaForziere').hidden) forziere(); else { disegna(); pannelli(); }
+  if (!$('copertina').hidden) copertina(); else if (!$('paginaGiochi').hidden) { pannelli(); giochini(); } else if (!$('paginaForziere').hidden) forziere(); else if (!$('paginaTesori').hidden) tesori(); else { disegna(); pannelli(); }
 }
 /* 13.46: la copia può essere di ieri: il giorno del presepe si ricalcola con l'orologio di Roma */
 const giornoRoma = t => Math.round(Date.parse(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit' }).format(t) + 'T12:00:00Z') / 86400000);
@@ -1606,6 +1629,31 @@ function tesoriClasse() {
 }
 /* le stelline dei tesori vinti, a cavallo del bordo sotto il nome */
 const stelline = (x, y, n) => [...Array(Math.min(5, n || 0))].map((_, i) => `<g stroke="#6a3d22" stroke-width="1.6" paint-order="stroke" stroke-linejoin="round">${stella(x + (i - (Math.min(5, n) - 1) / 2) * 10.500, y + 20, .36, '#ffd84a')}</g>`).join('');
+/* 13.58: per ogni tesoro cosa si vince, cosa bisogna fare, a che punto si è e il tasto che porta lì */
+const VIE = {
+  tsAngelo: [['🔑', 'Risolvi 5 enigmi', t => [t.n.e || 0, 5], [['presepe', 'Vai agli enigmi']]]],
+  tsPecora: [['🌱', 'Raccogli 5 volte da orto e gregge', t => [t.n.o || 0, 5], [['orto', 'Vai all’orto']]]],
+  tsStella: [['🎮', 'Gioca a tutti i giochini aperti', t => CAT.tsStella.quanti(t), [['giochini', 'Vai all’Arcade']], 1]],
+  tsPavone: [['🏆', 'Batti 3 volte un tuo record', t => [t.n.k || 0, 3], [['giochini', 'Vai all’Arcade']]], ['🔴', 'Apri un sigillo del forziere', t => [t.n.f || 0, 1], [['forziere', 'Vai al forziere']]]],
+  tsAlbero: [['⭐', 'Guadagna 1.000 stelle', t => [t.n.s || 0, 1000], [['giochini', 'Arcade'], ['presepe', 'Enigmi'], ['orto', 'Orto']]]]
+};
+const mila = n => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
+const vestitoDi = id => `<svg viewBox="${id === 'tsStella' ? '-44 -92 96 100' : '-42 -74 84 82'}" aria-hidden="true">${premiato(id, st.ps || PST_BASE, 0, 0, 1, st.ts.sx)}</svg>`;
+function tesori(qui) {
+  $('borsaT').textContent = '⭐ ' + fmt(st.stelle);
+  const bimbo = st.livello === 'bimbo';
+  $('tzFrase').textContent = bimbo ? 'Vinci un tesoro per il presepe e un vestito per il pastorello.' : 'Vinci un tesoro per il tuo presepe.';
+  $('tzLista').innerHTML = TESORI.map(c => { const v = vinto5(c.id), m = st.deco.some(d => d.t === c.id);
+    const via = ([ico, testo, q, dove, elenco]) => { const [n, su] = q(st.ts); return `<div class="tz-via"><b><span>${ico}</span><span>${testo}</span><em>${mila(Math.min(n, su))} su ${mila(su)}</em></b><span class="ts-barra"><i style="width:${Math.round(100 * Math.min(1, n / Math.max(1, su)))}%"></i></span>${elenco ? `<div class="tz-g">${GIOCHI.filter(x => x.g <= st.giorno).map(x => `<span class="${st.ts.g[x.k] ? 'f' : ''}" role="img" aria-label="${x.nome}">${x.ico}</span>`).join('')}</div>` : ''}<div class="tz-b">${dove.map(([p, t]) => `<button class="pill oro" data-vai="${p}">${t} ›</button>`).join('')}</div></div>`; };
+    return `<li id="tz_${c.id}" class="${v ? 'si' : ''} ${qui === c.id ? 'qui' : ''}"><div class="tz-d">${miniDeco(c.id)}${bimbo ? '<i>+</i>' + vestitoDi(c.id) : ''}</div><h2>${v ? '✓ ' : ''}${c.nome}${bimbo ? ` <small>e il vestito «${PREMI[c.id][1]}»</small>` : ''}</h2>${v ? `<div class="tz-b"><button class="pill ${m ? 'crema' : 'oro'}" data-tesoro="${c.id}">${m ? 'Spostalo nel presepe' : 'Mettilo nel presepe'}</button>${bimbo ? `<button class="pill oro" data-vestipremio="${c.id}">Vesti il pastorello</button>` : ''}</div>` : VIE[c.id].map(via).join('<div class="tz-o">oppure</div>')}</li>`; }).join('');
+  if (qui) setTimeout(() => { const e = $('tz_' + qui); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60);
+}
+function portaTesori() {
+  $('portaTesori').hidden = !conTesori(); if (!conTesori()) return;
+  const n = TESORI.filter(c => vinto5(c.id)).length;
+  metti('tzMini', 't', () => `<g transform="translate(40 62) scale(.72)">${CAT.tsAngelo.art(0, 0)}</g><g transform="translate(108 90) scale(.92)">${CAT.tsPavone.art(0, 0)}</g>`);
+  $('statoTesori').textContent = n === 5 ? '✓ Li hai vinti tutti!' : n ? `${n} ${n === 1 ? 'vinto' : 'vinti'} su 5 · scopri come vincere gli altri` : 'Scopri come vincere i cinque tesori' + (st.livello === 'bimbo' ? ' e i vestiti speciali' : '');
+}
 function bottegaTesori() {
   return TESORI.map(c => { const v = vinto5(c.id), m = st.deco.some(d => d.t === c.id), [n, q] = c.quanti(st.ts);
     return `<button class="merce crema ts ${v ? 'si' : 'no'}${v && !m ? ' att' : ''}" data-tesoro="${c.id}">${miniDeco(c.id)}<span class="ts-n">${c.nome}</span>${v ? `<b class="ts-ok">${m ? '✓ nel presepe' : 'Mettilo!'}</b>` : `<small>${c.come}</small><span class="ts-barra"><i style="width:${Math.round(100 * Math.min(1, n / Math.max(1, q)))}%"></i></span><b>${fmt(Math.min(n, q))} su ${fmt(q)}</b>`}</button>`; }).join('');
@@ -1638,7 +1686,7 @@ function daVicinoDisegna(f) { daVicino = true; try { return f(); } finally { daV
 function premiPastorello() {
   if (!conTesori()) return '';
   const scelta = st.ts.pr || '';
-  return `<div class="pv-scelta"><h3>I vestiti dei tesori</h3><div class="pv-tondi"><button type="button" class="pv-premio ${scelta ? '' : 'on'}" data-premio=""><svg viewBox="-24 -62 48 68" aria-hidden="true">${pastorello(st.ps, 0, 0, 1, 1)}</svg>Il mio</button>${TESORI.map(c => { const v = vinto5(c.id); return `<button type="button" class="pv-premio ${v ? '' : 'no'} ${scelta === c.id ? 'on' : ''}" data-premio="${c.id}"><svg viewBox="${c.id === 'tsStella' ? '-44 -92 96 100' : '-42 -74 84 82'}" aria-hidden="true">${premiato(c.id, st.ps, 0, 0, 1, st.ts.sx)}</svg>${PREMI[c.id][1]}</button>`; }).join('')}</div>${scelta === 'tsPavone' && !st.ts.sxVero ? `<div class="pv-tondi" style="margin-top:8px">${[['m', 'Da bambino'], ['f', 'Da bambina']].map(([k, t]) => `<button type="button" class="pill ${st.ts.sx === k ? 'oro scelta' : 'crema'}" data-pvsesso="${k}">${t}</button>`).join('')}</div>` : ''}</div>`;
+  return `<div class="pv-scelta"><h3>I vestiti dei tesori</h3><button type="button" class="pill oro tz-come" data-vai="tesori">Come si vincono ›</button><div class="pv-tondi"><button type="button" class="pv-premio ${scelta ? '' : 'on'}" data-premio=""><svg viewBox="-24 -62 48 68" aria-hidden="true">${pastorello(st.ps, 0, 0, 1, 1)}</svg>Il mio</button>${TESORI.map(c => { const v = vinto5(c.id); return `<button type="button" class="pv-premio ${v ? '' : 'no'} ${scelta === c.id ? 'on' : ''}" data-premio="${c.id}"><svg viewBox="${c.id === 'tsStella' ? '-44 -92 96 100' : '-42 -74 84 82'}" aria-hidden="true">${premiato(c.id, st.ps, 0, 0, 1, st.ts.sx)}</svg>${PREMI[c.id][1]}</button>`; }).join('')}</div>${scelta === 'tsPavone' && !st.ts.sxVero ? `<div class="pv-tondi" style="margin-top:8px">${[['m', 'Da bambino'], ['f', 'Da bambina']].map(([k, t]) => `<button type="button" class="pill ${st.ts.sx === k ? 'oro scelta' : 'crema'}" data-pvsesso="${k}">${t}</button>`).join('')}</div>` : ''}</div>`;
 }
 const pstFirma = () => JSON.stringify([st.ps, st.ts.pr || '', st.ts.sx || '']);
 /* 13.57 (Rossana 23/12): nella Betlemme della 4a niente sovrapposizioni. Restano fermi i pezzi degli enigmi, i tesori e chi ha scelto il suo posto; gli altri pastorelli
@@ -1893,11 +1941,12 @@ const GIOCHI = [
   { k: 'mercato', g: 9, nome: 'Il banco del mercato', ico: '🍊', testo: 'Servi i clienti nell’ordine giusto, prima che se ne vadano.' },
   { k: 'desideri', g: 14, nome: 'Acchiappa i desideri', ico: '🌠', testo: 'Unisci le stelle uguali prima che tocchino terra.' }
 ];   // gli ultimi tre dalla 13.54
-function pagina(p) {
+function pagina(p, quale) {
+  if (p === 'tesori' && !conTesori()) p = 'copertina';
   if (p === 'pastorello' && aspettaFreschi()) return;
   if (p === 'pastorello' && st.livello !== 'bimbo') p = 'presepe';
   if (!$('paginaPastorello').hidden && p !== 'pastorello') salvaPastorello();
-  $('copertina').hidden = p !== 'copertina'; $('paginaPresepe').hidden = p !== 'presepe'; $('paginaGiochi').hidden = p !== 'giochini'; $('paginaForziere').hidden = p !== 'forziere';
+  $('copertina').hidden = p !== 'copertina'; $('paginaPresepe').hidden = p !== 'presepe'; $('paginaGiochi').hidden = p !== 'giochini'; $('paginaForziere').hidden = p !== 'forziere'; $('paginaTesori').hidden = p !== 'tesori';
   $('paginaOrto').hidden = p !== 'orto'; $('paginaPastorello').hidden = p !== 'pastorello';
   clearInterval(tOrto); if (p === 'orto') { disegnaOrto(); tOrto = setInterval(() => { if (!$('paginaOrto').hidden && !$('velo').classList.contains('on')) disegnaOrto(); }, 30000); }
   if (p === 'pastorello') { $('pvSotto').textContent = st.breve || st.nome; vesti(); }
@@ -1906,6 +1955,7 @@ function pagina(p) {
   if (p === 'copertina') copertina();
   if (p === 'presepe') { disegna(); pannelli(); setTimeout(() => { const c = $('cornice'); c.scrollLeft = 700 * scena.clientWidth / 1400 - c.clientWidth / 2; }, 60); }
   if (p === 'giochini') giochini();
+  if (p === 'tesori') tesori(quale);
   if (p === 'forziere') { const l = forzieriUsciti(); fzId = l[l.length - 1].id; forziere(); }
 }
 /* un disegno si rifà solo se è cambiato qualcosa: cambiare profilo non ridisegna lo sfondo (13.23) */
@@ -1926,6 +1976,7 @@ function copertina() {
   $('statoEnigma').textContent = st.giorno === 0 ? '🌟 Il primo pezzo: la grotta' : fatto ? (ind ? '✓ Oggi risolto · ' + recupera : '✓ Enigma di oggi risolto') : (ind ? '🔑 L’enigma di oggi · e ' + recupera : '🔑 L’enigma di oggi ti aspetta');
   $('bollinoEnigmi').hidden = !mancano; $('bollinoEnigmi').textContent = mancano > 9 ? '9+' : mancano;
   $('statoGiochi').textContent = GIOCHI.filter(x => x.g <= st.giorno).length + ' giochini · classifiche';
+  portaTesori();
   const fz = forzieriUsciti().pop(); $('portaForziere').hidden = !fz;
   if (fz) { const n = sigilli(fz.id).filter(Boolean).length; $('fzMini').innerHTML = cassaSvg(sigilli(fz.id), 1); $('statoForziere').textContent = n === 5 ? 'Aperto! 100 ⭐ a tutta la 4a' : (n === 1 ? '1 sigillo aperto' : n + ' sigilli aperti') + ' su 5 · 100 ⭐ per tutti'; }
 }
@@ -2118,7 +2169,7 @@ document.addEventListener('click', e => {
   if (A.muovipst != null) { if (muoviPst) { muoviPst = false; disegna(); pannelli(); } else { iniziaMuovi(); if (muoviPst) { $('cornice').scrollIntoView({ behavior: 'smooth', block: 'center' }); mostra(mioPosto()); } } }
   else if (A.tesoro) toccaTesoro(A.tesoro);
   else if (A.vestipremio) { chiudi(); pagina('pastorello'); if (!$('paginaPastorello').hidden) { st.ts.pr = A.vestipremio; vesti(); } }
-  else if (A.premio != null) { if (A.premio && !vinto5(A.premio)) { avviso(CAT[A.premio].come + ' e sarà tuo!'); return; } st.ts.pr = A.premio; const y = window.scrollY; vesti(); window.scrollTo(0, y); }
+  else if (A.premio != null) { if (A.premio && !vinto5(A.premio)) { pagina('tesori', A.premio); return; } st.ts.pr = A.premio; const y = window.scrollY; vesti(); window.scrollTo(0, y); }
   else if (A.pvsesso) { st.ts.sx = A.pvsesso; const y = window.scrollY; vesti(); window.scrollTo(0, y); }
   else if (A.vai) pagina(A.vai);
   else if (A.sala != null) { PONTE.ricorda('chi', st.chiave); clearTimeout(tInvio); location.replace('sala.html' + location.search); }
