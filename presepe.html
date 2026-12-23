@@ -34,6 +34,28 @@ button{font:inherit;cursor:pointer;color:inherit}
 .imbiancato #gColle stop:first-child{stop-color:#c4cfec}.imbiancato #gColle stop:last-child{stop-color:#8998c9}
 .imbiancato #gTerra stop:first-child{stop-color:#d9e2f7}.imbiancato #gTerra stop:last-child{stop-color:#a3b3dd}
 .imbiancato #gPrato stop:first-child{stop-color:#e6ecfb}.imbiancato #gPrato stop:last-child{stop-color:#a9b8e0}
+/* 13.57: i tesori */
+.pm-vola{animation:pmV 3.4s ease-in-out infinite}@keyframes pmV{0%,100%{transform:translateY(-1px)}50%{transform:translateY(-10px)}}
+.pm-ala{transform-origin:-3px -32px;animation:pmA .85s ease-in-out infinite alternate}@keyframes pmA{from{transform:scaleX(1) rotate(-3deg)}to{transform:scaleX(.62) rotate(8deg)}}
+.pm-luce{animation:pmL 3s ease-in-out infinite}@keyframes pmL{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(6deg)}}
+.pm-manto{transform-origin:0 -40px;animation:pmM 3.2s ease-in-out infinite}@keyframes pmM{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) scaleX(1.06)}}
+.pm-salto{animation:pmSa 2.4s ease-in-out infinite}@keyframes pmSa{0%,55%,100%{transform:none}66%{transform:translateY(-9px)}76%{transform:none}84%{transform:translateY(-5px)}92%{transform:none}}
+.pm-balla{transform-origin:0 0;animation:pmB 1.1s ease-in-out infinite}@keyframes pmB{0%,100%{transform:rotate(-7deg)}25%{transform:translateY(-3px)}50%{transform:rotate(7deg)}75%{transform:translateY(-3px)}}
+.pm-nota{animation:pmN 2.7s linear infinite}@keyframes pmN{0%{opacity:0;transform:translateY(8px)}25%{opacity:1}100%{opacity:0;transform:translateY(-16px)}}[data-canta]{cursor:pointer}
+@media(prefers-reduced-motion:reduce){[class^=pm-],[class*=ts-]{animation:none!important}}
+#finestra .titolo-oro{padding-right:44px}@media(max-width:360px){#finestra .titolo-oro{font-size:31px}}
+.ts-sc{animation:tsSc 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes tsSc{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.1)}}
+.ts-fo{animation:tsFo 2.6s ease-in-out infinite alternate}@keyframes tsFo{from{opacity:.55}to{opacity:1}}
+.ts-col>circle:nth-of-type(-n+2),.ts-col>path:first-of-type{animation:tsCol 10s linear infinite}@keyframes tsCol{0%,100%{fill:#ff7a4a}20%{fill:#f2c22c}40%{fill:#3fbf6a}60%{fill:#3f9bf0}80%{fill:#b56af0}}
+.ts-coda{transform-box:fill-box;transform-origin:50% 100%;animation:tsCo 5s ease-in-out infinite}@keyframes tsCo{0%,62%,100%{transform:scale(1)}74%{transform:scale(.72,.94)}86%{transform:scale(1.04)}}
+#bottega:has(.ts){grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
+.merce.ts svg{width:104px;height:96px}.merce.ts .ts-n{display:block;font-weight:800;font-size:14.5px}
+.merce.ts.no{background:#1b2550;color:#e9dfc4;border:1.5px dashed #7f8cc4}.merce.ts.no svg{filter:brightness(0) invert(.62) opacity(.6)}.merce.ts.no small{font-size:13px;margin:3px 4px;opacity:1}
+.merce.ts.si{background:radial-gradient(circle at 50% 38%,#33407e,#151d44);color:#fff6e0;border:2px solid #f2c94c;box-shadow:0 0 14px #f2cf6388}.ts-ok{color:#ffd873}
+.merce.ts.att .ts-ok{display:inline-block;margin-top:5px;padding:7px 16px;border-radius:99px;background:linear-gradient(#ffe9a8,#e0a920);color:#5c3a00}
+.ts-barra{display:block;height:9px;margin:4px 12px;border-radius:9px;background:#0b112c;overflow:hidden}.ts-barra i{display:block;height:100%;background:linear-gradient(90deg,#c99212,#ffe08a)}
+.ts-vinto{display:flex;justify-content:center;gap:4px}.ts-vinto svg{width:min(230px,60vw);height:180px;display:block}.ts-vinto svg+svg,.ts-vinto.due svg{width:min(150px,38vw)}
+.pv-premio{width:84px;min-height:104px;border-radius:14px;border:2px solid #e4d6ae;background:radial-gradient(circle at 50% 38%,#33407e,#151d44);color:#fff6e0;font:800 12.5px/1.15 Nunito,sans-serif;padding:3px}.pv-premio svg{display:block;width:100%;height:66px}.pv-premio.on{border-color:#f2c94c;box-shadow:0 0 0 2px #f2c94c}.pv-premio.no{border-style:dashed;border-color:#7f8cc4;color:#c9cfe8}.pv-premio.no svg{filter:brightness(0) invert(.62) opacity(.6)}
 </style>
 </head>
 <body>
@@ -143,6 +165,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 .tremola{animation:tremola 1.7s ease-in-out infinite}
 @keyframes tremola{50%{opacity:.55}}
 .onda{animation:onda 2.4s linear infinite}
+.filo57{animation:filo57 1.6s linear infinite;stroke-dasharray:46 9}@keyframes filo57{to{stroke-dashoffset:-55}}.schiumaviva{animation:schiumaviva 1.7s ease-in-out infinite alternate;transform-origin:96px 548px}@keyframes schiumaviva{from{transform:scale(.97,.92)}to{transform:scale(1.03,1.08)}}
+.corrente{animation:corrente 3.6s ease-in-out infinite}@keyframes corrente{0%,100%{opacity:.25}50%{opacity:.95}}
 @keyframes onda{to{stroke-dashoffset:-40}}
 .cade{animation:cade 6s ease-in infinite;opacity:0}
 @keyframes cade{0%{opacity:0;transform:translate(0,0)}4%{opacity:1}12%{opacity:1}20%{opacity:0;transform:translate(-170px,73px)}100%{opacity:0;transform:translate(-170px,73px)}}
@@ -540,6 +564,9 @@ const DEFS = `<defs>
 <linearGradient id="gMonti" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55508e"/><stop offset="1" stop-color="#3d3a72"/></linearGradient>
 <linearGradient id="gFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8c6f74"/><stop offset="1" stop-color="#6a5468"/></linearGradient>
 <linearGradient id="gDuna" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#eef3ff" stop-opacity=".85"/><stop offset="1" stop-color="#93a6d8" stop-opacity=".55"/></linearGradient><radialGradient id="gCaldo"><stop offset="0" stop-color="#ffb84a" stop-opacity=".85"/><stop offset=".45" stop-color="#ffcf7a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+<radialGradient id="gLuna"><stop offset=".3" stop-color="#ffe9a8" stop-opacity=".62"/><stop offset=".55" stop-color="#ffdf94" stop-opacity=".2"/><stop offset="1" stop-color="#ffdf94" stop-opacity="0"/></radialGradient><radialGradient id="gLunaPiena" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#fffbe4"/><stop offset=".6" stop-color="#fbeab4"/><stop offset="1" stop-color="#f3dc9c"/></radialGradient><radialGradient id="gLunaBordo"><stop offset=".8" stop-color="#fff3c4" stop-opacity="0"/><stop offset="1" stop-color="#fff3c4" stop-opacity=".6"/></radialGradient><filter id="fLuna" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3.4"/></filter>
+<linearGradient id="gFiume" gradientUnits="userSpaceOnUse" x1="112" y1="546" x2="420" y2="660"><stop offset="0" stop-color="#6fa4de"/><stop offset=".5" stop-color="#4a80c4"/><stop offset="1" stop-color="#2f5c9f"/></linearGradient>
+<linearGradient id="gCascata" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fdcea"/><stop offset=".55" stop-color="#6cc0df"/><stop offset="1" stop-color="#b9e8f6"/></linearGradient><linearGradient id="gLaghetto" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f9ed8"/><stop offset=".5" stop-color="#3a72b4"/><stop offset="1" stop-color="#2c5a9c"/></linearGradient>
 <linearGradient id="gColle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f8453"/><stop offset="1" stop-color="#76683f"/></linearGradient>
 <linearGradient id="gTerra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cf9e5e"/><stop offset="1" stop-color="#b4844b"/></linearGradient>
 <linearGradient id="gPrato" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcae6c"/><stop offset="1" stop-color="#b78549"/></linearGradient>
@@ -747,9 +774,13 @@ const RE = [{ veste: '#a3262f', manto: '#2a4f9a', pelle: '#f0c9a0', barba: '#f2e
 function cammelloSeduto(c) { return `<ellipse cy="1" rx="30" ry="3.6" fill="#000" opacity=".3"/><path d="M-26 0C-28 -14 -14 -22 0 -22C10 -30 20 -26 24 -16C28 -10 30 -4 28 0Z" fill="${c.pelo}"/><path d="M-18 -18L14 -20L18 -6L-20 -6Z" fill="${c.coperta}"/><path d="M-20 -6H18" stroke="#f2cf63" stroke-width="1.8"/>${[-14, -6, 2, 10].map(a => `<path d="M${a} -6v5" stroke="#f2cf63" stroke-width="1.4"/><circle cx="${a}" cy="0" r="1.4" fill="#f2cf63"/>`).join('')}<path d="M24 -14C34 -18 36 -32 34 -40L41 -40C43 -30 40 -18 30 -10Z" fill="${c.pelo}"/><ellipse cx="40" cy="-42" rx="8.5" ry="4.8" fill="${c.muso}"/><circle cx="41" cy="-44" r="1" fill="#111"/><path d="M-30 0h60" stroke="${c.zampe}" stroke-width="3" stroke-linecap="round"/>`; }
 const contorno = (c, w, dentro) => `<g stroke="${c}" stroke-width="${w}" stroke-linejoin="round" paint-order="stroke">${dentro}</g>`;   // lo prende solo chi non ha già un suo tratto
 /* in viaggio: tre cammelli in fila, ognuno con i piedi sulla sua collina */
+/* 13.57 (Rossana 23/12): il 2 e il 3 gennaio i Magi sono ancora lontani, profili blu notte; dal 4 si vedono a colori. Resta il chiarore dietro, che li stacca dal buio */
+function sagomaMagi(g) {
+  return g.replace(/<[^>]*url\(#gLuce\)[^>]*>/, t => t.replace(/ opacity="[^"]*"/, ' opacity=".8"') + '\u0001').split('\u0001').map((x, i) => i ? x.replace(/ (fill|stroke)="(?!none)[^"]*"/g, ' $1="#0e1538"').replace(/ stroke-opacity="[^"]*"/g, '') : x).join('');
+}
 function inViaggio(m, piedi) {
   const [cx, s, d, y0, v] = m, y = x => piedi ? piedi(x) : y0 || fMonti(x) + 8;
-  return `<ellipse cx="${cx}" cy="${(y(cx) - 30 * s).toFixed(0)}" rx="${d * 2}" ry="${62 * s}" fill="url(#gLuce)" opacity=".55"/>` + [-1, 0, 1].map((k, i) => { const x = cx + k * d * v * -1; return `<g transform="translate(${x} ${y(x).toFixed(1)}) scale(${s * v} ${s})"><g class="cammina" style="animation-delay:-${i * .3}s">${contorno('#1c1230', 1.7, cammello(0, 0, 1, false, PELO[i]) + cavaliere(RE[i]))}</g></g>`; }).join('');
+  return `<ellipse cx="${cx}" cy="${(y(cx) - 30 * s).toFixed(0)}" rx="${d * 2}" ry="${62 * s}" fill="url(#gLuce)" opacity=".55"/>` + [-1, 0, 1].map((k, i) => { const x = cx + k * d * v * -1; return `<g transform="translate(${x} ${y(x).toFixed(1)}) scale(${s * v} ${s})"><g class="cammina" style="animation-delay:-${i * .3}s">${contorno(BRUNO, 1.7, cammello(0, 0, 1, false, PELO[i]) + cavaliere(RE[i]))}</g></g>`; }).join('');
 }
 /* il 6 gennaio: i tre re davanti alla grotta con i doni, i cammelli subito dietro a destra */
 function magiArrivo(x, y, s) {
@@ -904,6 +935,72 @@ function cadenti() {
   const l = [...new Set((dati.classe.cadenti || []).concat(st.risolti.includes('cadenti') ? [st.io] : []))];
   return (l.length ? l : ['4a']).slice(0, Math.floor(SCIE_MAX / SCIE)).map(scie).join('');
 }
+/* 13.57 (dalle immagini di Rossana, 23/12, 18:46): roccia a massi, cascata con la schiuma, laghetto con la riva di pietra. */
+let luciOra = [];   // falò, fiaccole e lucerne della scena che si sta disegnando: solo loro si specchiano nell'acqua (Rossana: «il riflesso è dovuto al falò»)
+const FORZA_LUCE = { falo: 1, fiaccola: .6, lanterna: .45 };
+/* un riflesso: macchie calde che tremano, più strette allontanandosi dalla luce. f = quanto è forte, da 0 a 1 */
+const riflesso = (x, y, alto, largo, f, c) => { if (f < .08) return ''; const C = c || ['#fff3c4', '#ffd873', '#ffb545'], n = Math.max(4, Math.round(alto / 4.2));
+  return `<g opacity="${Math.min(1, f).toFixed(2)}"><ellipse cx="${x.toFixed(1)}" cy="${(y + alto * .42).toFixed(1)}" rx="${(largo * 2.6).toFixed(1)}" ry="${(alto * .75).toFixed(1)}" fill="url(#${c ? 'gLuna' : 'gLuce'})" opacity="${c ? .5 : .9}"/><g class="tremola">` + [...Array(n)].map((_, i) => { const k = i / (n - 1), w = largo * (1.15 - k * .6) * (i % 2 ? .68 : 1), h = 1.9 - k * .7, xx = x + (i % 2 ? 1 : -1) * (1 + k * 3.5), yy = y + alto * k; return `<path d="M${(xx - w).toFixed(1)} ${yy.toFixed(1)}Q${(xx - w * .4).toFixed(1)} ${(yy - h * 1.5).toFixed(1)} ${xx.toFixed(1)} ${(yy - h * .4).toFixed(1)}T${(xx + w).toFixed(1)} ${yy.toFixed(1)}Q${(xx + w * .4).toFixed(1)} ${(yy + h * 1.7).toFixed(1)} ${xx.toFixed(1)} ${(yy + h).toFixed(1)}T${(xx - w).toFixed(1)} ${yy.toFixed(1)}Z" fill="${C[Math.min(2, Math.floor(k * 3))]}" opacity="${(.95 - k * .4).toFixed(2)}"/>`; }).join('') + '</g></g>'; };
+const MASSI = [
+  ['M-12 296C6 288 28 292 42 304C52 312 58 324 60 340L36 346L30 362L-12 366Z', '#9b8a72'], ['M60 336C68 344 74 354 78 366L92 374L97 396L84 402L74 384L62 366Z', '#a5947b'],
+  ['M-12 362L28 358L40 374L50 392L56 418L38 432L-12 434Z', '#8f7f69'], ['M84 398L98 394L108 412L111 440L122 462L125 492L110 486L104 450L94 424Z', '#988770'],
+  ['M-12 430L36 428L56 416L64 444L66 478L52 494L-12 492Z', '#85755f'], ['M-12 488L50 490L66 476L70 504L72 532L56 544L-12 540Z', '#8f7f69'], ['M-12 536L54 540L74 530L84 552L86 572L-12 574Z', '#7d6e59']];
+const CASCATA = (() => {
+  const r = rng(41), sx = y => y < 400 ? 40 + (y - 376) * .55 : 53 + (y - 400) * .135, dx = y => y < 400 ? 76 + (y - 376) * .72 : 93 + (y - 400) * .16;
+  let fili = '', spruzzi = '', schiuma = '';
+  for (let i = 0; i < 26; i++) { const f = .05 + r() * .9, y0 = 378 + r() * 60, y1 = Math.min(540, y0 + 45 + r() * 120), X = y => sx(y) + (dx(y) - sx(y)) * f + Math.sin(y / 17 + i) * 1.3, m1 = y0 + (y1 - y0) * .33, m2 = y0 + (y1 - y0) * .66, l = (y1 - y0).toFixed(0);
+    fili += `<path d="M${X(y0).toFixed(1)} ${y0.toFixed(0)}C${X(m1).toFixed(1)} ${m1.toFixed(0)} ${X(m2).toFixed(1)} ${m2.toFixed(0)} ${X(y1).toFixed(1)} ${y1.toFixed(0)}" stroke="${['#ffffff', '#e4f8ff', '#5aa9cf', '#cdeffb'][i % 4]}" stroke-width="${(1 + r() * 2.4).toFixed(1)}" opacity="${(.45 + r() * .45).toFixed(2)}" class="filo57" style="animation-delay:-${(r() * 2).toFixed(1)}s"/>`; }
+  for (let i = 0; i < 26; i++) { const y = 440 + r() * 100, lato = r() < .3; spruzzi += `<circle cx="${(lato ? sx(y) - r() * 5 : dx(y) + r() * 9).toFixed(1)}" cy="${y.toFixed(1)}" r="${(.5 + r() * 1.1).toFixed(1)}"/>`; }
+  for (let i = 0; i < 24; i++) { const a = r() * 2 - 1, q = 3.5 + r() * 6 * (1 - Math.abs(a) * .5); schiuma += `<circle cx="${(94 + a * 36).toFixed(1)}" cy="${(543 - (1 - a * a) * r() * 17).toFixed(1)}" r="${q.toFixed(1)}" fill="${['#ffffff', '#f2fbff', '#d6f0fb'][i % 3]}" opacity="${(.7 + r() * .3).toFixed(2)}"/>`; }
+  return { fili, spruzzi, schiuma };
+})();
+function cascataDisegno() {
+  const neve = innevato ? '<g fill="#f4f8ff"><path d="M-14 312L-14 290C6 280 32 284 48 300C62 314 72 338 82 366C74 364 72 352 65 348C58 346 60 334 52 330C44 328 44 316 34 314C24 314 18 320 8 316C0 312 -6 316 -14 312Z"/><path d="M84 372C90 368 96 374 98 384C100 392 96 396 92 390C88 388 86 380 84 372Z"/><path d="M-12 434C6 426 24 432 40 428C34 438 20 434 8 438C0 440 -8 438 -12 434Z"/><path d="M-12 541C8 534 30 541 52 540C44 549 28 545 12 548C2 550 -8 547 -12 541Z"/><path d="M106 408C112 412 114 424 114 434C110 432 108 420 106 408Z"/></g><path d="M-14 290C6 280 32 284 48 300C62 314 72 338 82 366" stroke="#c3d0ee" stroke-width="1" fill="none" opacity=".7"/>' : '';
+  return `<path d="M-12 574L-12 296C6 288 28 292 42 304C58 318 68 342 78 366L92 374L98 394L108 412L111 440L122 462L126 500L122 540L86 574Z" fill="#5f5140"/>`
+    + MASSI.map(([d, c]) => `<path d="${d}" fill="${c}" stroke="#4d4031" stroke-width="1.5" stroke-linejoin="round"/>`).join('')
+    + `<g fill="none" stroke-linecap="round"><path d="M-10 302C8 296 28 300 38 309M-10 370L24 366M62 342C68 350 72 360 75 368M-10 438L32 435M-10 496L48 497M-10 544L50 547M90 380L94 392M100 404L105 416" stroke="#c9b99c" stroke-width="2.4" opacity=".55"/><path d="M12 300L8 330L16 352M10 380L16 410M30 440L26 466L34 486M14 500L20 526M34 552L30 570M102 420L104 440M114 466L116 484" stroke="#55473a" stroke-width="1.1" opacity=".7"/></g>`
+    + (innevato ? '' : [[20, 366, 8], [4, 430, 7], [44, 494, 6], [104, 408, 4]].map(([x, y, q]) => `<ellipse cx="${x}" cy="${y}" rx="${q}" ry="${q * .5}" fill="#66773a"/><ellipse cx="${x - 1}" cy="${y - 1}" rx="${q * .55}" ry="${q * .26}" fill="#8f9f4c"/>`).join(''))
+    + `<path d="M34 378C34 360 42 344 54 344C68 346 76 360 82 380L74 392L44 392Z" fill="#241c18"/><path d="M52 400C58 440 64 500 66 546L122 546C120 500 112 440 100 404Z" fill="#2c2620" opacity=".35"/>`
+    + `<path d="M39 377C50 370 66 371 77 378C88 390 95 408 99 440C104 474 110 510 114 544L70 544C69 500 62 440 53 402C50 390 46 383 39 377Z" fill="url(#gCascata)"/><g fill="none" stroke-linecap="round">${CASCATA.fili}</g><path d="M39 377C50 370 66 371 77 378C70 382 50 383 39 377Z" fill="#eafaff" opacity=".85"/><g fill="#fff" class="brilla">${CASCATA.spruzzi}</g>` + neve;
+}
+/* la conca dove cade l'acqua: va sopra l'inizio del ruscello */
+const concaDisegno = () => `<ellipse cx="100" cy="549" rx="45" ry="14" fill="${innevato ? '#eef3ff' : '#8a7455'}" opacity=".9"/><ellipse cx="102" cy="548" rx="40" ry="11.5" fill="#6fb2df"/><g fill="none" stroke="#e8f8ff" stroke-linecap="round" class="corrente"><path d="M72 553Q100 564 134 552" stroke-width="1.6"/><path d="M84 557Q108 565 140 556" stroke-width="1.1"/></g><g class="schiumaviva">${CASCATA.schiuma}</g>`;
+/* il ruscello riceve la luce delle finestre del mulino e delle luci appoggiate sulla riva di là */
+function riflessiRuscello() {
+  const P = RUSCELLO.punti, qui = x => P.reduce((m, p) => Math.abs(p[0] - x) < Math.abs(m[0] - x) ? p : m), l = luciOra.slice();
+  if (luciOra.mulino) l.push({ x: 180, y: 536, f: .5 });
+  return l.map(q => { if (q.x < 130 || q.x > 420) return ''; const [, y] = qui(q.x), lontano = y - q.y; return lontano < 4 || lontano > 95 ? '' : riflesso(q.x, y - 6, 12, 9 + 4 * q.f, q.f * (1.1 - lontano / 95)); }).join('');
+}
+const LAGHETTO = (() => {
+  const r = rng(63), giro = (rx, ry, q) => { const n = 26, L = [...Array(n)].map((_, i) => { const a = i / n * Math.PI * 2, k = 1 + (r() - .5) * q; return [Math.cos(a) * rx * k, Math.sin(a) * ry * k]; }); let d = ''; L.forEach((p, i) => { const b = L[(i + 1) % n], m = [(p[0] + b[0]) / 2, (p[1] + b[1]) / 2]; d += i ? `Q${p[0].toFixed(1)} ${p[1].toFixed(1)} ${m[0].toFixed(1)} ${m[1].toFixed(1)}` : `M${m[0].toFixed(1)} ${m[1].toFixed(1)}`; }); return d + 'Z'; };
+  let onde = ''; for (let i = 0; i < 20; i++) { const a = r() * 6.28, k = Math.sqrt(r()) * .82, x = Math.cos(a) * 126 * k, y = Math.sin(a) * 30 * k, l = 5 + r() * 9; onde += `<path d="M${(x - l).toFixed(1)} ${y.toFixed(1)}q${(l / 2).toFixed(1)} -2 ${l.toFixed(1)} 0t${l.toFixed(1)} 0" stroke="${r() < .6 ? '#d8eeff' : '#8cbcea'}" stroke-width="${(.8 + r() * .7).toFixed(1)}" class="corrente" style="animation-delay:-${(r() * 4).toFixed(1)}s"/>`; }
+  let sassi = ''; for (let i = 0; i < 40; i++) { const a = i / 40 * Math.PI * 2 + r() * .1, x = Math.cos(a) * 131, y = Math.sin(a) * 32.5 + 1, w = 6 + r() * 6, h = 3 + r() * 2.6 + (y > 0 ? 1.2 : 0); sassi += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><path d="M${-w} ${(h * .5).toFixed(1)}C${-w} ${(-h * .7).toFixed(1)} ${(-w * .3).toFixed(1)} ${-h.toFixed(1)} ${(w * .2).toFixed(1)} ${(-h * .9).toFixed(1)}C${(w * .9).toFixed(1)} ${(-h * .6).toFixed(1)} ${w.toFixed(1)} 0 ${(w * .95).toFixed(1)} ${(h * .5).toFixed(1)}Q0 ${h.toFixed(1)} ${-w} ${(h * .5).toFixed(1)}Z" fill="${['#a3927a', '#8f7f69', '#b3a288'][i % 3]}" stroke="#55473a" stroke-width=".8"/>BIANCO<path d="M${(-w * .8).toFixed(1)} ${(-h * .1).toFixed(1)}C${(-w * .6).toFixed(1)} ${(-h * 1.1).toFixed(1)} ${(w * .5).toFixed(1)} ${(-h * 1.3).toFixed(1)} ${(w * .8).toFixed(1)} ${(-h * .2).toFixed(1)}Q${(w * .2).toFixed(1)} ${(h * .1).toFixed(1)} ${(-w * .8).toFixed(1)} ${(-h * .1).toFixed(1)}Z" fill="#f6f9ff"/>FINE</g>`; }
+  return { sassi, riva: giro(141, 38, .07), pietra: giro(133, 34, .05), acqua: giro(127, 30, .03), fondo: giro(98, 20, .06), onde };
+})();
+function laghettoAcqua() {
+  const luna = (1 - Math.cos(FASI[Math.max(0, Math.min(19, st.giorno))] * Math.PI / 180)) / 2;
+  return `<path d="${LAGHETTO.riva}" fill="${innevato ? '#f2f6ff' : '#c9a36a'}"/><path d="${LAGHETTO.pietra}" transform="translate(0 1)" fill="${innevato ? '#8d8aa0' : '#8a6d48'}"/><path d="${LAGHETTO.acqua}" transform="translate(0 2)" fill="url(#gLaghetto)"/><path d="${LAGHETTO.fondo}" transform="translate(4 7)" fill="#1f4a86" opacity=".35"/><path d="M-112 -10C-70 -28 70 -28 112 -10C70 -21 -70 -21 -112 -10Z" fill="#a9d4f5" opacity=".5"/><g fill="none" stroke-linecap="round">${LAGHETTO.onde}</g>`
+    + LAGHETTO.sassi.replace(/BIANCO(.*?)FINE/g, innevato ? '$1' : '')
+    + riflesso(62, -8, 26, 11, luna * .75, ['#fffdf0', '#fdf3cf', '#e9e4d2'])                                    // la luna, forte quando è piena
+    + luciOra.map(q => { const x = q.x - 1232, y = q.y - 588; if (Math.abs(x) > 112 || y > 4 || y < -140) return ''; const su = -28 * Math.sqrt(1 - x * x / 16129), alto = Math.min(34, -su * 1.5); return riflesso(x, su + 7, alto, 9 + 7 * q.f, q.f * (1.15 - (su - y) / 130)); }).join('');
+}
+/* 13.57 (Rossana 23/12, 18:44: «sembra una strada provinciale azzurra»): il ruscello ha le rive irregolari, si allarga venendo avanti e ha increspature sparse al posto della riga tratteggiata */
+const RUSCELLO = (() => {
+  const r = rng(77), cub = (a, b, c, d, t) => { const u = 1 - t; return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d; };
+  const P = []; for (let i = 0; i <= 26; i++) { const t = i / 13, [x, y] = t <= 1 ? [cub(112, 162, 222, 262, t), cub(546, 556, 566, 576, t)] : [cub(262, 302, 384, 440, t - 1), cub(576, 586, 622, 676, t - 1)]; P.push([x, y]); }
+  const N = P.map((p, i) => { const a = P[Math.max(0, i - 1)], b = P[Math.min(26, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; });
+  const mezza = i => 9.5 + i * .5, sx = P.map(() => r() * 4 - 2), dx = P.map(() => r() * 4 - 2);
+  const bordo = (piu, q) => { const su = P.map((p, i) => { const w = mezza(i) + piu + sx[i] * q; return [p[0] - N[i][0] * w, p[1] - N[i][1] * w]; }), giu = P.map((p, i) => { const w = mezza(i) + piu + dx[i] * q; return [p[0] + N[i][0] * w, p[1] + N[i][1] * w]; }).reverse(), L = su.concat(giu);
+    let d = ''; L.forEach((p, i) => { const n = L[(i + 1) % L.length], m = [(p[0] + n[0]) / 2, (p[1] + n[1]) / 2]; d += i ? `Q${p[0].toFixed(1)} ${p[1].toFixed(1)} ${m[0].toFixed(1)} ${m[1].toFixed(1)}` : `M${m[0].toFixed(1)} ${m[1].toFixed(1)}`; }); return d + 'Z'; };
+  const punto = (t, f) => { const i = Math.min(25, Math.floor(t)), k = t - i, x = P[i][0] + (P[i + 1][0] - P[i][0]) * k, y = P[i][1] + (P[i + 1][1] - P[i][1]) * k, w = mezza(t) * f; return [x + N[i][0] * w, y + N[i][1] * w, Math.atan2(P[i + 1][1] - P[i][1], P[i + 1][0] - P[i][0]) * 180 / Math.PI]; };
+  let onde = '', sassi = '', vene = '';
+  for (let i = 0; i < 34; i++) { const t = .6 + r() * 24.5, [x, y, g] = punto(t, r() * 1.5 - .75), l = 4 + r() * 6 + t * .18, h = 1.2 + r() * 1.1; onde += `<path d="M${-l} 0Q${(-l / 2).toFixed(1)} ${-h.toFixed(1)} 0 0T${l.toFixed(1)} 0" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(g * .75 + r() * 10 - 5).toFixed(0)})" class="corrente" style="animation-delay:-${(r() * 4).toFixed(1)}s" stroke="${r() < .7 ? '#dcefff' : '#8fc0ee'}" stroke-width="${(.9 + r() * .7).toFixed(1)}"/>`; }
+  for (const f of [-.55, .2, .6]) { let d = ''; for (let t = 0; t <= 25; t += 2.5) { const [x, y] = punto(t, f + (r() - .5) * .28); d += (d ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); } vene += `<path d="${d}" stroke="${f > 0 && f < .5 ? '#7db3ea' : '#274a86'}" stroke-width="${f > 0 && f < .5 ? 5 : 4}" stroke-linejoin="round" stroke-linecap="round" fill="none" opacity=".32"/>`; }
+  [[3, -1.18, 4], [5.2, 1.16, 5], [8, -1.12, 3.5], [10.6, 1.2, 4.5], [17.5, -1.14, 6], [19.6, 1.12, 5], [22, -1.12, 7], [21.4, .3, 4.2], [7, .1, 3]].forEach(([t, f, s]) => { const [x, y] = punto(t, f); sassi += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><ellipse cy="${(s * .35).toFixed(1)}" rx="${(s * 1.35).toFixed(1)}" ry="${(s * .5).toFixed(1)}" fill="#e6f3ff" opacity=".55"/><path d="M${-s} ${s * .3}C${-s} ${-s * .6} ${-s * .3} ${-s * .85} ${s * .2} ${-s * .75}C${s * .9} ${-s * .6} ${s * 1.1} 0 ${s} ${s * .3}Z" fill="#a58f74" stroke="#6f5a42" stroke-width=".7"/>NEVE${s}</g>`; });
+  return { punti: P, riva: bordo(5, 1.7), ombra: bordo(1.6, 1), acqua: bordo(0, 1), vene, onde, sassi };
+})();
+const ruscelloDisegno = () => `<path d="${RUSCELLO.riva}" fill="${innevato ? '#eef3ff' : '#c39b62'}" opacity="${innevato ? .95 : .75}"/><path d="${RUSCELLO.ombra}" fill="${innevato ? '#8ea3d4' : '#7d5d36'}" opacity=".8"/><path d="${RUSCELLO.acqua}" fill="url(#gFiume)"/>${RUSCELLO.vene}${riflessiRuscello()}<g fill="none" stroke-linecap="round">${RUSCELLO.onde}</g>`
+  + RUSCELLO.sassi.replace(/NEVE([\d.]+)/g, (t, s) => innevato ? `<path d="M${-s * .85} ${-s * .1}C${-s * .8} ${-s * .8} ${-s * .2} ${-s * 1.05} ${s * .3} ${-s * .9}C${s * .8} ${-s * .75} ${s * .95} ${-s * .3} ${s * .85} ${-s * .1}Q${s * .4} ${s * .15} 0 ${-s * .1}T${-s * .85} ${-s * .1}Z" fill="#f4f8ff"/>` : `<path d="M${-s * .5} ${-s * .4}Q0 ${-s * .75} ${s * .5} ${-s * .45}" stroke="#d3c0a2" stroke-width=".9" fill="none"/>`);
 let vistaOra = 'mio';
 const CON_BORDO = ['forno', 'mercato', 'dorme', 'falegname', 'pozzo'];   // 13.56
 const ARTE = {
@@ -920,7 +1017,7 @@ const ARTE = {
     const R = 'M112 548C162 556 222 566 262 576S384 622 424 660';
     const roccia = `<path d="M-10 568L-10 296C10 290 30 298 44 314C56 328 62 348 68 364L76 380C84 398 82 424 88 448C92 470 90 496 96 520L100 556L96 568Z" fill="url(#gRoccia)" stroke="#9c815a" stroke-width="1.2" stroke-linejoin="round"/><path d="M44 314C56 328 62 348 68 364L76 380C84 398 82 424 88 448C92 470 90 496 96 520L100 556L96 568L70 568C66 540 70 502 64 474C60 450 62 418 54 390C50 368 50 336 44 314Z" fill="#7a5a36" opacity=".28"/><path d="M-10 340L18 334L36 346M-10 400L22 396L48 410M-10 460L26 456L58 472M0 520L34 516L66 530M18 334L14 368L30 386M26 456L20 486" stroke="#9c815a" stroke-width="1.1" fill="none" opacity=".85"/><path d="M-10 296C10 290 30 298 44 314C56 328 62 348 68 364" stroke="#fff4dc" stroke-width="2" fill="none" opacity=".6"/><path d="M66 372C70 366 78 368 79 377C77 382 71 382 67 379Z" fill="#2a1c12"/>${[[30, 300, 9], [58, 350, 6], [12, 420, 7], [44, 500, 6], [88, 556, 9]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * .6}" fill="#6f7f3a"/><ellipse cx="${x - 1}" cy="${y - 1.2}" rx="${r * .55}" ry="${r * .3}" fill="#8f9f4c"/>`).join('')}${sasso(76, 574, 12, 8)}`;
     const acqua = `<path d="M70 374C84 380 94 398 96 424C98 462 100 500 104 538L126 538C122 500 118 460 114 422C112 396 104 378 78 370Z" fill="url(#gAcqua)" opacity=".95"/><path d="M82 380C90 400 96 460 108 536M90 380C98 404 104 460 114 536M98 386C104 410 110 466 120 536" stroke="#e6f3ff" stroke-width="1.4" fill="none" stroke-dasharray="7 9" class="scroscio" opacity=".85"/><ellipse cx="112" cy="546" rx="40" ry="11" fill="#c9a36a" opacity=".8"/><ellipse cx="112" cy="545" rx="34" ry="8" fill="url(#gAcqua)"/><ellipse cx="114" cy="540" rx="17" ry="4.6" fill="#ffffff" opacity=".75" class="schiuma"/>${[[94, 538], [132, 536], [88, 544], [138, 543]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.6" fill="#ffffff" class="brilla" style="animation-delay:${i * .4}s"/>`).join('')}`;
-    return roccia + (innevato ? `<path d="M-12 292C10 284 34 292 48 312C60 328 66 346 71 362C62 360 62 346 54 342C46 340 46 326 38 324C28 324 26 310 16 312C6 316 0 306 -12 314Z" fill="#f2f6ff"/>` : '') + `<path d="${R}" stroke="#c9a36a" stroke-width="34" fill="none" stroke-linecap="round" opacity=".7"/><path d="${R}" stroke="url(#gAcqua)" stroke-width="24" fill="none" stroke-linecap="round" filter="url(#fAcq)"/><path d="${R}" stroke="#d6ecff" stroke-width="2" fill="none" stroke-dasharray="6 14" class="onda" opacity=".75"/>` + acqua + `<g>${blocchi(262, 572, 82, 12)}<path d="M262 588Q303 548 344 588" stroke="url(#gPietra)" stroke-width="12" fill="none"/><path d="M262 588Q303 552 344 588" stroke="#a98252" stroke-width="1.2" fill="none"/><path d="M270 584Q303 556 336 584" stroke="#d9b98a" stroke-width="3" fill="none"/></g>${[[226, 554], [380, 640]].map(([x, y]) => sasso(x, y + 4, 9, 7)).join('')}`;
+    return cascataDisegno() + ruscelloDisegno() + concaDisegno() + `<g>${blocchi(262, 572, 82, 12)}<path d="M262 588Q303 548 344 588" stroke="url(#gPietra)" stroke-width="12" fill="none"/><path d="M262 588Q303 552 344 588" stroke="#a98252" stroke-width="1.2" fill="none"/><path d="M270 584Q303 556 336 584" stroke="#d9b98a" stroke-width="3" fill="none"/></g>${[[226, 554], [380, 640]].map(([x, y]) => sasso(x, y + 4, 9, 7)).join('')}`;
   },
   mulino: () => `<path d="M116 498H140" stroke="#5b3d22" stroke-width="4"/><g transform="translate(172 534)"><ellipse cy="3" rx="48" ry="5" fill="#000" opacity=".3"/>${blocchi(-36, -58, 72, 58)}<path d="M-44 -56L0 -90L44 -56Z" fill="#b5573a"/>${[0, 1, 2, 3].map(i => `<path d="M${-40 + i * 4} -56L0 ${-88 + i * 2}" stroke="#8a3a24" stroke-width="1"/><path d="M${40 - i * 4} -56L0 ${-88 + i * 2}" stroke="#d47a5a" stroke-width="1"/>`).join('')}${innevato ? '<path d="M-47 -55L0 -93L47 -55C40 -50 36 -60 28 -57C20 -54 18 -64 10 -62C2 -59 -4 -66 -12 -61C-20 -55 -24 -60 -32 -56C-38 -51 -42 -53 -47 -55Z" fill="#f2f6ff"/>' : ''}<path d="M-44 -56H44" stroke="#8a3a24" stroke-width="2"/>${finestra(6, -24, 12, 24, 1)}${finestra(-24, -46, 8, 12)}${finestra(14, -46, 10, 16)}</g><g transform="translate(116 498)"><g class="ruota"><circle r="27" fill="none" stroke="#6b4a2a" stroke-width="5"/><circle r="20" fill="none" stroke="#8a5a33" stroke-width="2"/><circle r="5" fill="#5b3d22"/>${[0, 30, 60, 90, 120, 150].map(a => `<path d="M0 0L${(27 * Math.cos(a * Math.PI / 180)).toFixed(1)} ${(27 * Math.sin(a * Math.PI / 180)).toFixed(1)}M0 0L${(-27 * Math.cos(a * Math.PI / 180)).toFixed(1)} ${(-27 * Math.sin(a * Math.PI / 180)).toFixed(1)}" stroke="#7a5230" stroke-width="2.4"/>`).join('')}${[0, 45, 90, 135, 180, 225, 270, 315].map(a => `<rect x="-4.5" y="-33" width="9" height="9" fill="#8a5a33" transform="rotate(${a})"/>`).join('')}</g><ellipse cy="30" rx="24" ry="4" fill="#e6f3ff" opacity=".6"/></g><path d="M96 474C94 492 96 512 100 526M104 472C100 490 102 512 104 526" stroke="#cfe6ff" stroke-width="2" fill="none" stroke-dasharray="5 7" class="scroscio" opacity=".85"/>`,
   pastori: () => pecora(310, 428, 1.05, false, 'bruca') + pecora(292, 440, 1.25, true, 'dorme') + pecora(348, 438, 1.15, true, 'bela') + pecora(320, 448, 1.2, false, 'bela') + pecora(374, 446, 1.2, false, 'dorme') + fig(410, 446, 1.2, { veste: '#8a6a3a', manto: '#e8dcc0', manica: '#7a5a30', capo: '#b5462f', barba: '#4a3424', bastone: 1 }),
@@ -957,12 +1054,12 @@ const ARTE = {
     return fig(1052, 606, 1.15, { veste: '#6b5a3f', grembiule: '#c9a46a', barba: '#8a7a6a', capelli: '#5a4a3a', cintura: '#3a2a1a', unBraccio: 1, dietro: sega }) +
       `<g transform="translate(1052 616)"><ellipse cx="-4" cy="3" rx="46" ry="5" fill="#000" opacity=".3"/><rect x="-40" y="-22" width="60" height="7" fill="url(#gLegno)"/><path d="M-36 -15V0M16 -15V0" stroke="#5e3b20" stroke-width="4.5"/><rect x="-30" y="-29" width="70" height="7" fill="#d9b07a"/><path d="M-26 -26h62" stroke="#b88a52" stroke-width=".8"/><path d="M26 -29v7" stroke="#8a5a33" stroke-width="1.2"/>${[0, 1, 2, 3].map(i => `<circle cx="${26 + i % 2}" cy="-21" r="${.9 + i % 2 * .3}" fill="#f2d7a8" class="polvere" style="animation-delay:${(i * .27).toFixed(2)}s"/>`).join('')}<path d="M-46 0c3 -3 6 -1 8 -4M-50 -2c2 -1 4 1 6 -1M22 0c2 -3 5 -1 7 -4M30 2c2 -2 4 0 6 -2" stroke="#e8c896" stroke-width="1.6" fill="none"/><ellipse cx="27" cy="1" rx="6" ry="1.6" fill="#f2d7a8" opacity=".8"/></g>`;
   },
-  laghetto: () => `<g transform="translate(1232 588)"><ellipse rx="138" ry="36" fill="#c9a36a" opacity=".8"/><ellipse rx="128" ry="30" fill="url(#gAcqua)" filter="url(#fAcq)"/>${[[-60, -6], [-20, 8], [30, -10], [70, 6], [-90, 4]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="3" ry="1" fill="#fff" class="brilla"/>`).join('')}<path d="M-80 -4h50M10 10h60M-30 16h30" stroke="#d6ecff" stroke-width="1.4" stroke-dasharray="8 12" class="onda" opacity=".7"/>${[-126, -116, 112, 122].map(x => `<path d="M${x} -2C${x - 2} -20 ${x + 2} -28 ${x} -38M${x + 4} 0C${x + 6} -16 ${x + 4} -24 ${x + 8} -32" stroke="#6f7f3a" stroke-width="2.4" fill="none"/><ellipse cx="${x}" cy="-40" rx="2" ry="5" fill="#7a5230"/>`).join('')}${sasso(-120, 30, 14, 10)}${sasso(96, 34, 12, 8)}</g>` + fig(1360, 592, 1.15, { veste: '#355f99', manto: '#d9c49a', cappello: '#c9a46a', barba: '#d9d2c4', extra: `<g class="canna"><path d="M-4 -32L-74 -58" stroke="#5a3b22" stroke-width="1.9"/><path d="M-74 -58L-76 -12" stroke="#eef4fa" stroke-width=".8"/></g><path d="M8 -6h12l-2 -10h-8Z" fill="#a5794a"/>` }),
+  laghetto: () => `<g transform="translate(1232 588)">${laghettoAcqua()}${[-126, -116, 112, 122].map(x => `<path d="M${x} -2C${x - 2} -20 ${x + 2} -28 ${x} -38M${x + 4} 0C${x + 6} -16 ${x + 4} -24 ${x + 8} -32" stroke="#6f7f3a" stroke-width="2.4" fill="none"/><ellipse cx="${x}" cy="-40" rx="2" ry="5" fill="#7a5230"/>`).join('')}${sasso(-120, 30, 14, 10)}${sasso(96, 34, 12, 8)}</g>` + fig(1360, 592, 1.15, { veste: '#355f99', manto: '#d9c49a', cappello: '#c9a46a', barba: '#d9d2c4', extra: `<g class="canna"><path d="M-4 -32L-74 -58" stroke="#5a3b22" stroke-width="1.9"/><path d="M-74 -58L-76 -12" stroke="#eef4fa" stroke-width=".8"/></g><path d="M8 -6h12l-2 -10h-8Z" fill="#a5794a"/>` }),
   locanda: () => { const y = fFar(1090) + 8; return `<g transform="translate(1090 ${y}) scale(.8)"><ellipse cy="-20" rx="100" ry="60" fill="url(#gLuce)" class="tremola"/>${blocchi(-48, -82, 96, 84)}<rect x="-52" y="-88" width="104" height="8" fill="#f0d9ac"/>${innevato ? '<path d="M-54 -84C-54 -96 54 -96 54 -84C46 -78 40 -86 30 -82C20 -77 10 -86 -4 -82C-16 -77 -26 -86 -36 -81C-44 -78 -50 -80 -54 -84Z" fill="#f2f6ff"/>' : ''}<rect x="-38" y="-48" width="60" height="5" fill="#6b4a2a"/><path d="M-38 -48v-12M-26 -48v-12M-14 -48v-12M-2 -48v-12M10 -48v-12M22 -48v-12M-38 -60h60" stroke="#6b4a2a" stroke-width="2"/>${finestra(-12, -24, 24, 26, 1)}${finestra(-34, -78, 12, 18)}${finestra(20, -78, 12, 18)}<path d="M48 -66h20" stroke="#2b1f14" stroke-width="2.4"/><rect x="54" y="-64" width="22" height="15" fill="#7a5230"/><path d="M58 -56h14" stroke="#f2cf63" stroke-width="2"/></g>` + fig(1140, y + 8, .8, { veste: '#8a3a2a', grembiule: '#efe6d4', barba: '#4a3424', capelli: '#3a2414' }); },
   lanterne: () => `<ellipse cx="700" cy="${fFar(700) - 30}" rx="640" ry="70" fill="url(#gLuce)" opacity=".4"/>`,   // le luci sono nelle finestre: le disegna citta()
   cadenti: () => cadenti(),
   dorme: () => `<g transform="translate(520 490)"><ellipse cy="3" rx="28" ry="4.4" fill="#000" opacity=".3"/>${sasso(-4, 0, 22, 16)}<path d="M-12 -14C-2 -16 10 -14 14 -10L16 0L10 0L8 -7C0 -7 -8 -8 -12 -10Z" fill="#8a6a3a"/><path d="M-14 -13C-17 -26 -9 -38 3 -42L9 -36C1 -32 -5 -24 -3 -13Z" fill="#8a6a3a"/><path d="M-12 -15C-14 -26 -8 -35 1 -39L4 -36C-3 -32 -7 -24 -7 -15Z" fill="#efe4cc"/><path d="M17 1L13 -56" stroke="#5b3d22" stroke-width="2.6" stroke-linecap="round"/><path d="M13 -56q-1 -6 -6 -5" stroke="#5b3d22" stroke-width="2.6" fill="none"/><path d="M4 -36C8 -40 12 -42 14 -42" stroke="#8a6a3a" stroke-width="5" stroke-linecap="round"/><circle cx="14" cy="-42" r="3" fill="#f0c9a0"/><g transform="rotate(18 9 -49)"><circle cx="9" cy="-49" r="6.4" fill="#f0c9a0"/><path d="M2 -50C2 -58 16 -59 16 -50Z" fill="#b5462f"/><path d="M4 -46Q9 -38 14 -46Z" fill="#8a7a6a"/><path d="M5.5 -49.5q1.8 1 3.4 0M10.5 -49.5q1.8 1 3.4 0" stroke="#3a2a1a" stroke-width=".9" fill="none"/></g><text x="16" y="-62" class="zz" font-family="Nunito" font-weight="800" font-size="12" fill="#ffe08a">z</text><text x="24" y="-70" class="zz" style="animation-delay:1.2s" font-family="Nunito" font-weight="800" font-size="9" fill="#ffe08a">z</text></g>`,
-  magi1: () => inViaggio(st.giorno >= 16 ? MAGI.mura : MAGI.magi1), /* 2/1 all'orizzonte, 3/1 dietro alla città */ magi2: () => inViaggio(MAGI.magi2), magi3: () => inViaggio(MAGI.magi3), magi4: () => magiArrivo(...MAGI.magi4)
+  magi1: () => sagomaMagi(inViaggio(st.giorno >= 16 ? MAGI.mura : MAGI.magi1)), /* 2/1 all'orizzonte, 3/1 dietro alla città */ magi2: () => inViaggio(MAGI.magi2), magi3: () => inViaggio(MAGI.magi3), magi4: () => magiArrivo(...MAGI.magi4)
 };
 
 const TROMBA = `<path d="M3 -42L40 -60" stroke="url(#gOro)" stroke-width="2.4" stroke-linecap="round"/><path d="M36 -61L46 -70L49 -57Z" fill="url(#gOro)"/><path d="M14 -47l2 5" stroke="#c99212" stroke-width="1.4"/><path d="M22 -51c2 6 -6 12 -2 18" stroke="#b8323a" stroke-width="1.6" fill="none"/><rect x="18" y="-52" width="6" height="5" fill="#b8323a" transform="rotate(-25 21 -50)"/>`;
@@ -1074,6 +1171,26 @@ CON_BORDO.forEach(k => { const a = ARTE[k]; ARTE[k] = () => contorna(a()) + (inn
 CATALOGO.forEach(c => { if (['Natura', 'Angeli'].includes(c.cat)) return; const a = c.art; c.art = (x, y) => contorna(a(x, y)) + (innevato && NEVE_SU[c.id] ? `<g transform="translate(${x} ${y})">${NEVE_SU[c.id]}</g>` : ''); });
 const CAT = Object.fromEntries(CATALOGO.map(c => [c.id, c]));
 CAT.angeloS = { id: 'angeloS', nome: 'Angelo con la tromba', costo: 90, vola: 1, art: (x, y) => angeloTromba(x, y, true) };
+
+/* 13.57 — I TESORI (Rossana 23/12): si vincono, non si comprano; uno per tipo; brillano. Le regole (quanti) sono le stesse di PRESEPE_TESORI nello script. */
+const scin = (l) => l.map(([x, y, s], i) => `<g class="ts-sc" style="animation-delay:${-i * .55}s">${stella(x, y, s, '#fff6d0')}</g>`).join('');
+const tesoro = (alt, inner, sc) => (x, y) => `<g transform="translate(${x} ${y})"><ellipse cy="${-alt / 2}" rx="${alt * .8}" ry="${alt * .72}" fill="url(#gLuce)" class="tremola" opacity=".85"/>${inner}${scin(sc)}</g>`;
+const LANA_T = [[-15, -16, 6.5], [-9, -22, 7], [0, -24, 7.5], [9, -22, 7], [15, -16, 6.5], [-13, -10, 6.5], [0, -9, 7.5], [12, -10, 6.5], [-5, -16, 8], [6, -16, 8]];
+const PENNE_T = [...Array(13)].map((_, i) => { const a = (-84 + i * 14) * Math.PI / 180, l = 45; return [Math.sin(a) * l, -18 - Math.cos(a) * l]; });
+const FOGLIE_T = [[-24, -52], [-14, -64], [0, -70], [14, -64], [24, -52], [-30, -40], [30, -40], [-18, -44], [-6, -54], [8, -54], [18, -42], [0, -42], [-10, -34], [11, -32]];
+const TESORI = [
+  { cat: 'Tesori', id: 'tsAngelo', nome: 'Angelo d’oro', costo: 0, vola: 1, come: 'Risolvi 5 enigmi', quanti: t => [t.n.e || 0, 5], mini: '-52 -88 104 104',
+    art: (x, y) => `<g class="galleggia">` + tesoro(62, fig(0, 0, 1.25, { veste: 'url(#gOro)', manto: '#fff1b8', manica: '#e8b830', ali: 1, aureola: 1, capelli: '#c98f1a', pelle: '#ffe3a0', vola: 1 }).replace(/#gAla/g, '#gOro').replace(/#c9bca0/g, '#fff6d0').replace(/#ffffff|#fff(?=")/g, '#ffeeb0'), [[-34, -46, .22], [30, -58, .26], [36, -16, .2], [-26, -8, .2]])(x, y) + `</g>` },
+  { cat: 'Tesori', id: 'tsPecora', nome: 'Pecora dal vello d’oro', costo: 0, come: 'Raccogli 5 volte da orto e gregge', quanti: t => [t.n.o || 0, 5], mini: '-38 -50 76 60',
+    art: tesoro(34, `<ellipse cy="1" rx="20" ry="4" fill="#000" opacity=".3"/><path d="M-10 -8V0M-5 -8V0M6 -8V0M11 -8V0" stroke="#4a3018" stroke-width="2.6" stroke-linecap="round"/>${LANA_T.map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}" fill="url(#gOro)"/>`).join('')}${[[-9, -20], [2, -23], [10, -17], [-2, -14], [-13, -13]].map(([a, b]) => `<path d="M${a - 3} ${b}q3 -4 6 0" stroke="#fff6d0" stroke-width="1.3" fill="none"/>`).join('')}<ellipse cx="21" cy="-21" rx="6.500" ry="5.200" fill="#4a3018" transform="rotate(20 21 -21)"/><path d="M15 -24q-6 0 -6 4q4 2 7 -1Z" fill="#6b4a2a"/><circle cx="17" cy="-26" r="4.500" fill="url(#gOro)"/><circle cx="22.500" cy="-22.500" r="1.100" fill="#fff"/><path d="M11 -13q5 5 11 0" stroke="#b8323a" stroke-width="2.400" fill="none"/><circle cx="16.500" cy="-9" r="2.600" fill="#fff1b8" stroke="#a8740c" stroke-width=".7"/>`, [[-22, -30, .18], [6, -38, .22], [30, -34, .17]]) },
+  { cat: 'Tesori', id: 'tsStella', nome: 'Stella dei mille colori', costo: 0, come: 'Fai una partita a tutti i giochini aperti', quanti: t => { const g = GIOCHI.filter(x => x.g <= st.giorno); return [g.filter(x => t.g[x.k]).length, g.length]; }, mini: '-40 -92 80 98',
+    art: tesoro(74, `<ellipse cy="1" rx="10" ry="3" fill="#000" opacity=".3"/><path d="M-12 0C-10 -30 -14 -56 -10 -74C-8 -84 6 -86 9 -76" stroke="#6b4a2a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M9 -76V-68" stroke="#d9c49a" stroke-width="1.400"/><g class="ts-col"><circle cx="9" cy="-50" r="30" fill="#ff7a4a" opacity=".16"/><circle cx="9" cy="-50" r="23" fill="#ff7a4a" opacity=".3"/><path d="M9 -70L14.500 -56.500L29 -56L17.500 -47L21.500 -33L9 -41L-3.500 -33L.5 -47L-11 -56L3.500 -56.500Z" fill="#ff7a4a" stroke="#fff1c8" stroke-width="1.600" stroke-linejoin="round"/><path d="M9 -70V-48L29 -56M9 -48L21.500 -33M9 -48L-3.500 -33M9 -48L-11 -56" stroke="#fff1c8" stroke-width="1" fill="none"/><circle cx="9" cy="-49" r="5" fill="#fffbe0"/></g>`, [[34, -72, .2], [-22, -40, .18]]) },
+  { cat: 'Tesori', id: 'tsPavone', nome: 'Pavone', costo: 0, come: 'Batti 3 volte un tuo record nei giochini, o apri un sigillo del forziere', quanti: t => t.n.f ? [1, 1] : [t.n.k || 0, 3], mini: '-56 -78 112 86',
+    art: tesoro(60, `<ellipse cy="1" rx="20" ry="4" fill="#000" opacity=".3"/><g class="ts-coda">${PENNE_T.map(([a, b]) => `<path d="M0 -12Q${(a * .5).toFixed(1)} ${(b * .5 - 10).toFixed(1)} ${a.toFixed(1)} ${b.toFixed(1)}" stroke="#2f8f6a" stroke-width="6" fill="none" stroke-linecap="round"/>`).join('')}${PENNE_T.map(([a, b]) => `<g transform="translate(${a.toFixed(1)} ${b.toFixed(1)})"><circle r="6.200" fill="#3fae7a"/><circle r="4.300" fill="#f2cf63"/><circle r="2.900" fill="#1f5fae"/><circle r="1.300" fill="#0d2a5a"/></g>`).join('')}${PENNE_T.slice(1, -1).map(([a, b]) => `<circle cx="${(a * .62).toFixed(1)}" cy="${((b + 18) * .62 - 18).toFixed(1)}" r="2.600" fill="#1f5fae" stroke="#f2cf63" stroke-width="1.300"/>`).join('')}</g><path d="M-3 -4V0M3 -4V0" stroke="#c98f1a" stroke-width="1.800"/><path d="M-9 -9C-10 -20 -4 -24 -3.500 -34C-3 -42 5 -42 5 -35C5 -26 11 -20 9 -9C6 -2 -6 -2 -9 -9Z" fill="#1f63b8"/><path d="M-5 -10Q0 -5 5 -10M-4 -15Q0 -11 5 -15" stroke="#6fb4f0" stroke-width="1.200" fill="none"/><path d="M4.500 -36l6 1.500 -6 1.800Z" fill="#f2cf63"/><circle cx="2" cy="-36.500" r="1.200" fill="#fff"/><path d="M0 -41L-3 -47M1 -41L1 -48M2 -41L5 -47" stroke="#1f63b8" stroke-width="1"/><g fill="#f2cf63"><circle cx="-3" cy="-48" r="1.300"/><circle cx="1" cy="-49" r="1.300"/><circle cx="5" cy="-48" r="1.300"/></g>`, [[-44, -58, .2], [46, -50, .2], [8, -74, .2]]) },
+  { cat: 'Tesori', id: 'tsAlbero', nome: 'Albero di stelle', costo: 0, come: 'Guadagna 1.000 stelle in tutto', quanti: t => [t.n.s || 0, 1000], mini: '-56 -100 112 110',
+    art: tesoro(96, `<ellipse cy="1" rx="24" ry="4.500" fill="#000" opacity=".3"/>${[[-24, -52, 17], [24, -52, 17], [-13, -70, 18], [13, -70, 18], [0, -54, 20]].map(([a, b, q]) => `<circle cx="${a}" cy="${b}" r="${q}" fill="#1f4a6e"/><circle cx="${a - 2}" cy="${b - 3}" r="${q - 5}" fill="#2f6a94" opacity=".8"/>`).join('')}<path d="M-9 1C-5 -8 -5 -22 -6 -34L-20 -48L-17 -50L-3 -40L-1 -58H1.500L3 -40L17 -50L20 -48L6 -34C5 -22 6 -8 10 1Q0 -3 -9 1Z" fill="#8a6240"/><path d="M-3 -4C-1 -16 -1 -26 -1 -38" stroke="#b98a5a" stroke-width="1.600" fill="none"/>${FOGLIE_T.map(([a, b], i) => `<circle cx="${a * 1.15}" cy="${b * 1.12 - 1}" r="9" fill="#ffe08a" opacity=".28"/><g class="ts-fo" style="animation-delay:${-i * .37}s">${stella(a * 1.15, b * 1.12 - 1, i % 3 ? .5 : .66, ['#ffe08a', '#fff6d0', '#f2c94c'][i % 3])}</g>`).join('')}`, [[-42, -76, .24], [42, -74, .24]]) }
+];
+TESORI.forEach(c => { if (c.id === 'tsPavone' || c.id === 'tsPecora') { const a = c.art; c.art = (x, y) => contorna(a(x, y), 1); } CAT[c.id] = c; });
 const gira = (d, s) => d.f ? `<g transform="translate(${2 * d.x} 0) scale(-1 1)">${s}</g>` : s;
 const CATEGORIE = [...new Set(CATALOGO.map(c => c.cat))];
 function zOf(x, y) {
@@ -1093,23 +1210,24 @@ const CIELO = 45000;                                   // stelle di tutta la cla
 const esc = x => String(x == null ? '' : x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const VUOTA = () => ({ bimbo: [], grande: [] });
 let dati = { aperto: false, giorno: 0, giocatori: [], classe: { pezzi: {}, deco: [], stelle: 0 }, classifiche: { enigmi: VUOTA(), albero: VUOTA(), stella: VUOTA(), panettone: VUOTA(), barchette: VUOTA(), mercato: VUOTA(), desideri: VUOTA() } };
-let st = { chiave: '', nome: '', livello: 'bimbo', giorno: 0, stelle: 0, punti: 0, risolti: ['capanna'], posati: [], deco: [], dt: 0, record: {} };
+let st = { chiave: '', nome: '', livello: 'bimbo', giorno: 0, stelle: 0, punti: 0, risolti: ['capanna'], posati: [], deco: [], dt: 0, record: {}, ts: { n: {}, g: {}, v: {} } };
 let lettoAlle = 0, aggiorna = null;                     // 13.46: aggiorna = lettura in corso
 const FRESCHI = 60000;
 const aDeco = a => ({ t: a[0], x: a[1], y: a[2], f: !!a[3] }), daDeco = d => d.f ? [d.t, d.x, d.y, 1] : [d.t, d.x, d.y];
 const diChi = id => id === 'capanna' ? 'tutta la 4a' : (dati.classe.pezzi[id] || ['…'])[0];
 function giornoDi(r) { const g = r.prova ? Number(PONTE.ricorda('giorno') || 0) : r.giorno; return Math.max(0, Math.min(19, g)); }
 /* stato di chi gioca = quello dello script + ciò che aspetta ancora nel telefono */
+const tesoriDi = t => { t = JSON.parse(JSON.stringify(t || {})); return Object.assign(t, { n: t.n || {}, g: t.g || {}, v: t.v || {}, sxVero: t.sxv || 0 }); };
 function prendi(x) {
   const stesso = st.chiave === x.chiave, att = PONTE.coda.di(x.chiave) || { eventi: [] }, u = (a, b) => [...new Set([...a, ...b])];
   const n = { chiave: x.chiave, nome: x.nome, breve: x.breve, legame: x.legame, livello: x.livello, io: x.io, giorno: st.giorno, stelle: x.stelle, punti: x.punti, record: Object.assign({}, x.record), risolti: x.risolti.slice(), posati: x.posati.slice(), deco: x.deco.map(aDeco), dt: x.dt,
-    orto: x.orto ? JSON.parse(JSON.stringify(x.orto)) : null, ps: Array.isArray(x.pastorello) ? x.pastorello.slice() : null };
-  att.eventi.forEach(e => { if (e.k === 'o') ortoApplica(n, e); if (e.k === 'v') n.ps = e.p.slice(); if (e.k === 's') n.stelle += e.n; if (e.k === 'e' && !n.risolti.includes(e.p)) { n.risolti.push(e.p); n.stelle += STELLE_ENIGMA; } if (e.k === 'g') n.record[e.gioco] = Math.max(n.record[e.gioco] || 0, e.punti); });
+    orto: x.orto ? JSON.parse(JSON.stringify(x.orto)) : null, ps: Array.isArray(x.pastorello) ? x.pastorello.slice() : null, ts: tesoriDi(x.tesori), pos: x.posto || 0 };
+  att.eventi.forEach(e => { if (e.k === 'o') ortoApplica(n, e); if (e.k === 'v') { n.ps = e.p.slice(); if (e.xy) n.pos = e.xy; if (e.pr !== undefined) { n.ts.pr = e.pr; if (e.sx) n.ts.sx = e.sx; } } if (e.k === 's') n.stelle += e.n; if (e.k === 'e' && !n.risolti.includes(e.p)) { n.risolti.push(e.p); n.stelle += STELLE_ENIGMA; } if (e.k === 'g') n.record[e.gioco] = Math.max(n.record[e.gioco] || 0, e.punti); });
   if (att.posati) n.posati = u(n.posati, att.posati);
   if (att.deco) { n.deco = att.deco.map(aDeco); n.dt = att.dt; }
   if (stesso) { n.posati = u(n.posati, st.posati); if (st.dt >= n.dt) { n.deco = st.deco; n.dt = st.dt; } }
   if (stesso && mano && mano.sposta == null) n.stelle -= CAT[mano.t].costo;
-  if (stesso && pstPrima) n.ps = st.ps;                // sta vestendo il pastorello: non gli si cambia sotto le mani
+  if (stesso && pstPrima) { n.ps = st.ps; n.ts.pr = st.ts.pr; n.ts.sx = st.ts.sx; }                // sta vestendo il pastorello: non gli si cambia sotto le mani
   n.stelle = Math.max(0, n.stelle);
   st = n;
 }
@@ -1120,7 +1238,7 @@ function adotta(r, quando) {                          // quando = ora della copi
   $('barraProva').hidden = !r.prova; $('tastoPioggia').hidden = !(r.admin && r.aperto);
   if (!dati.forzieri) dati.forzieri = {};
   guardaInviati();
-  setTimeout(guardaPioggia, 400); setTimeout(guardaForziere, 500);
+  setTimeout(guardaPioggia, 400); setTimeout(guardaForziere, 500); setTimeout(guardaTesori, 700);
 }
 function scegliChi(k) { const x = dati.giocatori.find(g => g.chiave === k); if (!x) return; annullaMano(); scelto = null; PONTE.ricorda('chi', k); prendi(x); }
 let tInvio = 0;
@@ -1132,7 +1250,7 @@ function manda(eventi, dopo) {                        // i risultati partono sub
 }
 function salva(deco) { if (deco) st.dt = Math.max(Date.now(), st.dt + 1); manda([], 10000); }
 function spesa(n) { manda([{ k: 's', n }], 10000); }
-function annullaMano() { if (mano && mano.sposta == null) st.stelle += CAT[mano.t].costo; mano = null; }
+function annullaMano() { muoviPst = false; if (mano && mano.sposta == null) st.stelle += CAT[mano.t].costo; mano = null; }
 function esci() { PONTE.chiudi(); }
 window.PRESEPE_ESCI = () => { try { AUDIO.pause(); } catch (e) { } try { if (!$('paginaPastorello').hidden) salvaPastorello(); } catch (e) { } clearTimeout(tInvio); PONTE.coda.parti(); };
 function righeClassifica(l) {
@@ -1247,18 +1365,21 @@ const NEVE_PRATO = [[90, 618, 110, 16], [480, 612, 110, 14], [600, 640, 90, 12],
 function scenaSvg(v, opz) {
   opz = opz || {}; vistaOra = v; innevato = st.giorno >= BIANCO; document.body.classList.toggle('imbiancato', innevato);
   const visti = pezziVisti(v), ha = id => visti.includes(id);
+  luciOra = (v === 'classe' ? (conTesori() ? sistemaClasse().deco : dati.classe.deco.map(aDeco)) : st.deco).filter(d => FORZA_LUCE[d.t]).map(d => ({ x: d.x, y: d.y, f: FORZA_LUCE[d.t] })); luciOra.mulino = ha('mulino');
   cittaLuci = ha('lanterne'); cittaNuove = cittaLuci && appena === 'lanterne' && !opz.statica;
   const magi = st.giorno >= 19 || visti.some(id => /^magi/.test(id)) ? magiOggi() : '', suoi = visti.filter(id => /^magi/.test(id)).pop();
   const L = opz.mini ? [[10, cometa(ha('gesu'))], [22, paesaggio()], [40, collina()], [60, terreno()], [70, prato()]] : [[0, base(v === 'classe' ? Math.min(1, dati.classe.stelle / CIELO) : null)], [10, cometa(ha('gesu'))], [20, monti()], [22, paesaggio()], [40, collina()], [60, terreno()], [70, prato()], [21, '']];
   if (innevato) { const lu = s => ha('capanna') ? s : s.replace(/<ellipse.*/, ''); L.push([60.05, lu(NEVE_TERRA)], [70.05, lu(NEVE_PRATO)]); };
+  if (!opz.mini) L.push([8, luna()]);   // 13.57
   if (!opz.statica) L.push([45.5, passanti()]);
   if (!opz.mini) { const pp = posadas(ha); if (pp) { L.push([34.2, pp[0]]); L.push([st.giorno >= 6 ? 64.4 : 34.6, pp[1]]); } }
   visti.forEach(id => { if (!/^magi/.test(id)) L.push([PZ[id].z, `<g data-id="${id}" class="${id === appena ? 'nuovo' : ''}">${ARTE[id]()}</g>`]); });
-  if (magi) L.push([PZ[magi].z, `<g ${suoi ? `data-id="${suoi}"` : ''} class="${/^magi/.test(appena) ? 'nuovo' : ''}">${ARTE[magi]()}</g>`]);
-  const deco = v === 'classe' ? dati.classe.deco.map(aDeco) : st.deco;
+  if (magi) L.push([94, `<g ${suoi ? `data-id="${suoi}"` : ''} class="${/^magi/.test(appena) ? 'nuovo' : ''}">${ARTE[magi]()}</g>`]);
+  const deco = v === 'classe' ? (conTesori() ? sistemaClasse().deco : dati.classe.deco.map(aDeco)) : st.deco;
   deco.forEach((d, i) => { const c = CAT[d.t]; if (!c) return; const sp = v === 'mio' && mano && mano.sposta === i; L.push([zOf(d.x, d.y), `<g ${v === 'mio' && !opz.statica ? `data-deco="${i}"` : ''} class="${d === appena ? 'nuovo' : ''}${sp ? ' inmano' : ''}">${gira(d, c.art(d.x, d.y))}</g>`]); });
   if (v === 'mio' && scelto && !opz.statica) { const [x, y, w, h] = boxDi(scelto); L.push([97, `<g class="slot" data-pezzo="${scelto}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="rgba(242,207,99,.13)" stroke="#f6d77a" stroke-width="3" stroke-dasharray="10 7"/><circle cx="${x + w / 2}" cy="${y + h / 2}" r="15" fill="#e8b830" stroke="#c99212"/><path d="M${x + w / 2 - 6} ${y + h / 2}h12M${x + w / 2} ${y + h / 2 - 6}v12" stroke="#5c3a00" stroke-width="3"/></g>`]); }
   if (v === 'classe' && !opz.statica) visti.forEach(id => { if (id !== (tagId || visti[visti.length - 1])) return; const [x, y, w] = boxDi(id), n = esc(diChi(id)), t = PZ[id].nome.replace(/^(Il |La |Le |I |Gli |L’)/, ''); const tx = Math.max(90, Math.min(1310, x + w / 2)), ty = Math.max(24, y - 8), lbl = t.length > 22 ? t.slice(0, 20) + '…' : t, ww = (lbl.length + diChi(id).length) * 6.8 + 40; L.push([98, `<g><rect x="${tx - ww / 2}" y="${ty - 17}" width="${ww}" height="24" rx="12" fill="rgba(10,15,38,.85)" stroke="#c99212"/><text x="${tx}" y="${ty}" text-anchor="middle" font-family="Nunito" font-size="13" fill="#ffe7a3"><tspan font-weight="800">${lbl}</tspan> · ${n}</text></g>`]); });
+  if (v === 'classe' && !opz.mini) tesoriClasse().forEach(l => L.push(l));   // 13.57
   if (v === 'classe' && !opz.mini) pastorelliClasse().forEach(l => L.push(l));   // 13.36
   if (!opz.mini) L.push([99.5, grana()]);
   L.sort((a, b) => a[0] - b[0]); innevato = false;   // solo la scena: bottega e orto restano come sono
@@ -1290,14 +1411,14 @@ function posa() {
   const b = boxDi(scelto); ultimoPunto = [b[0] + b[2] / 2, b[1] + b[3] / 2]; if (!st.posati.includes(scelto)) st.posati.push(scelto); appena = scelto; avviso(scelto === 'zampognari' && !muto ? '🎶 Arrivano gli zampognari! Per spegnere la musica tocca 🔊' : '✨ ' + PZ[scelto].nome + ': al suo posto!'); const fatto = PEZZI.every(p => st.posati.includes(p.id)); scelto = null; salva(); disegna(); pannelli(); if (fatto) { coriandoli(); avviso('🎉 Il presepe è completo!'); }
 }
 scena.addEventListener('click', e => {
-  if (vista === 'classe') { const q = e.target.closest('[data-id]'); if (q) { tagId = q.dataset.id; disegna(); } return; }
+  if (vista === 'classe') { if (muoviPst) { muoviQui(...punto(e)); return; } if (conTesori() && e.target.closest('[data-miopst]')) { iniziaMuovi(); return; } const q = e.target.closest('[data-id]'); if (q) { tagId = q.dataset.id; disegna(); } return; }
   if (!dati.aperto) return;
   const s = e.target.closest('.slot');
   if (s && scelto) return posa();
   if (mano) {
     const [x, y] = punto(e);
     if ((!CAT[mano.t].vola && y < fMid(x) + 4) || y > 624 || y < 40) { avviso('Appoggialo sul prato o sulla collina'); return; }
-    let d; if (mano.sposta != null) { d = st.deco[mano.sposta]; d.x = Math.round(x); d.y = Math.round(y); } else { d = { t: mano.t, x: Math.round(x), y: Math.round(y) }; st.deco.push(d); spesa(-CAT[mano.t].costo); }
+    let d; if (mano.sposta != null) { d = st.deco[mano.sposta]; d.x = Math.round(x); d.y = Math.round(y); } else { d = { t: mano.t, x: Math.round(x), y: Math.round(y) }; st.deco.push(d); if (CAT[mano.t].costo) spesa(-CAT[mano.t].costo); }
     ultimoPunto = [x, y - 10]; appena = d; const nuovo = mano.sposta == null, t = mano.t; mano = null; salva(1); disegna(); pannelli();
     if (nuovo) avviso('✨ ' + CAT[t].nome + ' nel presepe'); return;
   }
@@ -1346,17 +1467,17 @@ function pannelli() {
     } else requestAnimationFrame(segna);
   }
   if (vista === 'classe') {
-    $('titoloPezzi').textContent = 'Chi ha messo i pezzi'; $('mano').innerHTML = '';
+    $('titoloPezzi').textContent = 'Chi ha messo i pezzi'; $('mano').innerHTML = conTesori() && st.livello === 'bimbo' && st.ps && dati.aperto ? `<div class="bottoni" style="margin-bottom:12px"><button class="pill ${muoviPst ? 'crema' : 'oro'}" data-muovipst>${muoviPst ? 'Lascialo dov’era' : '🧑‍🌾 Sposta il mio pastorello'}</button></div>` : '';
     $('pezzi').innerHTML = '<div class="classifica" style="width:100%"><p class="vuoto">Ogni pezzo lo mette chi risolve per primo l’enigma del giorno. Tocca un pezzo nel presepe per vedere chi l’ha messo.</p><ol style="margin-top:10px">' + pezziVisti('classe').map(id => `<li><span>${PZ[id].nome}</span><span class="n">${esc(diChi(id))}</span></li>`).reverse().join('') + '</ol></div>';
   } else {
     $('titoloPezzi').textContent = 'Nelle tue mani';
-    $('mano').innerHTML = mano ? `<div class="mano-box">${miniDeco(mano.t)}<div><p><strong>${CAT[mano.t].nome}</strong> · ${CAT[mano.t].vola ? 'tocca il cielo o il presepe dove vuoi farlo volare' : 'tocca il presepe dove vuoi metterla'}</p><div class="bottoni">${mano.sposta != null && !CAT[mano.t].fisso ? `<button class="pill crema" data-gira>↔ Gira</button>` : ''}${mano.sposta != null ? `<button class="pill crema" data-togli>🗑 Togli (⭐ ${Math.floor(CAT[mano.t].costo / 2)} indietro)</button>` : ''}<button class="pill crema" data-annulla>${mano.sposta != null ? 'Lascia dov’era' : 'Annulla'}</button></div></div></div>` : '';
+    $('mano').innerHTML = mano ? `<div class="mano-box">${miniDeco(mano.t)}<div><p><strong>${CAT[mano.t].nome}</strong> · ${CAT[mano.t].vola ? 'tocca il cielo o il presepe dove vuoi farlo volare' : 'tocca il presepe dove vuoi metterla'}</p><div class="bottoni">${mano.sposta != null && !CAT[mano.t].fisso ? `<button class="pill crema" data-gira>↔ Gira</button>` : ''}${mano.sposta != null ? `<button class="pill crema" data-togli>🗑 Togli${CAT[mano.t].costo ? ` (⭐ ${Math.floor(CAT[mano.t].costo / 2)} indietro)` : ''}</button>` : ''}<button class="pill crema" data-annulla>${mano.sposta != null ? 'Lascia dov’era' : 'Annulla'}</button></div></div></div>` : '';
     const daMettere = PEZZI.filter(p => p.g <= g && st.risolti.includes(p.id) && !st.posati.includes(p.id));
     const h = daMettere.map(p => `<button class="pezzo ${scelto === p.id ? 'sel' : ''}" data-scegli="${p.id}">${miniArte(p.id)}${p.nome}</button>`).join('');   // 13.42 (Rossana 21/12): qui solo i pezzi da mettere, gli enigmi stanno in «Gli enigmi»
     $('pezzi').innerHTML = h || (mano ? '' : '<p class="vuoto">Tocca una decorazione già nel presepe per spostarla. Domani arriva un pezzo nuovo.</p>');
   }
-  $('schede').innerHTML = CATEGORIE.map(c => `<button class="pill ${c === cat ? 'oro' : 'crema'}" data-cat="${c}">${c}</button>`).join('');
-  $('bottega').innerHTML = CATALOGO.filter(c => c.cat === cat).map(c => { const n = st.deco.filter(d => d.t === c.id).length; return `<button class="merce crema ${st.stelle < c.costo ? 'caro' : ''}" data-compra="${c.id}">${miniDeco(c.id)}${c.nome}<b>⭐ ${c.costo}</b>${n ? `<small>nel presepe: ${n}</small>` : ''}</button>`; }).join('');
+  $('schede').innerHTML = CATEGORIE_T().map(c => `<button class="pill ${c === cat ? 'oro' : 'crema'}" data-cat="${c}">${c}</button>`).join('');
+  $('bottega').innerHTML = cat === 'Tesori' ? bottegaTesori() : CATALOGO.filter(c => c.cat === cat).map(c => { const n = st.deco.filter(d => d.t === c.id).length; return `<button class="merce crema ${st.stelle < c.costo ? 'caro' : ''}" data-compra="${c.id}">${miniDeco(c.id)}${c.nome}<b>⭐ ${c.costo}</b>${n ? `<small>nel presepe: ${n}</small>` : ''}</button>`; }).join('');
   const tot = dati.classe.stelle;
   $('barraCielo').style.width = Math.min(100, tot / CIELO * 100) + '%';
   $('testoCielo').textContent = '⭐ ' + fmt(tot) + ' stelle di tutta la classe su ' + fmt(CIELO) + ': accendono il cielo della Betlemme della 4a.';
@@ -1399,10 +1520,12 @@ const IN_MANO = {
 };
 const FASCIA = c => `<path d="M-6.9 -48.2Q0 -51.4 6.9 -48.2" stroke="${c}" stroke-width="2.6" fill="none"/><path d="M-6.6 -48.4l-3 4.2" stroke="${c}" stroke-width="1.8"/>`;
 function pstScelte(n) { const o = {}; PST.forEach(([k, l], i) => { const v = Array.isArray(n) ? +n[i] : PST_BASE[i]; o[k] = l[v >= 0 && v < l.length ? v : PST_BASE[i]]; }); return o; }
-function pastorello(n, x, y, s, fermo) {
-  const p = pstScelte(n), lungo = p.abito === 'tunica', capo = p.testa === 'capo';
+function pastorello(n, x, y, s, fermo, forza) {
+  const p = Object.assign(pstScelte(n), forza), lungo = p.abito === 'tunica', capo = p.testa === 'capo';
   const o = { veste: p.veste, pelle: p.pelle };
   if (fermo) o.fermo = 1;
+  if (p.vola) o.vola = 1;
+  if (p.canta) { o.canta = 1; o.bocca = 1; }
   if (p.manto) o.manto = p.manto;
   const piene = ['lunghi', 'crocchia', 'trecce', 'coda', 'boccoli'].includes(p.chioma);
   if (!capo) {                                                          // la pettinatura si vede solo senza cappuccio
@@ -1415,7 +1538,7 @@ function pastorello(n, x, y, s, fermo) {
   if (p.testa === 'fazzoletto') o.fazzoletto = p.tinta;
   if (p.mano === 'bastone') o.bastone = 1;
   if (p.sopra === 'grembiule') o.grembiule = '#f6f2e8';
-  let extra = (IN_MANO[p.mano] || '') + (p.testa === 'fascia' ? FASCIA(p.tinta) : '');
+  let extra = (IN_MANO[p.mano] || '') + (p.testa === 'fascia' ? FASCIA(p.tinta) : '') + (lungo ? '' : p.sopra2 || '');
   let fig1;
   if (lungo) {                                                          // come nella 13.36: veste lunga
     const g = p.sopra === 'gilet' ? '#a3343a' : p.sopra === 'pelle' ? '#d9c9a6' : '';
@@ -1425,13 +1548,13 @@ function pastorello(n, x, y, s, fermo) {
     const testa = (ch ? ch[1] : '') + (lungo && piene && p.testa === 'cappello' ? `<ellipse cy="-50" rx="10" ry="2.6" fill="${p.tinta}"/><path d="M-5.5 -50C-5 -57 5 -57 5.5 -50Z" fill="${p.tinta}"/>` : '') + (o.ricci ? [[-6.6, -46], [-6.8, -42], [6.6, -46], [6.8, -42], [-4, -50.6], [0, -51.8], [4, -50.6]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="2.3" fill="${o.ricci}"/>`).join('') : '')
       + (o.berretto ? `<path d="M-7 -47C-7.4 -54 4 -56 8 -52C10.6 -49.6 11.6 -46 11 -43C9.6 -44 8.6 -46 7 -47Z" fill="${o.berretto}"/>` : '')
       + (o.fazzoletto ? `<path d="M-7 -46C-7.6 -54 7.6 -54 7 -46C3 -48 -3 -48 -7 -46Z" fill="${o.fazzoletto}"/><path d="M-6.4 -47C-10 -48 -12 -44 -11 -40C-9.6 -43 -8.6 -45 -6.6 -45" fill="${o.fazzoletto}"/>` : '');
-    o.extra = sopra + testa + extra;
+    o.extra = sopra + testa + extra + (p.sopra2 || '');
     delete o.chioma;
     fig1 = fig(x, y, s, o);
   } else {
     const cam = p.abito === 'gonna' ? '#efe6d4' : p.veste;
     Object.assign(o, { camicia: cam, maniche: p.veste, extra: extra, bSx: ['-6 -36', '-8.4 -29', '-7 -22.6'], bDx: ['6 -36', '7.6 -29', '3.4 -23'] });
-    if (p.abito === 'gonna') o.gonna = p.veste; else { o.calzoni = '#6b4a32'; if (p.abito === 'corti') o.corti = 1; o.cintura = '#3a2414'; }
+    if (p.abito === 'gonna') o.gonna = p.veste; else { o.calzoni = p.calzoni || '#6b4a32'; if (p.abito === 'corti') o.corti = 1; o.cintura = '#3a2414'; }
     if (p.sopra === 'gilet') o.gilet = '#a3343a';
     if (p.sopra === 'pelle') Object.assign(o, { gilet: '#d9c9a6', giletLungo: 1, pelo: '#f3ead8' });
     if (p.manto) { o.manto = p.manto; }
@@ -1440,6 +1563,141 @@ function pastorello(n, x, y, s, fermo) {
   const ax = x + 22 * s * (p.mano === 'bastone' ? 1.12 : 1);
   const a = p.amico === 'pecora' ? pecora(ax, y + 1, .72 * s, false, 'bruca') : p.amico !== 'nessuno' && CAT[p.amico] ? tr(ax, y + 1, .7 * s, false, CAT[p.amico].art(0, 0)) : '';
   return fig1 + a;
+}
+/* il vestito che ogni tesoro regala al pastorello: pelle e capelli restano quelli scelti dal bambino */
+const PREMI = { tsAngelo: [0, 'Angelo'], tsPecora: [1, 'Tutto d’oro'], tsStella: [2, 'Porta la stella'], tsPavone: [3, 'Canta e balla'], tsAlbero: [4, 'Re Magio'] };
+const ALA_O = '<path d="M-3 -36C-22 -62 -40 -48 -36 -24C-34 -14 -28 -8 -22 -6C-22 -14 -14 -24 -3 -28Z" fill="url(#gOro)" stroke="#8a5a14" stroke-width="1"/>' + `<g transform="translate(-1 1) scale(1.12 1.1)">${PIUME('#9a6a14')}</g>`;
+const lucette = l => l.map(([a, b, q], i) => `<g class="ts-fo" stroke="none" style="animation-delay:${-i * .45}s">${stella(a, b, q || .17, i % 2 ? '#f2c02c' : '#d99a10')}</g>`).join('');
+const occhio = (a, b, q) => `<g transform="translate(${a} ${b}) scale(${q || 1})"><ellipse rx="2.500" ry="3" fill="#35a878" stroke="#f2cf63" stroke-width=".8"/><circle cy=".5" r="1.300" fill="#123a86" stroke="none"/></g>`;
+const PIUMA = (a, b, g) => `<g transform="translate(${a} ${b}) rotate(${g})"><path d="M0 0C1 -5 1 -9 0 -13" stroke="#2f8f6a" stroke-width="1.300" fill="none"/><ellipse cy="-15" rx="3.600" ry="4.600" fill="#35a878" stroke="#6a3d22" stroke-width=".7"/><ellipse cy="-14.500" rx="2.200" ry="2.900" fill="#f2cf63" stroke="none"/><circle cy="-14" r="1.600" fill="#123a86" stroke="none"/></g>`;
+const NOTE = [[-20, -46, 0], [19, -52, .9], [-12, -66, 1.8]].map(([a, b, r], i) => { const c = ['#ffe08a', '#5fd0a8', '#8fc4ff'][i]; return `<g class="pm-nota" style="animation-delay:-${r}s"><path d="M${a} ${b}v-9l7 -2v9" stroke="${c}" stroke-width="1.700" fill="none"/><ellipse cx="${a - 2}" cy="${b}" rx="2.600" ry="2" fill="${c}"/><ellipse cx="${a + 5}" cy="${b - 2}" rx="2.600" ry="2" fill="${c}"/></g>`; }).join('');
+function premiato(id, n, x, y, s, sesso) {
+  if (!PREMI[id]) return pastorello(n, x, y, s);
+  const k = PREMI[id][0];
+  const base = { canta: k === 3, mano: '', testa: 'nulla', sopra: 'niente', amico: 'nessuno' }, veste = o => pastorello(n, 0, 0, 1, 0, Object.assign({}, base, o));
+  let d = '';
+  if (k === 0) d = `<ellipse cy="4" rx="13" ry="3" fill="#000" opacity=".25"/><g class="pm-vola"><g class="pm-ala">${ALA_O}</g><g transform="scale(-1 1)"><g class="pm-ala">${ALA_O}</g></g>`
+    + veste({ abito: 'tunica', veste: '#fffdf7', manto: '#ffffff', vola: 1, sopra2: `<path d="M-10.900 -2.200Q0 -.4 10.900 -2.200" stroke="url(#gOro)" stroke-width="2" fill="none"/><path d="M-6.600 -47.600Q0 -50.800 6.600 -47.600" stroke="#e0a920" stroke-width="1.900" fill="none"/>` + lucette([[-7, -9], [4, -7], [7, -16], [-3, -16], [1, -31], [-8, -24]]) }) + scin([[-30, -52, .2], [28, -58, .22], [22, -8, .18]]) + '</g>';
+  if (k === 1) d = `<g class="pm-salto">` + veste({ abito: 'calzoni', veste: '#a3262f', calzoni: 'url(#gOro)', testa: 'cappello', tinta: 'url(#gOro)', sopra2: '<path d="M-5.300 -51.500Q0 -50.400 5.300 -51.500" stroke="#a3262f" stroke-width="1.800" fill="none"/>' }) + `</g>${scin([[-12, -14, .2], [13, -8, .22], [12, -58, .2]])}`;
+  if (k === 2) d = veste({ abito: 'tunica', veste: '#2f5a9e', manto: '#efe4cc', testa: 'capo', tinta: '#efe4cc' })
+    + `<g class="pm-luce" style="transform-origin:12px -22px"><path d="M12 0V-62" stroke="#5b3d22" stroke-width="2.400" stroke-linecap="round"/><g transform="translate(12 -70)"><g class="ts-col"><circle r="19" fill="#ff7a4a" opacity=".16"/><circle r="13" fill="#ff7a4a" opacity=".28"/></g><path d="M3 -3C14 -14 24 -17 33 -16C26 -12 20 -8 15 -3C21 -4 26 -3 30 0C20 1 10 5 3 5Z" fill="#ffe9a8" stroke="#c98f1a" stroke-width=".7"/><path d="M0.0 -15.0L1.6 -3.9L6.6 -6.6L3.9 -1.6L15.0 -0.0L3.9 1.6L6.6 6.6L1.6 3.9L0.0 15.0L-1.6 3.9L-6.6 6.6L-3.9 1.6L-15.0 0.0L-3.9 -1.6L-6.6 -6.6L-1.6 -3.9Z" fill="url(#gOro)" stroke="#a8740c" stroke-width=".8" stroke-linejoin="round"/><circle r="2.600" fill="#fffbe0"/></g></g><circle cx="11.500" cy="-23" r="2.400" fill="${pstScelte(n).pelle}" stroke="${BRUNO}" stroke-width=".8"/>`;
+  if (k === 3) { const f = (sesso || (ABITI[n[8]] === 'gonna' ? 'f' : 'm')) === 'f';
+    d = `<g class="pm-balla">` + (f ? veste({ abito: 'gonna', veste: '#1d6fa8', sopra2: `<path d="M-7 -38C-10 -33 -10 -29 -8.500 -26L0 -31L8.500 -26C10 -29 10 -33 7 -38L0 -34.500Z" fill="#1f8f74"/><path d="M-7.600 -23H7.600" stroke="#f2cf63" stroke-width="2.200"/>` + [[-8.200, -5.500], [-2.800, -4.600], [2.800, -4.600], [8.200, -5.500]].map(a => occhio(...a, .95)).join('') + [[-5, -12], [0, -11.500], [5, -12]].map(a => occhio(...a, .7)).join('') + PIUMA(5, -49, 28) })
+      : veste({ abito: 'calzoni', veste: '#1f8f74', calzoni: '#1d4f9a', testa: 'berretto', tinta: '#1d5fb0', sopra2: `<path d="M-7 -38C-9.400 -31 -9.600 -24 -9 -19.500H-3.400L-2.400 -37ZM7 -38C9.400 -31 9.600 -24 9 -19.500H3.400L2.400 -37Z" fill="#1d5fb0"/><path d="M-8 -20.500H8" stroke="#f2cf63" stroke-width="2.600"/>` + [[-6, -26], [6, -26], [-6, -33], [6, -33]].map(a => occhio(...a, .62)).join('') + PIUMA(6, -51, 24) })) + `</g>${NOTE}`; }
+  if (k === 4) d = `<g class="pm-manto"><path d="M-6 -39C-15 -32 -21 -14 -23 1C-12 5 12 5 23 1C21 -14 15 -32 6 -39Z" fill="#a3262f"/><path d="M-23 1C-12 5 12 5 23 1L22.300 -3C12 1 -12 1 -22.300 -3Z" fill="url(#gOro)"/>${[[-16, -9], [16, -9], [-13, -19], [13, -19]].map(([a, b]) => `<path d="M${a} ${b - 2.200}l1.500 2.200l-1.500 2.200l-1.500 -2.200Z" fill="#f2cf63" stroke="none"/>`).join('')}</g>`
+    + veste({ abito: 'tunica', veste: '#4a2370', manto: '#d9a62c', sopra2: `<path d="M-11 -2.400H11" stroke="#f2cf63" stroke-width="3"/><path d="M-7.600 -38.500C-10 -35 -9 -32 -6 -31.500C-2 -30 2 -30 6 -31.500C9 -32 10 -35 7.600 -38.500C4 -36 -4 -36 -7.600 -38.500Z" fill="#fffaf0"/><path d="M-5 -34.500v1.500M0 -33.500v1.500M5 -34.500v1.500" stroke="#4a3424" stroke-width=".9"/><rect x="-6" y="-29" width="12" height="9" rx="1" fill="url(#gOro)"/><path d="M-6 -25.500H6" stroke="#fff1b8" stroke-width="1.200"/><circle cy="-25.500" r="1.200" fill="#c2261a"/><path d="M-7 -48.500L-8 -59L-4 -54L0 -61L4 -54L8 -59L7 -48.500Q0 -46.500 -7 -48.500Z" fill="url(#gOro)"/><circle cy="-52" r="1.700" fill="#c2261a" stroke="none"/><circle cx="-4.500" cy="-51.500" r="1.100" fill="#1f6fae"/><circle cx="4.500" cy="-51.500" r="1.100" fill="#1f8f5a"/>` }) + scin([[-20, -34, .2], [21, -40, .24], [-10, -62, .2], [15, -14, .16]]);
+  return `<g ${k === 3 ? 'data-canta' : ''} transform="translate(${x} ${y}) scale(${s})">${d}</g>`;
+}
+/* «Tu scendi dalle stelle» (S. Alfonso, 1754), suonata dal browser */
+function canta() {
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); } catch (e) { return; }
+  let t = AC.currentTime + .05; const b = .27;
+  [[67, 2], [69, 1], [67, 2], [64, 1], [67, 2], [69, 1], [67, 2], [64, 1], [65, 2], [65, 1], [65, 2], [67, 1], [64, 3]].forEach(([m, d]) => { const o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(), f = 440 * Math.pow(2, (m + 5 - 69) / 12); o.type = 'triangle'; o2.type = 'sine'; o.frequency.value = f; o2.frequency.value = f * 2.003; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16, t + .03); g.gain.exponentialRampToValueAtTime(.004, t + d * b); o.connect(g); o2.connect(g); g.connect(AC.destination); [o, o2].forEach(z => { z.start(t); z.stop(t + d * b); }); t += d * b; });
+}
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-canta]')) canta(); });
+/* 13.57: dove stanno i tesori nella Betlemme della 4a (fuori dai posti dei pastorelli e dai pezzi) e chi li ha conquistati per primo */
+const POSTI_TS = { tsAngelo: [376, 206], tsPecora: [630, 604], tsStella: [712, 612], tsPavone: [1330, 480], tsAlbero: [1172, 480] };
+const conTesori = () => !!(dati && dati.classe && dati.classe.tesori);   // con lo script di prima i tesori non ci sono ancora
+const CATEGORIE_T = () => conTesori() ? ['Tesori', ...CATEGORIE] : CATEGORIE;
+const vinto5 = id => !!st.ts.v[id];
+function tesoriClasse() {
+  return (dati.classe.tesori || []).filter(t => CAT[t[0]] && POSTI_TS[t[0]]).flatMap(([id, nome, io]) => { const [x, y] = POSTI_TS[id], n = String(nome || ''), mio = io === st.io, w = n.length * 7.6 + 20, yn = y + 16;
+    return [[CAT[id].vola ? 96 : zOf(x, y) + .1, `<g>${CAT[id].art(x, y)}</g>`], [95.1, `<g><rect x="${(x - w / 2).toFixed(1)}" y="${yn - 11}" width="${w.toFixed(1)}" height="18" rx="9" fill="rgba(10,15,38,.86)" stroke="${mio ? '#f2cf63' : '#c99212'}" stroke-width="${mio ? 1.8 : 1}"/><text x="${x}" y="${yn + 2.500}" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="13" fill="#ffe29a">${esc(n)}</text></g>`]]; });
+}
+/* le stelline dei tesori vinti, a cavallo del bordo sotto il nome */
+const stelline = (x, y, n) => [...Array(Math.min(5, n || 0))].map((_, i) => `<g stroke="#6a3d22" stroke-width="1.6" paint-order="stroke" stroke-linejoin="round">${stella(x + (i - (Math.min(5, n) - 1) / 2) * 10.500, y + 20, .36, '#ffd84a')}</g>`).join('');
+function bottegaTesori() {
+  return TESORI.map(c => { const v = vinto5(c.id), m = st.deco.some(d => d.t === c.id), [n, q] = c.quanti(st.ts);
+    return `<button class="merce crema ts ${v ? 'si' : 'no'}${v && !m ? ' att' : ''}" data-tesoro="${c.id}">${miniDeco(c.id)}<span class="ts-n">${c.nome}</span>${v ? `<b class="ts-ok">${m ? '✓ nel presepe' : 'Mettilo!'}</b>` : `<small>${c.come}</small><span class="ts-barra"><i style="width:${Math.round(100 * Math.min(1, n / Math.max(1, q)))}%"></i></span><b>${fmt(Math.min(n, q))} su ${fmt(q)}</b>`}</button>`; }).join('');
+}
+function toccaTesoro(id) {
+  const c = CAT[id]; if (!c) return;
+  if (!vinto5(id)) { avviso(c.come + ' e sarà tuo!'); return; }
+  if (!dati.aperto || aspettaFreschi()) return;
+  chiudi(); annullaMano();
+  const i = st.deco.findIndex(d => d.t === id);
+  if (i < 0 && st.deco.length >= 400) { avviso('Il presepe è pieno: togli qualcosa'); return; }
+  mano = i >= 0 ? { t: id, sposta: i } : { t: id }; scelto = null; vista = 'mio';
+  if ($('paginaPresepe').hidden) pagina('presepe'); disegna(); pannelli(); avviso(c.nome + ': tocca dove lo vuoi'); $('cornice').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+/* «Hai vinto un tesoro!»: una volta per telefono, uno alla volta, mai sopra un enigma o un'altra finestra */
+let tTesori = 0;
+function guardaTesori() {
+  clearTimeout(tTesori); if (!conTesori()) return;
+  const k = 'tesori_' + st.io, visti = (PONTE.ricorda(k) || '').split(','), nuovi = TESORI.filter(c => vinto5(c.id) && !visti.includes(c.id));
+  if (!nuovi.length) return;
+  if (cor || $('velo').classList.contains('on') || document.querySelector('.pioggia') || document.hidden || !$('paginaPastorello').hidden) { tTesori = setTimeout(guardaTesori, 2500); return; }
+  const c = nuovi[0], primo = dati.classe.tesori.some(t => t[0] === c.id && t[2] === st.io), bimbo = st.livello === 'bimbo';
+  PONTE.ricorda(k, visti.concat(c.id).filter(Boolean).join(','));
+  $('finestra').innerHTML = `<button class="chiudi" data-chiudi aria-label="Chiudi">✕</button><div class="ts-vinto ${bimbo ? 'due' : ''}"><svg viewBox="${c.mini}" aria-hidden="true">${c.art(0, 0)}</svg>${bimbo ? `<svg viewBox="-46 -92 100 104" aria-hidden="true">${daVicinoDisegna(() => premiato(c.id, st.ps || PST_BASE, 0, 0, 1, st.ts.sx))}</svg>` : ''}</div><h3 class="titolo-oro">Hai vinto un tesoro!</h3><p class="indizio">${c.nome}${primo ? '<br>🏆 Il tuo nome è nella Betlemme della 4a!' : ''}</p><button class="pill oro" data-tesoro="${c.id}">Mettilo nel presepe</button>${bimbo ? '<button class="pill crema" data-vestipremio="' + c.id + '">Vesti il pastorello</button>' : ''}`;
+  $('velo').classList.add('on');
+  tTesori = setTimeout(guardaTesori, 2500);
+}
+function daVicinoDisegna(f) { daVicino = true; try { return f(); } finally { daVicino = false; } }
+/* i vestiti vinti, in cima alla pagina del pastorello */
+function premiPastorello() {
+  if (!conTesori()) return '';
+  const scelta = st.ts.pr || '';
+  return `<div class="pv-scelta"><h3>I vestiti dei tesori</h3><div class="pv-tondi"><button type="button" class="pv-premio ${scelta ? '' : 'on'}" data-premio=""><svg viewBox="-24 -62 48 68" aria-hidden="true">${pastorello(st.ps, 0, 0, 1, 1)}</svg>Il mio</button>${TESORI.map(c => { const v = vinto5(c.id); return `<button type="button" class="pv-premio ${v ? '' : 'no'} ${scelta === c.id ? 'on' : ''}" data-premio="${c.id}"><svg viewBox="${c.id === 'tsStella' ? '-44 -92 96 100' : '-42 -74 84 82'}" aria-hidden="true">${premiato(c.id, st.ps, 0, 0, 1, st.ts.sx)}</svg>${PREMI[c.id][1]}</button>`; }).join('')}</div>${scelta === 'tsPavone' && !st.ts.sxVero ? `<div class="pv-tondi" style="margin-top:8px">${[['m', 'Da bambino'], ['f', 'Da bambina']].map(([k, t]) => `<button type="button" class="pill ${st.ts.sx === k ? 'oro scelta' : 'crema'}" data-pvsesso="${k}">${t}</button>`).join('')}</div>` : ''}</div>`;
+}
+const pstFirma = () => JSON.stringify([st.ps, st.ts.pr || '', st.ts.sx || '']);
+/* 13.57 (Rossana 23/12): nella Betlemme della 4a niente sovrapposizioni. Restano fermi i pezzi degli enigmi, i tesori e chi ha scelto il suo posto; gli altri pastorelli
+ * prendono il posto libero più vicino; le decorazioni si spostano di poco e, se non c'è posto, si nascondono le meno importanti (prima natura, luci e oggetti, per ultime le persone).
+ * Il conto è lo stesso su tutti i telefoni. Nel presepe personale non cambia niente. */
+const FERMI = () => PEZZI.filter(p => !['ruscello', 'laghetto', 'locanda', 'lanterne', 'cadenti', 'magi1', 'magi2', 'magi3', 'famiglia', 'gesu'].includes(p.id)).map(p => PZ[p.id].box).map(([x, y, w, h]) => [x, y, x + w, y + h])
+  .concat([[640, 486, 780, 522], [1276, 48, 1356, 128]], st.giorno >= 15 ? [boxDi(magiOggi())].map(([x, y, w, h]) => [x - 14, y - 8, x + w + 14, y + h + 4]) : []).concat([[0, 286, 104, 580], [100, 536, 180, 572], [170, 552, 262, 596], [250, 552, 356, 612], [340, 584, 440, 640], [540, 398, 575, 455], [835, 398, 880, 455], [1108, 554, 1330, 626], [1330, 530, 1392, 622]]);
+const tocca = (a, b) => { const w = Math.min(a[2], b[2]) - Math.max(a[0], b[0]), h = Math.min(a[3], b[3]) - Math.max(a[1], b[1]); return w > 0 && h > 0 ? w * h : 0; };
+const scalaPst = () => listaPastorelli().length > 14 ? .7 : .8;   // con tutta la classe un pochino più piccoli
+const boxPst = (x, y, nome, pr) => { const s = scalaPst() / .8, w = Math.max((pr ? 25 : 17) * s, String(nome || '').length * 2.85 + 7); return [x - w, y - (pr ? 47 : 41) * s, x + w, y + 22]; };
+const boxTs = id => { const [x, y] = POSTI_TS[id], m = CAT[id].mini.split(' ').map(Number); return [x + m[0] * .82, y + m[1] * .9, x + (m[0] + m[2]) * .82, y + 26]; };
+const PESO = { Persone: 5, Animali: 4, Angeli: 4, Paese: 3, Luci: 2, Natura: 1 };
+const LARGA = { casetta: [30, 44], tenda: [30, 36], fontana: [27, 38], carretto: [30, 26], bancoPesce: [43, 62], bancoCarne: [43, 62], bancoVerdure: [43, 62], palma: [26, 62], ulivo: [34, 60], cipresso: [9, 62], falo: [20, 30], carriola: [32, 56], fiaccola: [8, 42], lanterna: [14, 16], staccionata: [26, 18] };
+const boxDeco = d => { const c = CAT[d.t], [w, h] = c.vola ? [40, 74] : LARGA[d.t] || (c.cat === 'Persone' ? [19, 56] : c.cat === 'Animali' ? [20, 26] : [20, 24]); return [d.x - w, d.y - h, d.x + w, d.y + (c.vola ? 12 : 3)]; };
+let posti57 = { firma: '' };
+function sistemaClasse() {
+  const pst = listaPastorelli(), ts = dati.classe.tesori || [], firma = JSON.stringify([pst.map(q => [q[0], q[2], q[3], q[6]]), ts, dati.classe.deco, st.io, st.pos, st.ts.pr, st.giorno]);
+  if (firma === posti57.firma) return posti57;
+  const pieni = FERMI().concat(ts.filter(t => POSTI_TS[t[0]]).map(t => boxTs(t[0]))), posti = [], libero = (b, m) => pieni.every(p => tocca(b, p) <= (m || 0));
+  const premio = q => q[2] === st.io && st.ps ? st.ts.pr : q[3], scelto = q => q[2] === st.io && st.pos ? st.pos : q[6];
+  const magiOra = st.giorno >= 15 ? [boxDi(magiOggi())].map(([x, y, w, h]) => [x - 6, y, x + w + 6, y + h])[0] : null, davanti = q => magiOra && tocca(boxPst(...scelto(q), q[0], premio(q)), magiOra) > 0;   // davanti ai Magi non si sta: ci si scansa finché passano
+  pst.forEach((q, i) => { if (scelto(q) && !davanti(q)) { posti[i] = scelto(q).slice(); pieni.push(boxPst(...posti[i], q[0], premio(q))); } });
+  pst.forEach((q, i) => {
+    if (posti[i]) return;
+    const [x0, y0] = scelto(q) || POSTI_PST[i % POSTI_PST.length]; let meglio = null, costo = 1e9;
+    const prova = (x, y) => {                          // costo = quanto si allontana + (molto di più) quanto copre
+      const lontano = Math.abs(x - x0) + 1.6 * Math.abs(y - y0); if (lontano >= costo) return;
+      const b = boxPst(x, y, q[0], premio(q)); if (b[0] < 104 || b[2] > 1392 || y < fMid(x) + 14) return;
+      let c = lontano; for (const p of pieni) { const t = tocca(b, p); if (t > 15) c += 300 + t * 6; if (c >= costo) return; }
+      costo = c; meglio = [x, y];
+    };
+    prova(x0, y0);
+    if (costo > 0) for (let x = 130; x <= 1370; x += 8) for (let y = 440; y <= 612; y += 6) prova(x, y);
+    posti[i] = meglio || [x0, y0]; pieni.push(boxPst(...posti[i], q[0], premio(q)));
+  });
+  const deco = [], ordine = dati.classe.deco.map(aDeco).map((d, i) => [d, i]).filter(x => CAT[x[0].t]).sort((a, b) => (PESO[CAT[b[0].t].cat] || 0) - (PESO[CAT[a[0].t].cat] || 0) || a[1] - b[1]);
+  ordine.forEach(([d]) => {
+    const vola = CAT[d.t].vola; let ok = null;
+    for (const r of [0, 12, 24, 38, 54, 72]) {
+      for (const [a, b] of r ? [[-1, 0], [1, 0], [0, 1], [0, -1], [-1, .5], [1, .5], [-1, -.5], [1, -.5]] : [[0, 0]]) {
+        const n = Object.assign({}, d, { x: Math.round(d.x + a * r), y: Math.round(d.y + b * r) }), k = boxDeco(n), area = (k[2] - k[0]) * (k[3] - k[1]);
+        if (n.x < 10 || n.x > 1390 || n.y > 636 || n.y < 60 || (!vola && n.y < fMid(n.x) + 4)) continue;
+        if (libero(k, area * .12)) { ok = n; pieni.push(k); break; }
+      }
+      if (ok) break;
+    }
+    if (ok) deco.push(ok);
+  });
+  return posti57 = { firma, posti, deco, nascoste: ordine.length - deco.length };
+}
+
+/* 13.57 (Rossana 23/12, 18:32): la luna in un angolo, con le fasi vere di allora: dal 18 dicembre dell'1 a.C. al 6 gennaio dell'1 d.C. (calendario giuliano), verso le 20 a Betlemme.
+ * Il 25 dicembre era illuminata per circa l'80% e cresceva; piena il 29. Angolo tra luna e sole, un valore per ogni giorno del presepe. */
+const FASI = [44, 55, 66, 78, 89, 101, 114, 127, 140, 154, 168, 182, 196, 210, 224, 237, 250, 263, 275, 287];
+const LUNA = '<circle r="100" fill="url(#gLunaPiena)"/><g filter="url(#fLuna)"><path d="M-29 -13Q-27 -6 -27 7Q-27 21 -33 31Q-38 41 -46 38Q-54 34 -61 36Q-69 38 -75 25Q-82 13 -81 7Q-81 2 -81 -7Q-82 -17 -75 -22Q-68 -27 -66 -43Q-64 -59 -58 -47Q-52 -36 -45 -33Q-38 -30 -34 -25Q-31 -19 -29 -13ZM-10 -49Q-13 -44 -12 -39Q-11 -34 -9 -25Q-6 -15 -18 -11Q-29 -7 -36 -11Q-44 -15 -47 -17Q-50 -19 -59 -27Q-68 -35 -71 -42Q-73 -49 -63 -53Q-53 -57 -47 -58Q-40 -60 -34 -67Q-29 -73 -25 -71Q-21 -70 -14 -62Q-8 -55 -10 -49ZM18 -25Q22 -20 16 -16Q10 -13 9 -12Q8 -12 2 -11Q-4 -10 -11 -6Q-18 -1 -18 -4Q-19 -7 -24 -11Q-29 -16 -25 -19Q-22 -22 -21 -29Q-21 -35 -18 -36Q-14 -38 -9 -40Q-4 -42 -0 -37Q4 -32 9 -30Q14 -29 18 -25ZM32 -41Q30 -38 35 -32Q39 -27 31 -22Q23 -17 20 -19Q18 -22 13 -18Q8 -14 5 -17Q2 -21 -1 -28Q-5 -34 -3 -38Q-1 -41 2 -44Q6 -47 7 -55Q7 -63 13 -56Q18 -50 25 -52Q33 -54 33 -49Q33 -45 32 -41ZM59 -18Q62 -12 59 -8Q56 -3 50 3Q43 10 40 9Q36 8 29 4Q22 1 16 4Q11 6 8 0Q6 -6 12 -11Q17 -17 19 -23Q20 -29 23 -30Q26 -30 32 -34Q38 -38 47 -33Q55 -28 56 -25Q57 -23 59 -18ZM77 -32Q77 -30 76 -29Q75 -27 73 -23Q72 -20 70 -20Q68 -20 65 -21Q62 -23 61 -24Q61 -25 57 -26Q53 -27 55 -30Q57 -33 56 -35Q56 -37 59 -39Q62 -40 64 -40Q67 -40 69 -39Q71 -37 75 -36Q78 -35 77 -32ZM70 3Q71 10 73 15Q74 21 69 25Q63 29 61 32Q60 35 56 36Q53 36 49 32Q45 28 44 22Q44 16 42 10Q39 3 43 -3Q48 -9 49 -11Q51 -14 56 -17Q61 -20 64 -14Q67 -9 68 -6Q68 -3 70 3ZM50 18Q56 20 54 23Q51 27 49 27Q47 27 43 30Q40 33 36 32Q33 30 30 30Q27 30 26 27Q24 23 27 21Q30 18 30 14Q29 11 32 9Q34 7 37 10Q40 13 42 13Q45 12 45 14Q45 16 50 18ZM14 26Q9 30 7 33Q4 35 2 39Q1 43 -6 46Q-12 49 -18 51Q-24 53 -27 47Q-29 41 -34 37Q-40 34 -38 29Q-36 24 -36 24Q-36 23 -32 21Q-28 19 -20 17Q-12 15 -5 12Q2 9 10 16Q18 22 14 26ZM-29 34Q-28 38 -32 40Q-35 42 -36 46Q-37 49 -41 53Q-44 56 -48 52Q-51 49 -56 46Q-60 43 -58 42Q-55 41 -58 39Q-61 36 -59 31Q-58 27 -54 27Q-50 27 -48 27Q-45 27 -40 28Q-35 28 -32 29Q-29 30 -29 34ZM40 -71Q37 -70 40 -68Q43 -67 30 -66Q16 -65 9 -64Q2 -63 -6 -63Q-15 -64 -19 -64Q-23 -65 -31 -67Q-39 -69 -44 -70Q-50 -72 -35 -73Q-21 -75 -18 -77Q-15 -79 -7 -77Q2 -75 8 -75Q13 -74 28 -73Q43 -73 40 -71Z" fill="#b98f48" opacity=".5"/><path d="M-46 -20Q-44 -14 -44 -8Q-45 -2 -47 -1Q-49 -1 -53 3Q-56 6 -59 6Q-63 5 -64 4Q-66 2 -68 -3Q-70 -9 -72 -15Q-73 -20 -69 -23Q-64 -27 -63 -35Q-62 -44 -59 -42Q-56 -39 -55 -39Q-54 -38 -50 -32Q-47 -26 -46 -20ZM-9 -48Q-9 -46 -12 -42Q-14 -37 -18 -36Q-21 -36 -24 -36Q-27 -36 -31 -32Q-35 -29 -37 -32Q-39 -34 -44 -38Q-50 -43 -47 -46Q-44 -50 -46 -51Q-48 -52 -42 -56Q-36 -60 -32 -59Q-28 -58 -25 -58Q-23 -58 -16 -54Q-10 -50 -9 -48ZM26 -40Q27 -38 28 -36Q30 -33 26 -31Q22 -29 21 -27Q20 -25 17 -29Q13 -33 10 -33Q7 -33 7 -34Q6 -35 6 -37Q5 -39 8 -43Q11 -46 13 -47Q15 -47 17 -46Q19 -44 22 -43Q25 -43 25 -42Q25 -42 26 -40ZM47 -13Q45 -12 47 -9Q49 -7 48 -7Q46 -7 42 -6Q38 -4 34 -4Q31 -4 26 -5Q22 -7 25 -8Q27 -9 27 -12Q26 -14 26 -17Q25 -20 28 -21Q31 -21 34 -21Q37 -21 40 -21Q42 -21 45 -18Q49 -15 47 -13ZM66 5Q64 8 65 10Q66 12 65 16Q63 19 61 20Q59 22 57 19Q56 16 54 15Q52 14 50 13Q48 11 50 8Q51 4 53 1Q54 -1 55 -1Q56 0 58 -3Q59 -6 60 -2Q61 1 65 1Q68 2 66 5ZM-1 28Q-0 30 -2 32Q-4 33 -8 34Q-12 36 -14 36Q-16 37 -19 36Q-22 35 -27 36Q-31 36 -33 34Q-35 32 -35 30Q-36 28 -32 26Q-29 24 -27 24Q-24 23 -20 24Q-17 25 -14 26Q-12 26 -7 26Q-2 26 -1 28ZM-40 36Q-39 38 -41 40Q-42 42 -43 42Q-44 43 -45 42Q-47 42 -48 42Q-50 42 -51 42Q-53 42 -55 40Q-57 39 -55 38Q-53 37 -53 36Q-52 35 -51 34Q-50 32 -49 31Q-47 30 -46 31Q-44 31 -43 33Q-41 35 -40 36ZM-0 -16Q-0 -14 -2 -12Q-4 -10 -5 -9Q-5 -7 -7 -8Q-9 -9 -11 -10Q-13 -10 -14 -11Q-16 -11 -17 -11Q-19 -12 -19 -14Q-19 -15 -18 -17Q-17 -18 -16 -20Q-14 -22 -12 -21Q-9 -19 -6 -21Q-3 -22 -2 -19Q-0 -17 -0 -16Z" fill="#8f6c34" opacity=".42"/><path d="M43 56Q58 62 43 68Q29 73 28 73Q28 72 21 81Q14 90 6 84Q-2 78 -5 74Q-7 70 -20 69Q-34 67 -35 63Q-35 59 -23 56Q-10 54 -5 52Q-1 50 6 47Q13 44 20 48Q26 52 27 50Q28 49 43 56ZM-43 60Q-42 62 -41 65Q-41 68 -44 69Q-47 70 -49 72Q-51 74 -55 74Q-59 74 -62 71Q-66 68 -63 67Q-60 65 -63 62Q-65 59 -63 56Q-61 53 -60 50Q-58 47 -54 49Q-51 51 -46 53Q-42 54 -43 56Q-44 57 -43 60ZM14 2Q12 4 15 6Q17 8 13 9Q9 9 7 10Q5 10 3 12Q-0 14 -2 11Q-3 8 -6 7Q-10 5 -7 4Q-5 2 -4 1Q-4 -0 -2 -2Q0 -4 3 -5Q6 -6 9 -6Q13 -5 15 -3Q17 -1 14 2ZM86 27Q86 30 86 35Q86 40 85 43Q83 45 81 48Q79 50 77 45Q75 40 75 39Q74 38 73 36Q72 34 72 31Q72 28 71 23Q71 19 73 20Q76 21 77 18Q79 16 81 14Q84 12 85 18Q86 24 86 27ZM63 -64Q63 -62 61 -61Q60 -59 58 -55Q57 -52 53 -53Q49 -55 44 -55Q39 -55 35 -55Q30 -56 26 -57Q22 -59 28 -62Q34 -64 31 -66Q28 -68 34 -70Q40 -71 44 -73Q49 -76 53 -75Q57 -73 60 -69Q63 -65 63 -64ZM43 42Q44 44 39 47Q33 49 31 50Q30 51 28 53Q26 54 22 52Q19 50 17 49Q14 48 11 47Q8 46 6 44Q5 43 9 41Q14 40 15 37Q16 34 21 35Q26 35 29 37Q32 39 37 40Q42 40 43 42Z" fill="#fffef2" opacity=".6"/></g><g stroke="#fffdf0" stroke-width="1.8" stroke-linecap="round" opacity=".4"><path d="M-10 68L-52 40M-10 68L-40 8M-10 68L-14 -6M-10 68L20 12M-10 68L46 38M-10 68L36 74M-10 68L-48 72"/></g><circle cx="-10" cy="68" r="5" fill="#fffef5"/><circle cx="-36" cy="-2" r="4" fill="#fffef5" opacity=".9"/><circle cx="-60" cy="-22" r="3" fill="#fffef5" opacity=".8"/><g fill="#a37e40" opacity=".35"><circle cx="8" cy="80" r="4"/><circle cx="30" cy="62" r="3"/><circle cx="-34" cy="76" r="3.500"/><circle cx="62" cy="50" r="3"/><circle cx="4" cy="42" r="3"/></g><circle r="100" fill="url(#gLunaBordo)"/>';   // disegno originale, raggio 100: i mari come si vedono a occhio nudo, sfumati
+function luna() {
+  const e = FASI[Math.max(0, Math.min(19, st.giorno))], R = 31, cala = e > 180, a = cala ? 360 - e : e, rx = (R * Math.abs(Math.cos(a * Math.PI / 180))).toFixed(1), piena = (1 - Math.cos(e * Math.PI / 180)) / 2;
+  const buio = `M0 ${-R}A${R} ${R} 0 0 0 0 ${R}A${rx} ${R} 0 0 ${a > 90 ? 1 : 0} 0 ${-R}Z`;
+  return `<g transform="translate(1316 88)"><circle r="${(58 + 34 * piena).toFixed(0)}" fill="url(#gLuna)" opacity="${(.45 + .55 * piena).toFixed(2)}"/><g transform="scale(${R / 100})">${LUNA}</g>${piena > .985 ? '' : `<path transform="rotate(${cala ? -18 : 18})${cala ? ' scale(-1 1)' : ''}" d="${buio}" fill="#161f55" stroke="#161f55" stroke-width=".9" opacity=".94"/>`}</g>`;
 }
 function cartellino(x, y, nome, mio) {
   const w = nome.length * 5.7 + 14;
@@ -1452,12 +1710,25 @@ function listaPastorelli() {                           // il mio appena vestito 
   if (st.livello === 'bimbo' && st.ps && !l.some(x => x[2] === st.io)) l.push([st.nome, st.ps, st.io]);
   return l;
 }
-const mioPosto = () => { const i = Math.max(0, listaPastorelli().findIndex(x => x[2] === st.io)); return POSTI_PST[i % POSTI_PST.length][0] + Math.floor(i / POSTI_PST.length) * 18; };
+const mioPosto = () => { const l = listaPastorelli(), i = Math.max(0, l.findIndex(x => x[2] === st.io)); return postoPst(l[i] || [], i)[0]; };
+const postoPst = (x, i) => conTesori() ? sistemaClasse().posti[i] || POSTI_PST[i % POSTI_PST.length] : [POSTI_PST[i % POSTI_PST.length][0] + Math.floor(i / POSTI_PST.length) * 18, POSTI_PST[i % POSTI_PST.length][1]];
+let muoviPst = false;   // 13.57 (Rossana 23/12): il bambino sposta il suo pastorello nella Betlemme della 4a
 function pastorelliClasse() {
-  return listaPastorelli().map(([nome, n, io], i) => {
-    const [x0, y] = POSTI_PST[i % POSTI_PST.length], x = x0 + Math.floor(i / POSTI_PST.length) * 18, mio = io === st.io;
-    return [zOf(x, y), `<g>${pastorello(mio && st.ps ? st.ps : n, x, y, .8)}${cartellino(x, y, String(nome || ''), mio)}</g>`];
+  const out = [];
+  listaPastorelli().forEach((q, i) => {
+    const [nome, n, io, pr, quanti, sx] = q, [x, y] = postoPst(q, i), mio = io === st.io;
+    out.push([zOf(x, y), `<g ${mio ? 'data-miopst="1" style="cursor:pointer"' : ''}>${mio && muoviPst ? `<ellipse cx="${x}" cy="${y - 18}" rx="30" ry="38" fill="rgba(242,207,99,.25)" stroke="#f6d77a" stroke-width="2.5" stroke-dasharray="7 5"/>` : ''}${mio && st.ps ? premiato(st.ts.pr, st.ps, x, y, scalaPst(), st.ts.sx) : premiato(pr, n, x, y, scalaPst(), sx)}</g>`]);
+    out.push([mio ? 95.2 : 95, `<g ${mio ? 'data-miopst="1"' : ''}>${cartellino(x, y, String(nome || ''), mio)}${stelline(x, y, mio ? Object.keys(st.ts.v).length : quanti)}</g>`]);   // i nomi sopra a tutto: prima il prato ne copriva qualcuno
   });
+  return out;
+}
+function iniziaMuovi() { if (!dati.aperto || !st.ps || st.livello !== 'bimbo' || aspettaFreschi()) return; muoviPst = true; disegna(); pannelli(); avviso('Tocca dove vuoi metterlo'); }
+function muoviQui(x, y) {
+  if (y < fMid(x) + 10 || y > 616) return avviso('Mettilo sul prato o sulla collina');
+  if (x > 566 && x < 846 && y > 330 && y < 520) return avviso('La grotta resta libera');
+  const altro = listaPastorelli().map((q, i) => [q[0], ...postoPst(q, i), q[2]]).find(q => q[3] !== st.io && Math.abs(q[1] - x) < 30 && Math.abs(q[2] - y) < 22);
+  if (altro) return avviso('Qui c’è già ' + altro[0]);
+  st.pos = [Math.round(x), Math.round(y)]; muoviPst = false; ultimoPunto = [x, y - 20]; manda([{ k: 'v', p: st.ps.slice(), xy: st.pos }]); disegna(); pannelli(); avviso('✨ Eccolo al suo posto!');
 }
 
 /* --- il pastorello --- */
@@ -1465,13 +1736,13 @@ let pstPrima = '';
 function vesti() {
   if (!st.ps) st.ps = PST_BASE.slice();
   if (st.ps.length < PST_BASE.length) st.ps = PST_BASE.map((b, i) => st.ps[i] !== undefined ? st.ps[i] : b);   // salvati con la 13.36
-  if (!pstPrima) pstPrima = JSON.stringify(st.ps);
+  if (!pstPrima) pstPrima = pstFirma();
   const p = pstScelte(st.ps), nome = st.nome || '', togli = s => s.replace(/<ellipse cy="1"[^>]*\/><ellipse cy="0"[^>]*\/><ellipse cy="-.8"[^>]*\/>/, '');
   const tondi = (i, l) => `<div class="pv-tondi">${l.map((c, v) => `<button type="button" class="pv-tondo ${st.ps[i] === v ? 'on' : ''}" data-pv="${i}:${v}" aria-label="${c ? 'colore ' + (v + 1) : 'senza'}" style="background:${c || 'repeating-linear-gradient(45deg,#f6efd9 0 6px,#d9cba8 6px 12px)'}"></button>`).join('')}</div>`;
   const icone = (i, l, nomi, vb, arte) => `<div class="pv-tondi">${l.map((k, v) => `<button type="button" class="pv-icona ${st.ps[i] === v ? 'on' : ''}" data-pv="${i}:${v}" aria-label="${nomi[k]}"><svg viewBox="${vb}" aria-hidden="true">${arte(k)}</svg></button>`).join('')}</div>`;
   const prova = (i, k, l, piu) => { const n = st.ps.slice(); n[i] = l.indexOf(k); n[7] = 0; Object.assign(n, piu || {}); return togli(pastorello(n, 0, 0, 1, 1)); };   // l'icona è il suo pastorello con quella scelta
-  $('pvCorpo').innerHTML = `<div class="pv-figura"><svg viewBox="-60 -84 140 114" role="img" aria-label="Il pastorello di ${esc(nome)}"><rect x="-60" y="-84" width="140" height="114" fill="#1b2452"/><circle cx="58" cy="-70" r="3" fill="#fff7d6"/><circle cx="-44" cy="-60" r="1.6" fill="#fff7d6"/><circle cx="20" cy="-78" r="1.2" fill="#fff7d6"/><path d="M-60 2C-20 -6 30 -4 80 0V30H-60Z" fill="#a0753f"/><path d="M-60 10C-20 4 30 6 80 10V30H-60Z" fill="#8a9a4c" opacity=".45"/>${(daVicino = true, [pastorello(st.ps, 0, 4, 1.25), daVicino = false][0])}${cartellino(0, 4, nome, true)}</svg></div>
-  <div>
+  $('pvCorpo').innerHTML = `<div class="pv-figura"><svg viewBox="-60 -84 140 114" role="img" aria-label="Il pastorello di ${esc(nome)}"><rect x="-60" y="-84" width="140" height="114" fill="#1b2452"/><circle cx="58" cy="-70" r="3" fill="#fff7d6"/><circle cx="-44" cy="-60" r="1.6" fill="#fff7d6"/><circle cx="20" cy="-78" r="1.2" fill="#fff7d6"/><path d="M-60 2C-20 -6 30 -4 80 0V30H-60Z" fill="#a0753f"/><path d="M-60 10C-20 4 30 6 80 10V30H-60Z" fill="#8a9a4c" opacity=".45"/>${daVicinoDisegna(() => premiato(st.ts.pr, st.ps, 0, 4, st.ts.pr === 'tsStella' ? 1 : 1.25, st.ts.sx))}${cartellino(0, 4, nome, true)}</svg></div>
+  <div>${premiPastorello()}
     <div class="pv-scelta"><h3>Vestito</h3>${icone(8, ABITI, NOMI_ABITO, '-16 -60 32 64', k => prova(8, k, ABITI))}<div style="margin-top:8px">${tondi(0, VESTI)}</div></div>
     <div class="pv-scelta"><h3>Sopra</h3>${icone(10, SOPRA, NOMI_SOPRA, '-14 -46 28 34', k => prova(10, k, SOPRA))}</div>
     <div class="pv-scelta"><h3>Mantello</h3>${tondi(1, MANTI)}</div>
@@ -1484,8 +1755,8 @@ function vesti() {
   </div>`;
 }
 function salvaPastorello() {                          // parte solo se è cambiato qualcosa, all'uscita dalla pagina
-  if (!st.ps || !pstPrima || JSON.stringify(st.ps) === pstPrima || st.livello !== 'bimbo' || !dati.aperto) { pstPrima = ''; return; }
-  pstPrima = ''; manda([{ k: 'v', p: st.ps.slice() }]);
+  if (!st.ps || !pstPrima || pstFirma() === pstPrima || st.livello !== 'bimbo' || !dati.aperto) { pstPrima = ''; return; }
+  pstPrima = ''; manda([Object.assign({ k: 'v', p: st.ps.slice() }, conTesori() ? { pr: st.ts.pr || '' } : {}, st.ts.pr === 'tsPavone' && st.ts.sx ? { sx: st.ts.sx } : {})]);
 }
 
 /* --- l'orto e il gregge --- */
@@ -1844,7 +2115,12 @@ document.addEventListener('click', e => {
   const og = !e.target.closest('button') && e.target.closest('[data-aiuola],[data-recinto]'); if (og) { toccaOrto(og); return; }
   const b = e.target.closest('button'); if (!b) { if (e.target.id === 'velo') chiudi(); return; }
   const A = b.dataset;
-  if (A.vai) pagina(A.vai);
+  if (A.muovipst != null) { if (muoviPst) { muoviPst = false; disegna(); pannelli(); } else { iniziaMuovi(); if (muoviPst) { $('cornice').scrollIntoView({ behavior: 'smooth', block: 'center' }); mostra(mioPosto()); } } }
+  else if (A.tesoro) toccaTesoro(A.tesoro);
+  else if (A.vestipremio) { chiudi(); pagina('pastorello'); if (!$('paginaPastorello').hidden) { st.ts.pr = A.vestipremio; vesti(); } }
+  else if (A.premio != null) { if (A.premio && !vinto5(A.premio)) { avviso(CAT[A.premio].come + ' e sarà tuo!'); return; } st.ts.pr = A.premio; const y = window.scrollY; vesti(); window.scrollTo(0, y); }
+  else if (A.pvsesso) { st.ts.sx = A.pvsesso; const y = window.scrollY; vesti(); window.scrollTo(0, y); }
+  else if (A.vai) pagina(A.vai);
   else if (A.sala != null) { PONTE.ricorda('chi', st.chiave); clearTimeout(tInvio); location.replace('sala.html' + location.search); }
   else if (A.chi) { scegliChi(A.chi); chiScelto(); dopoIlTocco(copertina); }
   else if (A.sigillo != null) apriSigillo(+A.sigillo);
@@ -1864,7 +2140,7 @@ document.addEventListener('click', e => {
   else if (A.compra) { if (aspettaFreschi()) return; const c = CAT[A.compra]; if (st.stelle < c.costo) { avviso('Servono ⭐ ' + c.costo + ': gioca a un giochino!'); return; } if (st.deco.length >= 400) { avviso('Il presepe è pieno: togli qualcosa'); return; } annullaMano(); st.stelle -= c.costo; mano = { t: c.id }; scelto = null; vista = 'mio'; disegna(); pannelli(); avviso(c.nome + ': tocca il presepe dove vuoi metterla'); $('cornice').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   else if (A.cat) { cat = A.cat; pannelli(); }
   else if (A.gira != null) { const d = st.deco[mano.sposta]; d.f = !d.f; salva(1); disegna(); }
-  else if (A.togli != null) { const ind = Math.floor(CAT[mano.t].costo / 2); st.stelle += ind; st.deco.splice(mano.sposta, 1); mano = null; spesa(ind); salva(1); disegna(); pannelli(); }
+  else if (A.togli != null) { const ind = Math.floor(CAT[mano.t].costo / 2); st.stelle += ind; st.deco.splice(mano.sposta, 1); mano = null; if (ind) spesa(ind); salva(1); disegna(); pannelli(); }
   else if (A.annulla != null) { annullaMano(); disegna(); pannelli(); }
   else if (A.chiudi != null) chiudi();
   else if (A.tessera != null) { const i = +A.tessera; cor.usate.push(i); cor.scritto += cor.e.tessere[i]; disegnaEnigma(); const R = cor.p.parola; if (cor.aiuti + cor.scritto.length === R.length) setTimeout(() => { if (R.slice(0, cor.aiuti) + cor.scritto === R) vinto(); else { cor.usate = []; cor.scritto = ''; sbagliato(); } }, 300); }
@@ -1882,7 +2158,7 @@ document.addEventListener('click', e => {
     pannelli(); disegnaEnigma();
   }
   else if (A.gioca) gioca(A.gioca);
-  else if (A.pv) { const [i, v] = A.pv.split(':').map(Number); st.ps[i] = v; const y = window.scrollY; vesti(); window.scrollTo(0, y); }
+  else if (A.pv) { const [i, v] = A.pv.split(':').map(Number); st.ps[i] = v; if (![2, 3, 9].includes(i)) st.ts.pr = ''; const y = window.scrollY; vesti(); window.scrollTo(0, y); }
   else if (A.pvfatto != null) { salvaPastorello(); $('paginaPastorello').hidden = true; pagina('presepe'); vista = 'classe'; scelto = null; tagId = null; annullaMano(); disegna(); pannelli(); setTimeout(() => mostra(mioPosto()), 120); }
   else if (A.semina) compraOrto('semi', A.semina);
   else if (A.alleva) compraOrto('bestie', A.alleva);
