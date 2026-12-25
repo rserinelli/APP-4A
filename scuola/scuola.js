@@ -33,7 +33,7 @@ function scene(e,comp){
   const tappe=['policoro','matera','metaponto'].filter(x=>t.includes(x)),tappa=i=>tappe[Math.min(i,tappe.length-1)],
    dove=tappe.length?tappe[0]:/frascati/.test(t)?'frascati':/perugia/.test(t)?'perugia':/planetario/.test(t)?'planetario':'',nome=({policoro:'A Policoro, sulla spiaggia',matera:'A Matera, tra i Sassi',metaponto:'A Metaponto, al tempio greco',frascati:'Esperimenti di fisica, che capelli!',perugia:'A Perugia, tra i cioccolatini',planetario:'Sotto le stelle del Planetario'})[dove]||'In gita',
    NOMI_L={policoro:'A Policoro, sulla spiaggia',matera:'A Matera, tra i Sassi',metaponto:'A Metaponto, al tempio greco'},la=(x,y,s,d=dove)=>[x,y,d?['luogo',{d}]:['viaggio',{}],s||NOMI_L[d]||nome],val=f>g?{val:1}:{};
-  if(f>g){const l=giorniTra(g,f);return l.map((d,i)=>({g:d,c:'gita',n:T,h:i==0?7.5:i==l.length-1?18.3:11,w:i==0?[[6.9,7.9,['atrio',{ev:'partenza'}],'Si parte per il campo scuola'],[7.9,14,['viaggio',{}],'In viaggio verso il campo scuola'],la(14,24,0,tappa(0))]:i==l.length-1?[la(0,12,0,tappa(i)),[12,18,['viaggio',{}],'Si torna a casa'],[18,19,['atrio',{ev:'ritorno'}],'Eccoli, sono tornati!']]:[la(0,24,0,tappa(i))]}))}
+  if(f>g){const l=giorniTra(g,f);return l.map((d,i)=>({g:d,c:'gita',n:T,h:i==0?15:11,w:i==0?[[6.9,7.9,['atrio',{ev:'partenza'}],'Si parte per il campo scuola'],[7.9,14,['viaggio',{}],'In viaggio verso il campo scuola'],la(14,24,0,tappa(0))]:i==l.length-1?[la(0,12,0,tappa(i)),[12,18,['viaggio',{}],'Si torna a casa'],[18,19,['atrio',{ev:'ritorno'}],'Eccoli, sono tornati!']]:[la(0,24,0,tappa(i))]}))}
   const x=a==null?8:a,y=a==null||b<x+3?Math.max(x+7.5,15.5):b,v=Math.min(1.2,(y-x)/5);
   return uno('gita',T,[[x-.4,x+.35,['atrio',{ev:'partenza'}],'Si parte!'],[x+.35,x+.35+v,['viaggio',{}],'In viaggio'],la(x+.35+v,y-.1-v),[y-.1-v,y-.1,['viaggio',{}],'Si torna'],[y-.1,y+.6,['atrio',{ev:'ritorno'}],'Eccoli, sono tornati!']],(x+y)/2)}
  if(a==null)return [];
@@ -52,7 +52,9 @@ function scene(e,comp){
  return []}
 /* stesso ordine di RIC e di RIC_SCENE */
 const RIC_RE=[/inizio scuola|ponte d.onore/i,/nonni/i,/messa.*(inaugur|inizio)/i,/perugia/i,/planetario/i,/foto.*natal/i,/burrasca/i,/mercatin/i,/spettacolo.*natal/i,/ritmica.*apert/i,/fisica/i,/campo scuola/i,/ultimo giorno/i];
-function leggiCal(dati){const l=P.elencoEventi(dati);if(!l)return;const M={};EV=[];ESCE={};
+/* 13.98: una giornata con il programma vale come i suoi momenti («Festa dei nonni: Giochi di una volta»), così scene e ricordi restano quelli di prima */
+const momenti=e=>{const r=e&&!e.fine&&P.programmaDi?P.programmaDi(e):[];return r.length?r.map((x,i)=>({...e,titolo:e.titolo+': '+x.cosa,ora:x.ora,oraFine:(r.slice(i+1).find(y=>y.ora>x.ora)||{ora:e.oraFine}).ora})):[e]};
+function leggiCal(dati){const l=(P.elencoEventi(dati)||[]).flatMap(momenti);if(!P.elencoEventi(dati))return;const M={};EV=[];ESCE={};
  for(const e of l){if(!e||!e.data)continue;const c=P.eCompleanno(e)?String(P.nomeCompleanno(e)).trim().split(/\s+/)[0]:'';
   const u=/uscita\s+(1[1-5])[:.](\d\d)/i.exec(e.titolo||'');if(u&&!/spettacolo/i.test(e.titolo)&&e.ora)ESCE[e.data]=+u[1]+u[2]/60;
   if(/ultimo giorno di scuola/i.test(e.titolo||''))ANNO.a=e.data;if(/inizio scuola/i.test(e.titolo||''))ANNO.da=e.data;
@@ -108,7 +110,7 @@ const RIC=[
  {n:'Il primo giorno',via:1,q:'9 settembre',g:'2026-09-09',vb:'0 0 38 50',at:'',s:`<g stroke="#fff" stroke-width="1.300" stroke-linejoin="round">${[[13,40,1],[7,31,2],[19,31,3],[13,22,4],[7,13,5],[19,13,6]].map(([x,y,n],i)=>`<rect x="${x}" y="${y}" width="12" height="9" fill="${COL[i%6]}"/><text x="${x+6}" y="${y+7}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="7.500" fill="#fff" stroke="none">${n}</text>`).join('')}<path d="M7 13a12 11 0 0 1 24 0z" fill="#f2c14b"/></g>`},
  {n:'La festa dei nonni',via:1,q:'2 ottobre',g:'2026-10-02',vb:'-14 -10 28 20',at:'translate(248 166)',s:`<g ${S}><circle cx="-6" cy="3" r="5" fill="#d33a2f"/><circle cx="6" cy="3" r="5" fill="#3f73b8"/><circle cy="-3.500" r="2.500" fill="#fff"/><path d="M-9 1q3 3 6 0M3 1q3 3 6 0" stroke="#fff" fill="none"/></g>`},
  {n:'La Santa Messa',via:1,q:'23 ottobre',g:'2026-10-23',vb:'-14 -13 28 26',at:'',s:`<g ${S}><path d="M-3.500 7.500h7l2.500 3.500h-12z" fill="#e2a62c"/><path d="M-1.400 2.500h2.800v5.500h-2.800z" fill="#c98d1f"/><circle cy="4.800" r="2" fill="#f6cf52"/><path d="M-7-6h14q.5 8.500-7 8.500t-7-8.500z" fill="#f2c14b"/><path d="M-6.900-4.500h13.800" stroke="#fff3c0" stroke-width="1"/><circle cy="-8" r="4.300" fill="#fffdf4"/><path d="M0-10.500v5M-2.500-8h5" stroke="#d9a63c" stroke-width=".9"/></g>`},
- {n:'Perugia e il cioccolato',q:'19 novembre',g:'2026-11-19',vb:'-13 -12 26 22',at:'translate(196 142) scale(.62)',s:`<g ${S}><path d="M-10 6q0-14 10-14t10 14q-10 4-20 0z" fill="#c9d3dc"/><path d="M-10 4q5-4 10 0t10 0v3q-10 4-20 0z" fill="#2f63a8"/><path d="M0-8l-1.500-3h3z" fill="#fff"/><circle cx="-3" cy="-2" r=".9" fill="#2f63a8"/><circle cx="4" cy="-3" r=".9" fill="#2f63a8"/></g>`},
+ {n:'Perugia e il cioccolato',q:'19 novembre',g:'2026-11-19',vb:'-14 -14 28 28',at:'',s:`<g ${S} transform="rotate(14)"><path d="M-7.500-11.500h8.200a2.300 2.300 0 0 0 3 2.800a2.300 2.300 0 0 0 3.800 2.700V2h-15z" fill="#7a4423"/><path d="M-5.800-9.900h4.700v4h-4.700zM.8-7.300h2.200l1 1.400h-3.200zM-5.800-4.200h4.700v4h-4.700zM.8-4.200h5v4H.8z" fill="#9a5b32" stroke-width=".5"/><path d="M-9 .8l2.600-2 2.500 2.200L-1-1.400 1.800.9l3-2.100L9 .8V4H-9z" fill="#e9eef2"/><path d="M-8.500 3l17-.2v9.700h-17z" fill="#d33a2f"/><path d="M-8.500 5.600h17v4h-17z" fill="#f6cf52"/><path d="M0 9q-2.200-1.300-1.500-2.500.8-.9 1.500.1.700-1 1.500-.1Q2.200 7.700 0 9z" fill="#d33a2f" stroke="none"/></g>`},
  {n:'Il planetario',q:'24 novembre',g:'2026-11-24',vb:'288 14 34 28',at:'translate(-92 1)',s:`<g ${S}><path d="M305 28l-7 12M305 28l7 12M305 28v12" stroke-width="1.6"/><g transform="rotate(-28 305 26)"><rect x="294" y="22" width="20" height="7" rx="1.5" fill="#3f73b8"/><rect x="313" y="20.6" width="5" height="9.8" rx="1" fill="#f2c14b"/><rect x="290" y="23.4" width="4" height="4.4" fill="#34445c"/></g></g>`},
  {n:'La foto di Natale',via:1,q:'1 dicembre',g:'2026-12-01',vb:'-14 -11 28 22',at:'',s:`<g ${S}><path d="M-5-6l2-3.500h6l2 3.500z" fill="#5c6b85"/><rect x="-12" y="-6" width="24" height="15" rx="2.500" fill="#d33a2f"/><path d="M-12-1.500h24v6h-24z" fill="#fff"/><circle cy="1.500" r="5.600" fill="#34445c"/><circle cy="1.500" r="3.400" fill="#7fc4ee"/><circle cx="-1.200" cy=".3" r="1" fill="#fff" stroke="none"/><rect x="7" y="-4.300" width="3" height="2" rx=".5" fill="#ffd23c"/></g>`},
  {n:'Gian Burrasca a teatro',via:1,q:'9 dicembre',g:'2026-12-09',vb:'-14 -12 28 24',at:'',s:`<g ${S}><path d="M-13-10h26v4h-26z" fill="#a5432f"/><path d="M-13-6q7 5 5 16h-5zM13-6q-7 5-5 16h5z" fill="#c9563c"/><path d="M-13 10h26v1.500h-26z" fill="#b98a5a"/><path d="M-5.500-3q5.500 2.500 11 0q1 9-5.500 12q-6.500-3-5.500-12z" fill="#ffd9a8"/><path d="M-3.600 1.200q1.300-1.500 2.600 0M1 1.200q1.300-1.500 2.600 0" fill="none"/><path d="M-3 4q3 1 6 0q-.6 3-3 3t-3-3z" fill="#7a2a1e"/></g>`},
@@ -630,16 +632,12 @@ function scudoCielo(o){SC=o;const el=SCUDO,e=el.style,L=o.lu,notte=o.n>.55,ch=[v
 /* ===== le illustrazioni: volo fino al titolo e mossa ===== */
 const FOGLI_DI={teatro:['teatro'],divise:['divise'],colloqui:['colloqui'],sondaggi:['']};
 const foglioOk=im=>im.complete?Promise.resolve():new Promise(ok=>{im.addEventListener('load',ok,{once:true});im.addEventListener('error',ok,{once:true})});
-/* 13.97 (Rossana, 25/12): tornano le icone animate accanto ai titoli, ma mai insieme alla stanza: prima si muove l'icona, la stanza aspetta e parte dopo */
-let attesaT=0;const aspettaIcona=(box,ms)=>{const s=box.closest('.sv-stanza'),q=s&&s.querySelector('.sv-q');clearTimeout(attesaT);if(q){q.classList.add('sv-attesa');attesaT=setTimeout(()=>q.classList.remove('sv-attesa'),ms)}};
-const siVede=box=>box.getBoundingClientRect().width>0;
-async function anima(box,nome){if(box.dataset.va||!siVede(box))return;const A=ANIMA[nome];if(!A||fermo)return;aspettaIcona(box,A[0]+5000);try{await muovi(box,nome)}finally{aspettaIcona(box,0)}}
-async function muovi(box,nome){const im=box.querySelector('img'),A=ANIMA[nome];box.dataset.va=1;
+async function anima(box,nome){const im=box.querySelector('img'),A=ANIMA[nome];if(!A||fermo||box.dataset.va)return;box.dataset.va=1;
  const F=(FOGLI_DI[nome]||[]).map(n=>n?caricaFoglio(n):caricaVoti());await Promise.race([Promise.all(F.map(foglioOk)),aspetta(3500)]);
  if(!box.isConnected||F.some(f=>!f.naturalWidth)||scrollY>160){delete box.dataset.va;return}
  const cv=document.createElement('canvas'),R=3,B=125;cv.width=cv.height=(240+B*2)*R/1.5;const c=cv.getContext('2d'),z=cv.width/(240+B*2);cv.style.cssText=`position:absolute;pointer-events:none;left:${-B/2.4}%;top:${-B/2.4}%;width:${(240+B*2)/2.4}%;height:${(240+B*2)/2.4}%`;box.append(cv);
  box.classList.add('gr');box.classList.toggle('alto',nome=='libri');const t0=performance.now()+180;if(nome=='orario')for(let i=0;i<9;i++)setTimeout(()=>box.isConnected&&SUONI.ding(),180+(i+.5)/9*2600);
- im.style.opacity=0;await new Promise(ok=>{(function giro_(n){if(!box.isConnected)return ok();const t=cl((n-t0)/A[0]);c.setTransform(z,0,0,z,B*z,B*z);c.clearRect(-B,-B,240+B*2,240+B*2);c.save();try{A[1](c,im,t)}catch(e){}c.restore();if(t<1)requestAnimationFrame(giro_);else{im.style.opacity='';cv.remove();delete box.dataset.va;box.classList.remove('gr');ok()}})(performance.now())})}
+ im.style.opacity=0;await new Promise(ok=>{(function giro_(n){if(!box.isConnected){ok();return}const t=cl((n-t0)/A[0]);c.setTransform(z,0,0,z,B*z,B*z);c.clearRect(-B,-B,240+B*2,240+B*2);c.save();try{A[1](c,im,t)}catch(e){}c.restore();if(t<1)requestAnimationFrame(giro_);else{im.style.opacity='';cv.remove();delete box.dataset.va;box.classList.remove('gr');ok()}})(performance.now())})}
 let TOCCO=null;
 /* ===== 13.75 LE STANZE DELLA SCUOLA (Rossana, 24/12): la sezione si apre dentro la sua stanza. Il titolo sta sulla linguetta; l'icona ci vola dentro.
    I personaggi si muovono per un po' e poi stanno fermi; un tocco li fa ripartire. Per una stanza nuova: una riga in STANZE. ===== */
@@ -660,7 +658,7 @@ const STANZE={
  firme:camera('firme',[[1228,321,1396,344,1396,-102,1228,-60],[1396,344,1632,376,1632,-160,1396,-102]],[["vuoto",159.89,39.57,110.96,79.59],["tocca",159.89,39.57,134.22,104.06],["compila",159.89,58.66,110.96,60.5],["pronto",159.89,76.68,110.96,42.49],["ritocca",159.89,76.68,134.22,66.96]],'',`<g class="sigillo" style="--dx:97.7px;--dy:39.4px"><g transform="translate(178.21 95.10) scale(.3)"><circle r="42" fill="#7fd0ff" opacity=".45"/><path d="M0-34Q15-24 29-24Q31 16 0 34Q-31 16-29-24Q-15-24 0-34z" fill="#3f8fd0" stroke="#4a2c1a" stroke-width="2.600"/><path d="M-13 0l9 10L14-11" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></g>`),
  /* sala dell'assemblea: i genitori votano per alzata di mano */
 /* 13.81 (Rossana, 24/12): UNA SOLA ANIMAZIONE. I tre genitori dell'icona siedono in classe (corpi e sedie nel fondo, si muovono solo le teste): uno alla volta fanno sì o no con la testa,
-    il voto compare sopra di loro e finisce nell'urna. Un giro solo di 8 secondi, poi tutto fermo; un tocco lo ripete. L'icona accanto al titolo è tornata nella 13.97: si muove prima lei */
+    il voto compare sopra di loro e finisce nell'urna. Un giro solo di 8 secondi, poi tutto fermo; un tocco lo ripete. L'icona accanto al titolo non serve più */
  sondaggi:camera('voto',[[1345, 248, 1459, 268, 1459, -268, 1345, -268], [1476, 270, 1496, 272, 1496, -268, 1476, -268]],[],'',(()=>{const P=[[165.04, 66.97, 46.62, 54.35], [229.86, 67.75, 47.88, 55.82], [290.7, 64.37, 45.49, 53.03]],T=[[189.3, 49.25], [252.67, 46.03], [313.37, 49.25]],U=[77.27, 82.06],N=['si','no','si'],
   gente=P.map((p,i)=>`<svg x="${p[0]}" y="${p[1]}" width="${p[2]}" height="${p[3]}" viewBox="0 0 220 255" preserveAspectRatio="none" overflow="hidden"><image class="vo-t vo-t${i}" href="scuola/img/voti-teste.webp" width="1320" height="765"/></svg>`).join(''),
   voti=T.map((t,i)=>`<g class="vo-x vo-v${i}" style="--dx:${(U[0]-t[0]).toFixed(2)}px"><g class="vo-y" style="--dy:${(U[1]-t[1]).toFixed(2)}px"><g transform="translate(${t})"><g class="vo-s"><svg x="-17" y="-17" width="34" height="34" viewBox="${N[i]=='si'?'2 2 111 107':'127 2 113 107'}" preserveAspectRatio="none"><image href="img/sezioni/sondaggi.webp" width="240" height="240"/></svg></g></g></g></g>`).join('');
@@ -688,19 +686,23 @@ function stanza(testa,id,ridis){if(id=='calendario')return stanzaCal(testa,ridis
  if(innerWidth<900)s.style.margin=`-${p.paddingTop} -${p.paddingRight} 14px -${p.paddingLeft}`;
  const st=stagione(G),str=document.createElement('span');str.className='str';OMB=0;str.innerHTML=STANZE[id]({st,fino:G,met:METEO,neve:METEO=='neve'});q.append(str);
  testa.replaceWith(s);s.append(q,l);im.classList.remove('scena');l.append(im);l.append(h);
- const via=()=>{clearTimeout(fermaT);q.classList.remove('sv-ferma');fermaT=setTimeout(()=>q.classList.add('sv-ferma'),20000)};   /* 13.97: prima 14 secondi, ora c'è anche l'icona */
+ const via=()=>{clearTimeout(fermaT);q.classList.remove('sv-ferma');fermaT=setTimeout(()=>q.classList.add('sv-ferma'),id=='sondaggi'?16000:14000)};
  if(ridis)q.classList.add('sv-ferma');else via();
- q.onclick=()=>{s.classList.remove('gia');str.innerHTML=str.innerHTML;orologi();via();const b=s.querySelector('.sv-ibox');if(b)b.click()};
+ s.via=via;q.onclick=()=>{if(s.classList.contains('sv-aspetta'))return;s.classList.remove('gia');str.innerHTML=str.innerHTML;orologi();via();const b=id=='sondaggi'&&s.querySelector('.sv-ibox');if(b)b.click()};
  if(!ridis)str.style.opacity=0;pronte(str).then(ok=>{if(ok){str.style.opacity='';return}if(!s.isConnected)return;const b=s.querySelector('.sv-ibox');if(b)b.replaceWith(im);testa.prepend(im);testa.querySelector('.tx').prepend(h);s.replaceWith(testa)});
  return im}
 document.addEventListener('click',e=>{TOCCO=null;const b=e.target.closest&&e.target.closest('button,a,[role=button]'),im=b&&b.querySelector('img.ill');if(im&&im.complete&&im.naturalWidth){const r=im.getBoundingClientRect();if(r.width)TOCCO={src:im.src,r,t:Date.now()}}},true);
+/* 13.96 (Rossana, 25/12: «metti tutte icone animate»): tutte le icone accanto al titolo si muovono, ma mai insieme alla stanza: prima l'icona, con la stanza in posa, poi la stanza.
+   Nei Sondaggi l'attesa è già dentro l'animazione dei voti (13.94) */
+function primaIcona(box,nome,id,apre,prima){const s=box.closest('.sv-stanza');if(!s||id=='sondaggi')return Promise.resolve(prima).then(()=>anima(box,nome));
+ if(s.classList.contains('sv-aspetta'))return;s.classList.add('sv-aspetta');let fatto=0;const via=()=>{if(fatto++)return;s.classList.remove('sv-aspetta');if(apre&&s.isConnected&&s.via)s.via()};
+ setTimeout(via,8000);return Promise.resolve(prima).then(()=>box.isConnected&&anima(box,nome)).then(via,via)}
 function titolo(vola_,id){let im=document.querySelector('#contenuto > .pagina-testa-ill > img.ill');if(!im)return;if(STANZE[id]||id=='calendario')im=stanza(im.parentNode,id,!vola_)||im;const nome=(im.getAttribute('src').match(/([\w-]+)\.webp/)||[])[1],t=TOCCO;TOCCO=null;let box=null;
- if(ANIMA[nome]&&!fermo){
-  const g=im.classList.contains('scena');box=document.createElement('button');box.type='button';box.className='sv-ibox'+(g?' scena':'');box.setAttribute('aria-label','Rivedi l’animazione');im.replaceWith(box);box.append(im);box.onclick=()=>anima(box,nome)}
- if(!vola_||fermo)return;const b=im.getBoundingClientRect();if(!b.width)return;
- if(!t||Date.now()-t.t>700||!im.animate){if(box)anima(box,nome);return}
- if(box)aspettaIcona(box,1500);
- im.style.visibility='hidden';const torna=()=>{im.style.visibility=''};setTimeout(torna,1100);vola(t.src,t.r,b,560).then(()=>{torna();if(box&&box.isConnected)anima(box,nome)})}
+ if(ANIMA[nome]&&!fermo&&im.getClientRects().length){                       /* 13.96: in Ricevimento e Divise l'icona non c'è, il disegno animato è già la stanza */
+  const g=im.classList.contains('scena');box=document.createElement('button');box.type='button';box.className='sv-ibox'+(g?' scena':'');box.setAttribute('aria-label','Rivedi l’animazione');im.replaceWith(box);box.append(im);box.onclick=()=>primaIcona(box,nome,id)}
+ if(vola_&&box&&box.closest('.sv-stanza')&&(!t||Date.now()-t.t>700))primaIcona(box,nome,id,1);   /* 13.94 (Rossana, 25/12): nei Sondaggi l'icona accanto al titolo si muove, poi volano i voti nella stanza (mai insieme) */
+ if(!vola_||fermo||!t||Date.now()-t.t>700||!im.animate)return;const b=im.getBoundingClientRect();if(!b.width)return;
+ im.style.visibility='hidden';const torna=()=>{im.style.visibility=''};setTimeout(torna,1100);const volo=vola(t.src,t.r,b,560).then(torna);if(box)primaIcona(box,nome,id,1,volo)}
 /* ===== la moneta: solo la prima volta che la famiglia riapre l'app dopo che il versamento è stato registrato ===== */
 const segno=s=>{let h=7;for(const c of String(s))h=h*31+c.charCodeAt(0)|0;return 'k'+(h>>>0).toString(36)};
 function monete(){if(P.VISTA.attiva||!P.STATO.miei)return;P.STATO.miei.then(async d=>{let m={};try{m=JSON.parse(leggiL('app4a_moneta')||'{}')||{}}catch(e){}let cade=0;const l=P.alunniCassa(d);if(!l.length)return;

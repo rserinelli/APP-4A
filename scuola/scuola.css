@@ -115,7 +115,7 @@
 .sv-scena,.sv-mese,.sv-quadro,.sv-posto{display:block;width:100%;position:relative;overflow:hidden;aspect-ratio:400/172;padding:0;border:0;border-radius:14px;background:linear-gradient(var(--c1,#96bad8),var(--c2,#ecf3fa));--n:0;--sx:300px;--sy:30px;--c1:#8cc9ee;--c2:#e4f4fb;font-family:Nunito,sans-serif;text-align:left}
 .sv-scena{cursor:pointer;-webkit-tap-highlight-color:transparent}.sv-scena:focus-visible,.sv-suono:focus-visible{outline:3px solid #1f5f99;outline-offset:-3px}
 .sv-q .str{position:absolute;inset:0}.sv-q canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.sv-q svg.sc{display:block;width:100%;height:100%}
-.sv-ferma *,.sv-attesa *{animation-play-state:paused!important}
+.sv-ferma *,.sv-aspetta .sv-q *{animation-play-state:paused!important}
 .sv-apri{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);color:#1c4587;padding:6px 12px;border-radius:999px;font-size:13px;line-height:1.2;font-weight:800}
 .sv-suono{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:none;color:#1c4587;display:grid;place-items:center;padding:0;cursor:pointer}.sv-suono::before{content:"";position:absolute;inset:5px;border-radius:50%;background:rgba(255,255,255,.92)}.sv-suono svg{position:relative}.sv-suono[aria-pressed=false]{color:#6b7686}
 @media(max-width:899px){.home-n4>.sv-casa,.home-n4>.sv-posto{width:auto}.home-n4>.sv-casa .sv-scena,.home-n4>.sv-posto{border-radius:0}}
@@ -279,7 +279,7 @@
 .vo-v2{animation-name:vo-x2}@keyframes vo-x2{0%,85.62%{transform:none;animation-timing-function:cubic-bezier(.45,.05,.55,.95)}96.25%,100%{transform:translateX(var(--dx))}}
 .vo-v2 .vo-y{animation-name:vo-y2}@keyframes vo-y2{0%,85.62%{transform:none;animation-timing-function:cubic-bezier(.3,0,.6,1)}90.38%{transform:translateY(-9px);animation-timing-function:cubic-bezier(.5,0,.8,.6)}96.25%{transform:translateY(calc(var(--dy) - 13px));animation-timing-function:linear}100.00%,100%{transform:translateY(calc(var(--dy) + 13px))}}
 .vo-v2 .vo-s{animation-name:vo-s2}@keyframes vo-s2{0%,71.88%{opacity:0;transform:scale(.2);animation-timing-function:cubic-bezier(.2,.9,.3,1.3)}75.63%{opacity:1;transform:scale(1)}85.62%{opacity:1;transform:scale(1)}96.25%{opacity:1;transform:scale(.62)}100.00%{opacity:1;transform:scale(.62)}100.25%,100%{opacity:0;transform:scale(.62)}}
-/* 13.97: come nella BETA 13.94 */
+.st-sondaggi .vo-x,.st-sondaggi .vo-y,.st-sondaggi .vo-s{animation-delay:6.4s}
 .sv-stanza.st-sondaggi .sv-ling img.ill,.sv-stanza.st-sondaggi .sv-ling .sv-ibox{width:46px;height:46px}.sv-stanza.st-sondaggi .sv-ling .sv-ibox img.ill{width:100%;height:100%}.sv-stanza.st-sondaggi .sv-ling .sv-ibox.gr{transform:translateX(2px) scale(1.15)}
 /* «Riduci movimento»: tutto fermo, con i voti sopra le teste */
 @media(prefers-reduced-motion:reduce){.vo-t,.vo-x,.vo-y,.vo-s{animation-play-state:running!important;animation:none!important}.vo-t0{transform:translate(0px,0px)}.vo-t1{transform:translate(-880px,0px)}.vo-t2{transform:translate(-440px,-510px)}}
@@ -385,3 +385,6 @@ body:has(.sp-velo) .velo-doc .sd-btn:not(.ritira){background:linear-gradient(180
 /* «luogo» ha la classe fermi, che blocca le camminate: qui i bambini camminano */
 .sv-q .arriva .fx{animation:sv-fx var(--t) steps(6) infinite;animation-delay:var(--d,0s)}.sv-q .arriva .fy{animation:sv-fy var(--t) steps(4) infinite;animation-delay:var(--d,0s)}
 .sv-q .piede{animation:sv-piede .8s ease-in-out infinite;animation-delay:var(--d,0s)}@keyframes sv-piede{0%,100%{transform:translateX(-.700px)}50%{transform:translateX(.700px)}}
+
+/* 13.96: l'icona che si muove nella linguetta non esce dal bordo */
+.sv-stanza .sv-ling .sv-ibox.gr{transform:translateX(2px) scale(1.3)}
