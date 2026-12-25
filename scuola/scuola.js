@@ -630,12 +630,16 @@ function scudoCielo(o){SC=o;const el=SCUDO,e=el.style,L=o.lu,notte=o.n>.55,ch=[v
 /* ===== le illustrazioni: volo fino al titolo e mossa ===== */
 const FOGLI_DI={teatro:['teatro'],divise:['divise'],colloqui:['colloqui'],sondaggi:['']};
 const foglioOk=im=>im.complete?Promise.resolve():new Promise(ok=>{im.addEventListener('load',ok,{once:true});im.addEventListener('error',ok,{once:true})});
-async function anima(box,nome){const im=box.querySelector('img'),A=ANIMA[nome];if(!A||fermo||box.dataset.va)return;box.dataset.va=1;
+/* 13.97 (Rossana, 25/12): tornano le icone animate accanto ai titoli, ma mai insieme alla stanza: prima si muove l'icona, la stanza aspetta e parte dopo */
+let attesaT=0;const aspettaIcona=(box,ms)=>{const s=box.closest('.sv-stanza'),q=s&&s.querySelector('.sv-q');clearTimeout(attesaT);if(q){q.classList.add('sv-attesa');attesaT=setTimeout(()=>q.classList.remove('sv-attesa'),ms)}};
+const siVede=box=>box.getBoundingClientRect().width>0;
+async function anima(box,nome){if(box.dataset.va||!siVede(box))return;const A=ANIMA[nome];if(!A||fermo)return;aspettaIcona(box,A[0]+5000);try{await muovi(box,nome)}finally{aspettaIcona(box,0)}}
+async function muovi(box,nome){const im=box.querySelector('img'),A=ANIMA[nome];box.dataset.va=1;
  const F=(FOGLI_DI[nome]||[]).map(n=>n?caricaFoglio(n):caricaVoti());await Promise.race([Promise.all(F.map(foglioOk)),aspetta(3500)]);
  if(!box.isConnected||F.some(f=>!f.naturalWidth)||scrollY>160){delete box.dataset.va;return}
  const cv=document.createElement('canvas'),R=3,B=125;cv.width=cv.height=(240+B*2)*R/1.5;const c=cv.getContext('2d'),z=cv.width/(240+B*2);cv.style.cssText=`position:absolute;pointer-events:none;left:${-B/2.4}%;top:${-B/2.4}%;width:${(240+B*2)/2.4}%;height:${(240+B*2)/2.4}%`;box.append(cv);
  box.classList.add('gr');box.classList.toggle('alto',nome=='libri');const t0=performance.now()+180;if(nome=='orario')for(let i=0;i<9;i++)setTimeout(()=>box.isConnected&&SUONI.ding(),180+(i+.5)/9*2600);
- im.style.opacity=0;(function giro_(n){if(!box.isConnected)return;const t=cl((n-t0)/A[0]);c.setTransform(z,0,0,z,B*z,B*z);c.clearRect(-B,-B,240+B*2,240+B*2);c.save();try{A[1](c,im,t)}catch(e){}c.restore();if(t<1)requestAnimationFrame(giro_);else{im.style.opacity='';cv.remove();delete box.dataset.va;box.classList.remove('gr')}})(performance.now())}
+ im.style.opacity=0;await new Promise(ok=>{(function giro_(n){if(!box.isConnected)return ok();const t=cl((n-t0)/A[0]);c.setTransform(z,0,0,z,B*z,B*z);c.clearRect(-B,-B,240+B*2,240+B*2);c.save();try{A[1](c,im,t)}catch(e){}c.restore();if(t<1)requestAnimationFrame(giro_);else{im.style.opacity='';cv.remove();delete box.dataset.va;box.classList.remove('gr');ok()}})(performance.now())})}
 let TOCCO=null;
 /* ===== 13.75 LE STANZE DELLA SCUOLA (Rossana, 24/12): la sezione si apre dentro la sua stanza. Il titolo sta sulla linguetta; l'icona ci vola dentro.
    I personaggi si muovono per un po' e poi stanno fermi; un tocco li fa ripartire. Per una stanza nuova: una riga in STANZE. ===== */
@@ -656,7 +660,7 @@ const STANZE={
  firme:camera('firme',[[1228,321,1396,344,1396,-102,1228,-60],[1396,344,1632,376,1632,-160,1396,-102]],[["vuoto",159.89,39.57,110.96,79.59],["tocca",159.89,39.57,134.22,104.06],["compila",159.89,58.66,110.96,60.5],["pronto",159.89,76.68,110.96,42.49],["ritocca",159.89,76.68,134.22,66.96]],'',`<g class="sigillo" style="--dx:97.7px;--dy:39.4px"><g transform="translate(178.21 95.10) scale(.3)"><circle r="42" fill="#7fd0ff" opacity=".45"/><path d="M0-34Q15-24 29-24Q31 16 0 34Q-31 16-29-24Q-15-24 0-34z" fill="#3f8fd0" stroke="#4a2c1a" stroke-width="2.600"/><path d="M-13 0l9 10L14-11" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></g>`),
  /* sala dell'assemblea: i genitori votano per alzata di mano */
 /* 13.81 (Rossana, 24/12): UNA SOLA ANIMAZIONE. I tre genitori dell'icona siedono in classe (corpi e sedie nel fondo, si muovono solo le teste): uno alla volta fanno sì o no con la testa,
-    il voto compare sopra di loro e finisce nell'urna. Un giro solo di 8 secondi, poi tutto fermo; un tocco lo ripete. L'icona accanto al titolo non serve più */
+    il voto compare sopra di loro e finisce nell'urna. Un giro solo di 8 secondi, poi tutto fermo; un tocco lo ripete. L'icona accanto al titolo è tornata nella 13.97: si muove prima lei */
  sondaggi:camera('voto',[[1345, 248, 1459, 268, 1459, -268, 1345, -268], [1476, 270, 1496, 272, 1496, -268, 1476, -268]],[],'',(()=>{const P=[[165.04, 66.97, 46.62, 54.35], [229.86, 67.75, 47.88, 55.82], [290.7, 64.37, 45.49, 53.03]],T=[[189.3, 49.25], [252.67, 46.03], [313.37, 49.25]],U=[77.27, 82.06],N=['si','no','si'],
   gente=P.map((p,i)=>`<svg x="${p[0]}" y="${p[1]}" width="${p[2]}" height="${p[3]}" viewBox="0 0 220 255" preserveAspectRatio="none" overflow="hidden"><image class="vo-t vo-t${i}" href="scuola/img/voti-teste.webp" width="1320" height="765"/></svg>`).join(''),
   voti=T.map((t,i)=>`<g class="vo-x vo-v${i}" style="--dx:${(U[0]-t[0]).toFixed(2)}px"><g class="vo-y" style="--dy:${(U[1]-t[1]).toFixed(2)}px"><g transform="translate(${t})"><g class="vo-s"><svg x="-17" y="-17" width="34" height="34" viewBox="${N[i]=='si'?'2 2 111 107':'127 2 113 107'}" preserveAspectRatio="none"><image href="img/sezioni/sondaggi.webp" width="240" height="240"/></svg></g></g></g></g>`).join('');
@@ -684,16 +688,18 @@ function stanza(testa,id,ridis){if(id=='calendario')return stanzaCal(testa,ridis
  if(innerWidth<900)s.style.margin=`-${p.paddingTop} -${p.paddingRight} 14px -${p.paddingLeft}`;
  const st=stagione(G),str=document.createElement('span');str.className='str';OMB=0;str.innerHTML=STANZE[id]({st,fino:G,met:METEO,neve:METEO=='neve'});q.append(str);
  testa.replaceWith(s);s.append(q,l);im.classList.remove('scena');l.append(im);l.append(h);
- const via=()=>{clearTimeout(fermaT);q.classList.remove('sv-ferma');fermaT=setTimeout(()=>q.classList.add('sv-ferma'),14000)};
+ const via=()=>{clearTimeout(fermaT);q.classList.remove('sv-ferma');fermaT=setTimeout(()=>q.classList.add('sv-ferma'),20000)};   /* 13.97: prima 14 secondi, ora c'è anche l'icona */
  if(ridis)q.classList.add('sv-ferma');else via();
  q.onclick=()=>{s.classList.remove('gia');str.innerHTML=str.innerHTML;orologi();via();const b=s.querySelector('.sv-ibox');if(b)b.click()};
  if(!ridis)str.style.opacity=0;pronte(str).then(ok=>{if(ok){str.style.opacity='';return}if(!s.isConnected)return;const b=s.querySelector('.sv-ibox');if(b)b.replaceWith(im);testa.prepend(im);testa.querySelector('.tx').prepend(h);s.replaceWith(testa)});
  return im}
 document.addEventListener('click',e=>{TOCCO=null;const b=e.target.closest&&e.target.closest('button,a,[role=button]'),im=b&&b.querySelector('img.ill');if(im&&im.complete&&im.naturalWidth){const r=im.getBoundingClientRect();if(r.width)TOCCO={src:im.src,r,t:Date.now()}}},true);
 function titolo(vola_,id){let im=document.querySelector('#contenuto > .pagina-testa-ill > img.ill');if(!im)return;if(STANZE[id]||id=='calendario')im=stanza(im.parentNode,id,!vola_)||im;const nome=(im.getAttribute('src').match(/([\w-]+)\.webp/)||[])[1],t=TOCCO;TOCCO=null;let box=null;
- if(ANIMA[nome]&&!fermo&&!im.closest('.sv-stanza')){                       /* 13.84: nella stanza si muove solo la stanza («l'occhio si perde», Rossana, 24/12, 17:15) */
+ if(ANIMA[nome]&&!fermo){
   const g=im.classList.contains('scena');box=document.createElement('button');box.type='button';box.className='sv-ibox'+(g?' scena':'');box.setAttribute('aria-label','Rivedi l’animazione');im.replaceWith(box);box.append(im);box.onclick=()=>anima(box,nome)}
- if(!vola_||fermo||!t||Date.now()-t.t>700||!im.animate)return;const b=im.getBoundingClientRect();if(!b.width)return;
+ if(!vola_||fermo)return;const b=im.getBoundingClientRect();if(!b.width)return;
+ if(!t||Date.now()-t.t>700||!im.animate){if(box)anima(box,nome);return}
+ if(box)aspettaIcona(box,1500);
  im.style.visibility='hidden';const torna=()=>{im.style.visibility=''};setTimeout(torna,1100);vola(t.src,t.r,b,560).then(()=>{torna();if(box&&box.isConnected)anima(box,nome)})}
 /* ===== la moneta: solo la prima volta che la famiglia riapre l'app dopo che il versamento è stato registrato ===== */
 const segno=s=>{let h=7;for(const c of String(s))h=h*31+c.charCodeAt(0)|0;return 'k'+(h>>>0).toString(36)};

@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- pagina 13.97 · 25 dicembre 2026 (Rossana): tornano le icone animate accanto ai titoli delle sezioni, Sondaggi compresi; prima si muove l'icona, poi la stanza. Lavoro in scuola/. Dalla 13.92, script invariato (13.48). 13.93–13.96 sono della BETA. -->
 <!-- pagina 13.92 · 25 dicembre 2026 (Rossana): in Prossimi 7 giorni una fascia sola per la chiusura e le sue feste, che cambia con il giorno. Dalla 13.90, come la BETA 13.91. Script invariato (13.48). -->
 <!-- pagina 13.90 · 25 dicembre 2026 (Rossana): LA SCUOLA VIVA. Dalla BETA 13.89 (commit bac8af0), che parte dalla 13.54: scena della scuola in Home, ricordi, stanze delle sezioni, banner del Calendario, sondaggi a una schermata, «Vale come avviso», spese a ciambella, ritocchi grafici. Cartella scuola/. Script invariato (13.48). -->
 <!-- pagina 13.39 · 21 dicembre 2026 (Rossana): PRESEPE VILLE ANCHE IN VISUALIZZA COME. La scheda in Home si vede anche guardando l'app come un altro profilo (preside, docente, ospite…); lì toccandola si gioca solo uscendo da Visualizza come (non si salverebbe nulla). Solo pagina e sw.js. Dalla 13.38. -->
@@ -4097,7 +4098,7 @@ body .sd-tabs button.on{border:2px solid #c99212;background:linear-gradient(180d
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '13.92', SCRIPT_NECESSARIO = '13.48';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
+  var VERSIONE_PAGINA = '13.97', SCRIPT_NECESSARIO = '13.48';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
