@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- pagina 14.16 · 26 dicembre 2026 (Rossana, 21:40): CAMPO SCUOLA, tappe invertite: 14/4 Metaponto, 15/4 Matera, 16/4 Policoro; i fogli del calendario si arricciano; fruscio della carta su calendario, libri e pagine sfogliate; pioggia e tuono appena un sottofondo (scuola/, libri/studio.js). Script invariato. -->
 <!-- pagina 14.14 · 26 dicembre 2026 (Rossana, 19:53): RICEVIMENTO, zoom fino alla cattedra; parla anche il papà, che ora ha il viso intero (scuola/, come la BETA 14.03; immagini corrette con un nome nuovo, così i telefoni non tengono le vecchie). Script invariato (14.13). -->
 <!-- pagina 14.13 · 26 dicembre 2026 (Rossana, 13:32): STUDIARE SUL LIBRO nell'app della classe, su tutti i libri in Drive (Religione no): evidenziare, disegnare, scrivere, stampare con o senza annotazioni, viste solo dalla famiglia; il «?» con le schermate in Calendario e Libri. Dalla BETA 14.01–14.11, senza lo zoom del Ricevimento (14.03). Va con lo script 14.13. -->
 <!-- pagina 14.12 · 26 dicembre 2026 (Rossana, 13:25): chiudendosi, le schermate del calendario si accartocciano nel numero di «Da fare» (scuola/novita.js, lo stesso file della BETA 14.11). Chi le ha già viste non le rivede. Script invariato (13.99). 14.09–14.11 sono della BETA. -->
@@ -4216,7 +4217,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '14.14', SCRIPT_NECESSARIO = '14.13';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
+  var VERSIONE_PAGINA = '14.16', SCRIPT_NECESSARIO = '14.13';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -14080,7 +14081,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       var i = indice();
       [l.pagine[i + 1], l.pagine[i - 1], l.pagine[i + 2], l.pagine[i + 3]].forEach(function (p) { if (p !== undefined) immaginePagina(l.id, p, W).catch(function () {}); });
     }
-    function sposta(d) { var i = indice() + d; if (i >= 0 && i < l.pagine.length) vai(l.pagine[i]); }
+    function sposta(d) { var i = indice() + d; if (i >= 0 && i < l.pagine.length) { if (window.SCUOLA && window.SCUOLA.foglio) window.SCUOLA.foglio(); vai(l.pagine[i]); } }   // 14.16: il fruscio del foglio
     function cambiaZoom() {
       zoom = !zoom; scena.classList.toggle('zoom', zoom); bZoom.textContent = zoom ? '－' : '＋'; bZoom.setAttribute('aria-label', zoom ? 'Rimpicciolisci' : 'Ingrandisci');
       // v10.17: con lo zoom arriva in sottofondo la pagina originale, più nitida; resta finché si cambia pagina
