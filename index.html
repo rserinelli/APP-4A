@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- pagina 14.13 · 26 dicembre 2026 (Rossana, 13:32): STUDIARE SUL LIBRO nell'app della classe, su tutti i libri in Drive (Religione no): evidenziare, disegnare, scrivere, stampare con o senza annotazioni, viste solo dalla famiglia; il «?» con le schermate in Calendario e Libri. Dalla BETA 14.01–14.11, senza lo zoom del Ricevimento (14.03). Va con lo script 14.13. -->
 <!-- pagina 14.12 · 26 dicembre 2026 (Rossana, 13:25): chiudendosi, le schermate del calendario si accartocciano nel numero di «Da fare» (scuola/novita.js, lo stesso file della BETA 14.11). Chi le ha già viste non le rivede. Script invariato (13.99). 14.09–14.11 sono della BETA. -->
 <!-- pagina 14.08 · 26 dicembre 2026 (Rossana, 12:23): nelle schermate del calendario titolo e spiegazione stanno sopra l'animazione (scuola/novita.js). Chi le ha già viste (14.00) non le rivede. Dalla 14.00, script invariato (13.99). 14.01–14.07 sono della BETA. -->
 <!-- pagina 14.00 · 25 dicembre 2026 (Rossana): 5 schermate che presentano il calendario nuovo, solo la prima volta (scuola/novita.js); con «Non aderiamo» anche l'appuntamento dell'iniziativa va in grigio; nelle gite la scena segue partenza, arrivo, ripartenza e rientro (scuola/scuola.js). Script invariato (13.99). -->
@@ -2134,6 +2135,11 @@
   .lb-testa { display: flex; align-items: center; gap: 8px; padding: calc(8px + env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) 8px max(12px, env(safe-area-inset-left, 0px)); }
   .lb-testa .tit { flex: 1; min-width: 0; font-weight: 800; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .lb-btn { border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: #fff; border-radius: 10px; height: 40px; min-width: 40px; padding: 0 12px; font-weight: 800; font-size: 16px; }
+  .lb-segni button.si { border: 1.5px solid #c99212; background: linear-gradient(180deg, #fff6c8 0%, #f9dc6e 22%, #eebc2c 52%, #d99f12 78%, #f2cb52 100%); color: #5c3a00; box-shadow: inset 0 1px 0 rgba(255,255,255,.7); }
+  .lb-segni { display: flex; gap: 8px; margin: 4px 0 12px; }
+  .lb-segni button { flex: 1 1 0; min-width: 0; padding: 8px 2px; border-radius: 16px; font-weight: 800; font-size: 14px; line-height: 1.2; display: grid; justify-items: center; gap: 5px; }
+  .lb-segni svg { height: 58px; display: block; }
+  .lb-segni button:not(.si) { border: 1.5px solid #ecdcb4; background: #fffaf0; color: #5c3a00; }
   .lb-scena { position: relative; overflow: auto; -webkit-overflow-scrolling: touch; display: grid; place-items: center; padding: 8px; min-height: 0; }
   .lb-scena img { display: block; width: auto; max-width: min(100%, 760px); max-height: 100%; border-radius: 3px; box-shadow: 0 6px 24px rgba(0,0,0,.45); background: #fff; }
   .lb-scena.zoom { place-items: start; }
@@ -3715,6 +3721,12 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
 .ev-scad i { width: 24px; height: 24px; border: 2.5px solid var(--brand); border-radius: 50%; display: grid; place-items: center; color: var(--brand); }
 @media (prefers-reduced-motion: reduce) { .sc-ck *, .sc-via * { transition: none !important; animation: none !important; } }
 @media (max-width: 600px) { .cal-unico .cal-et.ist-fam { background: var(--c); } }
+/* 14.06: il «?» delle schermate di spiegazione, dentro il titolo: disegno di 22 px, dito 44 */
+.aiuto-q { display: inline-grid; place-items: center; width: 44px; height: 44px; margin: -11px -6px -11px -5px; padding: 0; border: 0; background: none; vertical-align: middle; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.aiuto-q i { display: grid; place-items: center; width: 22px; height: 22px; border: 1.5px solid currentColor; border-radius: 50%; font: 800 13px/1 Nunito, system-ui, sans-serif; color: var(--brand); background: rgba(255,255,255,.75); }
+.aiuto-q:active i { background: #d9f1fe; }
+.aiuto-q:focus-visible { outline: 0; }
+.aiuto-q:focus-visible i { outline: 3px solid var(--brand); outline-offset: 2px; }
 /* 14.00: «non aderiamo», l'appuntamento resta ma in grigio */
 .ag-ev.non-ad, .prox-banda.non-ad { background: #f6f8fa !important; border-left-color: #b8c2cc !important; }
 .ag-ev.non-ad .ag-tx strong, .ag-ev.non-ad .ag-tx strong b, .ag-ev.non-ad .ag-orac, .prox-banda.non-ad .pb-tx, .prox-banda.non-ad .pb-tx b, .prox-riga.non-ad .cosa, .prox-riga.non-ad .quando { color: #6b7988 !important; font-weight: 600; }
@@ -3930,7 +3942,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
   // Quelle che scrivono (salva, vota, firma, carica, prenota…) NON si riprovano: se la rete cade a metà potrebbero essere già arrivate.
   // Si riprova anche quando lo script stesso risponde «SERVER» (es. un foglio che per un attimo non risponde): per chi legge non fa danni.
   var SOLO_LETTURA = { avvio: 1, documenti: 1, sondaggi: 1, visti: 1, cassa: 1, cassaAlunno: 1, moduli: 1, contabilita: 1, classe: 1, alunni: 1,
-    gestione: 1, profilo: 1, alberoClassifica: 1, presepeLeggi: 1, presepeStatistiche: 1, libri: 1, libroPagina: 1, libroLink: 1, libroCerca: 1, file: 1, inArrivo: 1, vistaElenco: 1, sondaggioFoto: 1 };
+    gestione: 1, profilo: 1, alberoClassifica: 1, presepeLeggi: 1, presepeStatistiche: 1, libri: 1, libroPagina: 1, libroLink: 1, libroCerca: 1, libroSegni: 1, libroSegniSalva: 1, file: 1, inArrivo: 1, vistaElenco: 1, sondaggioFoto: 1 };
   var ATTESE_RIPROVA = [800, 2500];                                    // millisecondi prima del 2° e del 3° tentativo (+ fino a 0,4 s a caso)
   function inviaAlloScript(corpo, tentativo) {
     var ancora = !!SOLO_LETTURA[corpo.azione] && tentativo < ATTESE_RIPROVA.length;
@@ -4096,6 +4108,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     // v11.12: chi esce non riceve più le notifiche su questo telefono
     if (leggi(K_NOTIF)) { chiama('notificheSpegni', { fcm: leggi(K_NOTIF) }).catch(function () {}); scrivi(K_NOTIF, ''); scrivi(K_NOTIF_Q, ''); }
     presepeDimentica();                                                // v13.46
+    studioDimentica();                                                 // 14.01
     scrivi(CHIAVE_TOKEN, '');
     togliAvvio();                                                      // v12.21: chi esce non lascia la copia della Home
     if (typeof spegniVista === 'function') spegniVista(true);
@@ -4202,7 +4215,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '14.12', SCRIPT_NECESSARIO = '13.99';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
+  var VERSIONE_PAGINA = '14.13', SCRIPT_NECESSARIO = '14.13';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -4474,7 +4487,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
   $('btnAggiorna').addEventListener('click', function () { chiudiMenu(); aggiornaTutto(); });
   // v11.7: un foglio aperto o un campo in cui si sta scrivendo: la pagina si ridisegna dopo, per non perdere niente
   function occupatoLoSchermo() {
-    if (document.querySelector('.velo-doc, .menu-file, .lb-lettore, .fs, .sd-prev, .pv-tutto, .sp-velo, .sv-poster')) return true;   // v12.0: anche l'anteprima del sondaggio   // v11.13: anche con la sorpresa del compleanno aperta
+    if (document.querySelector('.velo-doc, .menu-file, .lb-lettore, .st-studio, .fs, .sd-prev, .pv-tutto, .sp-velo, .sv-poster')) return true;   // v12.0: anche l'anteprima del sondaggio   // v11.13: anche con la sorpresa del compleanno aperta
     var a = document.activeElement;
     return !!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && $('contenuto').contains(a));
   }
@@ -4541,19 +4554,25 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     STATO.documenti.then(function (dati) {
       if (!dati || !elencoEventi(dati) || !spunte(dati) || vedeComeDocente() || STATO.sessione.ospite || colloquioVicino(dati) || !si()) return;
       if (!STATO.dati.pagine.some(function (p) { return p.id === 'calendario'; })) return;
-      var n = document.createElement('script');
-      n.src = 'scuola/novita.js?v=' + VERSIONE_PAGINA; n.async = true;
-      n.onload = function () {
-        if (!window.NOVITA || !si()) return;
-        var radice = document.documentElement, prima = radice.style.overflow, chiudi;
-        var libera = function () { radice.style.overflow = prima; window.removeEventListener('hashchange', via); };
-        var via = function () { libera(); chiudi(); };                 // arriva un link (per esempio la notifica di un colloquio): si toglie subito
-        radice.style.overflow = 'hidden';
-        window.addEventListener('hashchange', via);
-        chiudi = window.NOVITA(document.body, function () { libera(); scrivi(K, N); }, function () { STATO.calVista = 'prossimi'; vaiA('calendario'); }, 'calendario', false, function (chiude) { if (chiude) scrivi(K, N); return puntoSchermate(chiude); });   // «viste» si scrive appena si chiudono, non a volo finito
-      };
-      document.head.appendChild(n);
+      apriSchermate('calendario', si, function () { scrivi(K, N); }, function () { STATO.calVista = 'prossimi'; vaiA('calendario'); });
     }).catch(function () {});
+  }
+  /** v14.06: apre le schermate di «quale» (calendario o libri). «si» si controlla di nuovo dopo aver caricato il file; «aiuto» = aperte dal «?». */
+  function apriSchermate(quale, si, fine, apri, aiuto) {
+    var mostra = function () {
+      if (!window.NOVITA || (si && !si()) || document.querySelector('.nv')) return;
+      var radice = document.documentElement, prima = radice.style.overflow, chiudi;
+      var libera = function () { radice.style.overflow = prima; window.removeEventListener('hashchange', via); };
+      var via = function () { libera(); chiudi(); };                   // arriva un link (per esempio la notifica di un colloquio): si toglie subito
+      radice.style.overflow = 'hidden';
+      window.addEventListener('hashchange', via);
+      chiudi = window.NOVITA(document.body, function () { libera(); if (fine) fine(); }, apri, quale, aiuto, function (chiude) { if (chiude && fine && !aiuto) fine(); return puntoSchermate(chiude); });   // 14.10: escono dal «?» e ci rientrano; «viste» si scrive appena si chiudono
+    };
+    if (window.NOVITA) { mostra(); return; }
+    var n = document.createElement('script');
+    n.src = 'scuola/novita.js?v=' + VERSIONE_PAGINA; n.async = true; n.onload = mostra;
+    n.onerror = function () { n.remove(); if (aiuto) toast('Manca la rete: riprova tra poco'); };
+    document.head.appendChild(n);
   }
   /** v14.11 (Rossana, 26/12, 12:49): da dove escono e dove rientrano le schermate. In Home, al primo accesso, si aprono sfumando e si accartocciano nel numero
    *  di «Da fare»; se non c'è, nell'icona di «Prossimi 7 giorni»; se non si vede nessuno dei due (o c'è sopra la striscia PROVA) si sfumano. */
@@ -4564,6 +4583,29 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     return ['.hf-fare .hf-n', '.testa-porta[data-porta="calendario"] img'].map(function (q) { return document.querySelector(q); }).filter(function (e) {
       var q = e && e.getBoundingClientRect(); return q && q.width && q.top >= 0 && q.bottom <= fondo;
     })[0] || null;
+  }
+  /** v14.06 (Rossana, 26/12, 11:46): il «?» piccolo accanto al titolo, solo a chi ha quella funzione. La prima volta in Libri le schermate si aprono da sole. */
+  function aiutoTitolo(id, titolo, ridisegno) {
+    if (!titolo || (id !== 'calendario' && id !== 'libri')) return;
+    var metti = function () {
+      var b = el('button', { type: 'button', classe: 'aiuto-q', 'aria-label': 'Come funziona: ' + (id === 'libri' ? 'Libri' : 'Calendario'), onclick: function (e) { e.stopPropagation(); apriSchermate(id, null, function () { if (b.isConnected) b.focus({ preventScroll: true }); }, null, true); } }, [el('i', { testo: '?' })]);
+      titolo.appendChild(b);
+    };
+    if (id === 'libri') {
+      if (!puoStudiare()) return;
+      metti();
+      var K = 'app4a_novita_libri';
+      if (ridisegno || STATO.libroDaAprire || location.hash || leggi(K)) return;
+      try { localStorage.setItem(K, 'prova'); if (localStorage.getItem(K) !== 'prova') return; localStorage.removeItem(K); } catch (e) { return; }
+      setTimeout(function () {
+        STATO.documenti.then(function (dati) {
+          if (dati && colloquioVicino(dati)) return;
+          apriSchermate('libri', function () { return STATO.pagina === 'libri' && !location.hash && !document.hidden && !document.querySelector('.velo-doc, .fs, .st-studio, .lb-lettore, .inv-g'); }, function () { scrivi(K, '1'); });
+        }).catch(function () {});
+      }, 700);
+      return;
+    }
+    STATO.documenti.then(function (dati) { if (dati && spunte(dati) && !vedeComeDocente() && !STATO.sessione.ospite) metti(); }).catch(function () {});
   }
   /** Un colloquio online confermato, da un'ora prima fino a mezz'ora dopo la fine. */
   function colloquioVicino(dati) {
@@ -4715,6 +4757,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       if (p.descrizione) main.appendChild(el('p', { classe: 'pagina-desc', testo: p.descrizione }));
       else main.appendChild(el('div', { style: 'height:16px' }));
     }
+    aiutoTitolo(id, main.querySelector('.pagina-titolo'), ridisegno);   // v14.06
     if (id === 'sondaggi' && !ridisegno && !STATO.sdTieni) { STATO.sdAperto = null; STATO.sdEdit = null; STATO.sdFatto = null; STATO.sdComeFamiglia = false; STATO.sdCambia = null; STATO.sdPer = null; STATO.sdLampi = {}; }   // v12.0; v12.13: sdCambia; v13.16: sdPer
     if (id === 'sondaggi') { STATO.sdTieni = false; if ((STATO.sdAperto && SCU.no) || STATO.sdEdit) main.innerHTML = ''; }   // 13.61 (aggancio 3); 13.83: anche per Rossana l'elenco resta sotto la finestra
     if (id === 'comunicazioni' && !ridisegno) STATO.docPill = 'comunicazioni';   // v11.28 (n. 75): si entra sempre su COMUNICAZIONI
@@ -13793,6 +13836,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     var SITI = b.siti || {};
     var box = el('div', { classe: 'lb-blocco' });
     box.appendChild(attesa('Carico i libri…'));
+    if (puoStudiare()) studioCarica().catch(function () {});       // 14.02: pronto prima di aprire il libro
     (STATO.libri || caricaLibri()).then(function (elenco) {
       box.innerHTML = '';
       if (!elenco) {
@@ -13934,6 +13978,34 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     return true;
   }
 
+  // ---------- 14.01: STUDIARE SUL LIBRO (cartella libri/): qui solo il ponte. 14.02: è LA vista del libro (una sola, non un secondo schermo); chi non può scrivere (maestre, ospiti, Visualizza come) ha il lettore di sempre.
+  var STUDIO = null, CHIAVE_STUDIO = (IN_PROVA ? 'beta_' : '') + 'app4a_segni_bimbi';
+  function puoStudiare() { var s = STATO.sessione; return !!(s && !s.ospite && !VISTA.attiva && (s.alunni || []).some(function (a) { return a && !senzaAlunno(a); })); }
+  function studioCarica() {
+    if (STUDIO) return STUDIO;
+    var file = function (css, url) { return new Promise(function (ok, no) { var n = document.createElement(css ? 'link' : 'script'); if (css) { n.rel = 'stylesheet'; n.href = url; } else n.src = url; n.onload = ok; n.onerror = function () { n.remove(); no(new Error('Non si apre: controlla internet e riprova.')); }; document.head.appendChild(n); }); };
+    file(true, 'https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap').catch(function () {});
+    STUDIO = Promise.all([file(true, 'libri/studio.css?v=' + VERSIONE_PAGINA), file(false, 'libri/spazio.js?v=' + VERSIONE_PAGINA), file(false, 'libri/studio.js?v=' + VERSIONE_PAGINA)]).then(function () {
+      return window.LIBRO_STUDIO({ el: el, chiama: chiama, toast: toast, etPag: etPag, chiediPagina: chiediPagina, condividi: condividi, ricorda: ricordaLibro, prova: IN_PROVA,
+        stampa: function (l, n) { LB.stampa = [{ libro: l.id, n: n }]; pannelloStampa(l, function () { LB.stampa = []; }); },
+        utente: function () { return STATO.sessione ? STATO.sessione.email : ''; },
+        leggibile: function (libro, n) {                                  // la pagina in un disegno di cui si possono leggere i pixel (stessa strada della stampa)
+          return paginaStampa(libro, n).then(function (j) { return new Promise(function (ok, no) {
+            var u = URL.createObjectURL(new Blob([j.dati], { type: 'image/jpeg' })), im = new Image();
+            im.onload = function () { var c = document.createElement('canvas'); c.width = 1400; c.height = Math.round(1400 * im.naturalHeight / im.naturalWidth); c.getContext('2d', { willReadFrequently: true }).drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(c); };
+            im.onerror = function () { URL.revokeObjectURL(u); no(new Error('Pagina non letta')); }; im.src = u;
+          }); });
+        },
+        immagine: function (libro, n, w) { w = w || larghezzaAnteprima(); return immaginePagina(libro, n, w).then(function (x) { return { url: x.url, w: w }; }); } });
+    });
+    STUDIO.catch(function () { STUDIO = null; });
+    return STUDIO;
+  }
+  function studioDimentica() {
+    var c = null; try { c = localStorage.getItem(CHIAVE_STUDIO); } catch (e) {}
+    if (c || STUDIO) studioCarica().then(function (s) { return s.dimentica(); }).catch(function () {});
+  }
+
   // ---------- Lettore a tutto schermo ----------
   function apriLettore(id, n, daHome) {
     (STATO.libri || caricaLibri()).then(function (elenco) {
@@ -13948,7 +14020,9 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       }
       LB.scelto = l.id;
       linkLibro(l.id);                                               // v10.18: i link di tutte le pagine, in una volta
-      mostraLettore(l, paginaVicina(l, n || l.pagine[0]));
+      var pag = paginaVicina(l, n || l.pagine[0]);
+      if (!puoStudiare()) { mostraLettore(l, pag); return; }
+      studioCarica().then(function (s) { document.body.style.overflow = 'hidden'; s.apri(l, pag, function () { document.body.style.overflow = ''; }); }, function () { mostraLettore(l, pag); });   // 14.02; se non si carica, il lettore di sempre
     });
   }
   function mostraLettore(l, n) {
@@ -14180,11 +14254,18 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     scrivi(righe.join('\n') + '\ntrailer\n<< /Size ' + n + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n');
     return new Blob(parti, { type: 'application/pdf' });
   }
+  /* il foglietto disegnato: annotato (evidenziatore, crocetta, scritte a mano) oppure pulito */
+  function foglietto(annotato) {
+    var riga = function (y, w) { return '<path d="M12 ' + y + 'h' + w + '" stroke="#9fb0c3" stroke-width="3" stroke-linecap="round"/>'; };
+    return '<svg viewBox="0 0 64 74" aria-hidden="true"><path d="M5 3h42l12 12v56H5z" fill="#fff" stroke="#1c4587" stroke-width="2.5" stroke-linejoin="round"/><path d="M47 3v12h12" fill="#d9f1fe" stroke="#1c4587" stroke-width="2.5" stroke-linejoin="round"/>' +
+      (annotato ? '<path d="M12 24h36" stroke="#ffe135" stroke-width="10" stroke-linecap="round"/>' : '') + riga(24, 36) + riga(35, 40) + riga(46, 24) +
+      (annotato ? '<path d="M12 60c4-9 7-9 7-2s4 6 6-1 5-5 5 0 4 5 7-1 5-4 6 0 4 3 7-1" fill="none" stroke="#1a4fc4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M41 45l4 4 8-10" fill="none" stroke="#d02a2a" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>' : riga(57, 34)) + '</svg>';
+  }
   function pannelloStampa(libroAperto, dopoCambio) {
     var velo = el('div', { classe: 'velo-doc lb-sopra' });
     var pannello = el('div', { classe: 'pannello ev-foglio', role: 'dialog', 'aria-label': 'Stampa le pagine' });
     velo.appendChild(pannello);
-    var urlPdf = null;
+    var urlPdf = null, segniLibro = {}, conSegni = true;                 // 14.01: { 'mat|42': [segni] }
     var chiudi = function () { if (urlPdf) URL.revokeObjectURL(urlPdf); velo.remove(); if (dopoCambio) dopoCambio(); };
     velo.addEventListener('click', function (e) { if (e.target === velo) chiudi(); });
     document.body.appendChild(velo);
@@ -14223,6 +14304,17 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
         var prepara = el('button', { type: 'button', classe: 'lb-grosso oro', testo: 'Prepara il PDF da stampare' + (LB.stampa.length ? ' (' + LB.stampa.length + (LB.stampa.length === 1 ? ' foglio)' : ' fogli)') : '') });
         prepara.disabled = !LB.stampa.length;
         var esito = el('div');
+        var scelta = el('div', { classe: 'lb-segni nascosto', role: 'group', 'aria-label': 'Come stampare le pagine' });              // 14.01: solo se su quelle pagine ci sono segni
+        var disegnaScelta = function () {
+          scelta.innerHTML = ''; scelta.classList.toggle('nascosto', !LB.stampa.some(function (s) { return segniLibro[s.libro + '|' + s.n]; }));
+          [['Con annotazioni', true], ['Pagina pulita', false]].forEach(function (v) { var b = el('button', { type: 'button', classe: conSegni === v[1] ? 'si' : '', 'aria-pressed': String(conSegni === v[1]), onclick: function () { conSegni = v[1]; esito.innerHTML = ''; disegnaScelta(); } }); b.innerHTML = foglietto(v[1]); b.appendChild(el('span', { testo: v[0] })); scelta.appendChild(b); });
+        };
+        disegnaScelta(); pannello.appendChild(scelta);
+        LB.stampa.filter(function (s, i, t) { return puoStudiare() && t.findIndex(function (x) { return x.libro === s.libro; }) === i; }).forEach(function (q) {
+          prepara.disabled = true;
+          studioCarica().then(function (st) { return st.perStampa(q.libro, LB.stampa.filter(function (s) { return s.libro === q.libro; }).map(function (s) { return s.n; })); })
+            .then(function (o) { Object.keys(o).forEach(function (n) { segniLibro[q.libro + '|' + n] = o[n]; }); disegnaScelta(); }).catch(function () {}).then(function () { prepara.disabled = !LB.stampa.length; });
+        });
         prepara.addEventListener('click', function () { creaPdf(prepara, esito, nomeCorto, unLibro()); });
         pannello.appendChild(prepara);
         pannello.appendChild(esito);
@@ -14276,6 +14368,9 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
               mancano.map(function (s) { return etPag(s.n); }).join(', ') + '. Tocca Riprova: le altre sono già pronte.');
           }
           pagine.forEach(function (s) { PRONTE_STAMPA[chiave(s)] = PRONTE_STAMPA[chiave(s)] || Promise.resolve(risultati[chiave(s)]); });
+          if (!conSegni || !pagine.some(function (s) { return segniLibro[chiave(s)]; })) return;
+          return studioCarica().then(function (st) { return pagine.reduce(function (pr, s) { return pr.then(function () { var q = segniLibro[chiave(s)]; return q ? st.sopra(risultati[chiave(s)], q).then(function (j) { risultati[chiave(s)] = j; }) : null; }); }, Promise.resolve()); });
+        }).then(function () {
           var pdf = pdfA4(pagine.map(function (s) { return risultati[chiave(s)]; }));
           var primo = pagine[0], ultimo = pagine[pagine.length - 1];
           var nome = (unLibro ? nomeCorto(primo.libro) + ' pag ' + etPag(primo.n) + (pagine.length > 1 ? '-' + etPag(ultimo.n) : '') : 'Pagine dei libri') + '.pdf';
