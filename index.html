@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- pagina 14.12 · 26 dicembre 2026 (Rossana, 13:25): chiudendosi, le schermate del calendario si accartocciano nel numero di «Da fare» (scuola/novita.js, lo stesso file della BETA 14.11). Chi le ha già viste non le rivede. Script invariato (13.99). 14.09–14.11 sono della BETA. -->
 <!-- pagina 14.08 · 26 dicembre 2026 (Rossana, 12:23): nelle schermate del calendario titolo e spiegazione stanno sopra l'animazione (scuola/novita.js). Chi le ha già viste (14.00) non le rivede. Dalla 14.00, script invariato (13.99). 14.01–14.07 sono della BETA. -->
 <!-- pagina 14.00 · 25 dicembre 2026 (Rossana): 5 schermate che presentano il calendario nuovo, solo la prima volta (scuola/novita.js); con «Non aderiamo» anche l'appuntamento dell'iniziativa va in grigio; nelle gite la scena segue partenza, arrivo, ripartenza e rientro (scuola/scuola.js). Script invariato (13.99). -->
 <!-- pagina 13.99 · 25 dicembre 2026 (Rossana): CALENDARIO UNICO nell'app della classe, dalla BETA 13.93–13.98: Prossimi, Giorno, Settimana, Mese; scadenze con la spunta; chi non partecipa; fondo cassa dalla Contabilità; programma a orari; pallino dei Sondaggi; icone animate con il codice della BETA. Va con lo script 13.99. -->
@@ -4201,7 +4202,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '14.08', SCRIPT_NECESSARIO = '13.99';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
+  var VERSIONE_PAGINA = '14.12', SCRIPT_NECESSARIO = '13.99';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -4549,10 +4550,20 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
         var via = function () { libera(); chiudi(); };                 // arriva un link (per esempio la notifica di un colloquio): si toglie subito
         radice.style.overflow = 'hidden';
         window.addEventListener('hashchange', via);
-        chiudi = window.NOVITA(document.body, function () { libera(); scrivi(K, N); }, function () { STATO.calVista = 'prossimi'; vaiA('calendario'); });
+        chiudi = window.NOVITA(document.body, function () { libera(); scrivi(K, N); }, function () { STATO.calVista = 'prossimi'; vaiA('calendario'); }, 'calendario', false, function (chiude) { if (chiude) scrivi(K, N); return puntoSchermate(chiude); });   // «viste» si scrive appena si chiudono, non a volo finito
       };
       document.head.appendChild(n);
     }).catch(function () {});
+  }
+  /** v14.11 (Rossana, 26/12, 12:49): da dove escono e dove rientrano le schermate. In Home, al primo accesso, si aprono sfumando e si accartocciano nel numero
+   *  di «Da fare»; se non c'è, nell'icona di «Prossimi 7 giorni»; se non si vede nessuno dei due (o c'è sopra la striscia PROVA) si sfumano. */
+  function puntoSchermate(chiude) {
+    if (STATO.pagina !== 'home') return document.querySelector('.aiuto-q i');
+    if (!chiude) return null;
+    var fondo = window.innerHeight - (IN_PROVA ? 24 : 0);
+    return ['.hf-fare .hf-n', '.testa-porta[data-porta="calendario"] img'].map(function (q) { return document.querySelector(q); }).filter(function (e) {
+      var q = e && e.getBoundingClientRect(); return q && q.width && q.top >= 0 && q.bottom <= fondo;
+    })[0] || null;
   }
   /** Un colloquio online confermato, da un'ora prima fino a mezz'ora dopo la fine. */
   function colloquioVicino(dati) {
