@@ -1,3 +1,4 @@
+/* 14.08 (Rossana, 26/12, 12:23): titolo e spiegazione SOPRA l'animazione, come la BETA 14.07. */
 /* 14.00 (Rossana, 25/12/2026): le 5 schermate che presentano il calendario nuovo, solo la prima volta dopo l'aggiornamento.
    Decide index.html quando aprirle (novitaCalendario); qui solo il disegno. window.NOVITA(dove, fine, apri) → funzione che le chiude.
    Classi: nv-… e nx-…, tutte dentro .nv. Tocco = avanti (a sinistra indietro), dito tenuto = ferma, alla fine si chiudono da sole. */
@@ -37,7 +38,7 @@ function novita(dove,fine,apri){
   function disegna(){
     const s=SCHERMATE[n];ferma(false);
     box.innerHTML=`<div class="nv-b" aria-hidden="true">${SCHERMATE.map((x,i)=>`<span class="${i<n||(calmo&&i==n)?'nx-ok':i==n?'nx-ora':''}" style="--t:${x.t}ms"><i></i></span>`).join('')}</div><button class="nv-x">Salta</button>
-<div class="nv-s nx-s${n+1}"><div class="nv-v" aria-hidden="true">${s.v()}</div><div aria-live="polite"><h2>${s.h}</h2><p>${s.p}</p></div></div>
+<div class="nv-s nx-s${n+1}"><div aria-live="polite"><h2>${s.h}</h2><p>${s.p}</p></div><div class="nv-v" aria-hidden="true">${s.v()}</div></div>
 <button class="nv-a ${s.a||calmo?'':'nx-vuoto'}">${s.a||'Avanti'}</button>`;
     box.querySelector('.nv-x').onclick=()=>chiudi(fine);
     box.querySelector('.nv-a').onclick=()=>s.a?chiudi(()=>{fine&&fine();apri&&apri()}):vai(n+1);
@@ -75,8 +76,10 @@ const stile=document.createElement('style');stile.textContent=`/* righe del cale
 .nv-x{min-height:44px;padding:0 8px;border:0;background:none;color:var(--brand);font-weight:800}
 .nv-s{flex:1;min-height:0;display:flex;flex-direction:column}
 .nv-v{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.nv-v::before{content:"";flex:1}.nv-v::after{content:"";flex:3}
+.nv-v .nv-q{flex:none}
 .nv-q{position:relative;background:var(--bg);border:1.5px solid #d9b44a;border-radius:20px;padding:12px;box-shadow:0 10px 26px rgba(20,50,90,.12)}
-.nv h2{margin:16px 0 6px;font-size:27px;font-weight:900;line-height:1.12;text-wrap:balance}
+.nv h2{margin:6px 0 6px;font-size:27px;font-weight:900;line-height:1.12;text-wrap:balance}
 .nv p{margin:0;font-size:17px;line-height:1.4;color:#34465c;min-height:4.2em}
 .nv-a{width:100%;min-height:52px;margin-top:12px;border:0;border-radius:14px;background:var(--brand);color:#fff;font-size:17px;font-weight:800}
 .nv-a.nx-vuoto{visibility:hidden}
@@ -151,7 +154,7 @@ const stile=document.createElement('style');stile.textContent=`/* righe del cale
 @keyframes nvO{0%,23%{transform:none}27%,48%{transform:translateX(100%)}52%,73%{transform:translateX(200%)}77%,100%{transform:translateX(300%)}}
 @keyframes nvV{0%{opacity:0}12%,90%{opacity:1}100%{opacity:0}}
 .nv.nx-fermo *{animation-play-state:paused!important}
-@media(max-height:640px){.nv h2{font-size:23px;margin-top:10px}.nv p{font-size:15.5px}.nv .nx-s5 p,.nv .nx-s3 p,.nv .nx-s4 p{min-height:0}.nv>.nv-x{margin-top:0}}
+@media(max-height:640px){.nv h2{font-size:23px;margin-top:0}.nv p{font-size:15.5px}.nv .nx-s5 p,.nv .nx-s3 p,.nv .nx-s4 p{min-height:0}.nv>.nv-x{margin-top:0}}
 @media(max-width:350px){.nx-s4 .nv-q{height:232px}.nx-p4 span{font-size:12.5px}.nv-q{padding:10px}.nx-r{gap:6px}}
 @media(prefers-reduced-motion:reduce){.nv,.nv *{animation:none!important;transition:none!important}}
 `;document.head.appendChild(stile);
