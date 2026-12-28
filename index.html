@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- pagina 14.30 · 28 dicembre 2026 (Rossana, 10:12 e 10:24): SCRITTE VICINE ALL'ANIMAZIONE nelle schermate del «?» e delle novità: un blocco solo, prima si legge, poi la scena parte (scuola/novita.js). Script invariato (14.29). -->
 <!-- pagina 14.29 · 28 dicembre 2026 (Rossana, 09:09): UN SOLO LIBRO PER TUTTI. Anche maestre, preside e ospiti hanno la loro copia con le proprie annotazioni; il lettore di prima non c'è più (index.html, libri/studio.js, libri/studio.css, scuola/novita.js). Va con lo script 14.29. -->
 <!-- pagina 14.26 · 28 dicembre 2026 (Rossana, 08:50: «impossibile scrollare verso il basso»): IL MENU SCORRE FINO IN FONDO. Su iPhone 100vh era più alto dello schermo visibile: il menu credeva di starci tutto, non scorreva e l'ultima riga restava fuori. Ora va da bordo a bordo, con spazio in fondo, e la pagina dietro resta ferma. Le voci restano dov'erano: «Gestione accessi» e «Visualizza come» in fondo (Rossana, 08:58). Script invariato. -->
 <!-- pagina 14.24 · 28 dicembre 2026 (Rossana, 27/12, 23:35 e 23:59): LE NOTIFICHE DELLA RAPPRESENTANTE APERTE A TUTTE LE FAMIGLIE, dopo la sua prova sul telefono; il riquadro «Novità!» si riapre una volta a tutti, da capo, con «Accendi le notifiche» in cima (index.html, sw.js). Va con lo script 14.24. -->
@@ -4284,7 +4285,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '14.29', SCRIPT_NECESSARIO = '14.29';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
+  var VERSIONE_PAGINA = '14.30', SCRIPT_NECESSARIO = '14.29';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
