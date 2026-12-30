@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- pagina 14.39 · 30 dicembre 2026 (Rossana, 06:52): CALENDARIO, SETTIMANA: toccando un appuntamento la scena in cima diventa quella del suo giorno, come in Prossimi; richiudendolo torna il giorno scelto. Già in BETA (14.38). Solo index.html (calBanner) e sw.js. «Novità!» non cambia. Script invariato. Per tornare indietro: 6f6f619 con CACHE e VERSIONE_PAGINA a un numero nuovo -->
 <!-- pagina 14.36 · 29 dicembre 2026 (Rossana, 13:14): PIOGGIA, FESTE E GITE CON LE MISURE GIUSTE: stessa scala del cortile della 14.34 per ombrelli, nonni, foto di Natale, Carnevale, mercatini, primo e ultimo giorno, partenze, ritorni e pullman; col buio si scuriscono anche le persone. Solo scuola/scuola.js. «Novità!» non cambia. Script invariato. Per tornare indietro: ba14b03 -->
 <!-- pagina 14.34 · 29 dicembre 2026 (Rossana, 12:47): IL CORTILE COM'È DAVVERO: ingresso con la tettoia e le vetrate, panchine e muretto della misura giusta, persone tutte nella stessa scala, camminata fluida e nitida su una tela sola; nebbia nuova con i lampioni e i due gatti della scuola. Solo scuola/scuola.js, scuola/scuola.css e scuola/img/. Il riquadro «Novità!» e le schermate del «?» non cambiano: chi le ha già viste non le rivede. Script invariato. Per tornare indietro: 03068e8 -->
 <!-- pagina 14.32 · 28 dicembre 2026 (Rossana, 13:04: «adoro»): LINGUETTE IN UNA FASCIA SOLA, l'oro scivola sulla voce scelta e poi luccica (Calendario, Orario, Afterschool, Contabilità, Divise, Teatro, Documenti su una riga, Gestione accessi, Moduli di Rossana). Solo grafica, script invariato (14.29). La 14.31 è di presepe.html. -->
@@ -4302,7 +4303,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '14.36', SCRIPT_NECESSARIO = '14.29';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
+  var VERSIONE_PAGINA = '14.39', SCRIPT_NECESSARIO = '14.29';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -7911,7 +7912,17 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       }
       corpo.appendChild(ag);
     }
-    STATO.calBanner = function (e, aperto) { if (corpo.isConnected && STATO.calVista === 'prossimi') banner(aperto && (e.giorno || e.data) > oggiISO() ? e.giorno || e.data : oggiISO()); };
+    STATO.calBanner = function (e, aperto) {
+      if (!corpo.isConnected) return;
+      var o = oggiISO(), g = e.giorno || e.data;
+      if (STATO.calVista === 'prossimi') banner(aperto && g > o ? g : o);
+      if (STATO.calVista !== 'settimana') return;                                  // 14.38 (Rossana, 30/12): anche nella Settimana la scena è quella dell'appuntamento aperto; richiudendolo torna il giorno scelto
+      if (!aperto) { banner(STATO.giornoScelto); return; }
+      var d = dataDa(STATO.giornoScelto), lun = piu(STATO.giornoScelto, -((d.getDay() + 6) % 7)), dom = piu(lun, 6), fine = fineEvento(e);
+      if (unGiorno(e)) g = fine;                                                   // una cosa da fare sta nel giorno in cui scade
+      else if (fine > e.data) { if (fine > dom) fine = dom; g = e.data > lun ? e.data : lun; if (o >= g && o <= fine) g = o; }   // un periodo: oggi se è in corso, se no il suo primo giorno di quella settimana
+      banner(g);
+    };
     STATO.documenti.then(function (r) {
       if (!elencoEventi(r)) { corpo.innerHTML = ''; corpo.appendChild(avvisoCalendario()); return; }
       dati = r; disegna();
