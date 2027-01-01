@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- pagina 14.64 · 1 gennaio 2027 (Rossana, 03:42): IL CALENDARIO SI APRE SEMPRE IN VISTA COMPATTA (l'estesa vale finché si resta nella pagina) e LA MONETINA DEL MAIALINO IN PROPORZIONE nel banner della Contabilità (scuola/scuola.js, scuola/scuola.css). Script invariati, «Novità!» invariato. -->
 <!-- pagina 14.62 · 31 dicembre 2026 (Rossana, 18:00): L'ANIMAZIONE DEL METEO A VELOCITÀ COSTANTE, col tasto 1× / 1,5× / 2× / 3× (BETA 14.60 e 14.61). Solo scuola/scuola.js e scuola/scuola.css, più i numeri. «Novità!» non cambia. Script invariato (14.59). -->
 <!-- pagina 14.59 · 31 dicembre 2026 (Rossana, 17:44): IL METEO DI GOOGLE, chiesto dallo script una volta per tutti (BETA 14.57), «pioggia in arrivo» quando sta per piovere, e I FUOCHI DI CAPODANNO solo da mezzanotte alle 2 (BETA 14.58). scuola/scuola.js, script 14.59. «Novità!» non cambia. -->
 <!-- pagina 14.52 · 30 dicembre 2026 (Rossana, 10:35-10:43): nelle «Novità!» ogni riga porta al suo «?», che si agita: «La scuola è viva» a quello delle Impostazioni, «Accendi le notifiche» a quello delle notifiche; testi delle schermate: che cosa arriva con le notifiche, «Appuntamento» e «Da fare» nel calendario, «Non aderiamo». index.html e scuola/novita.js. «Novità!» non cambia. Script invariato. -->
@@ -4313,7 +4314,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '14.62', SCRIPT_NECESSARIO = '14.59';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
+  var VERSIONE_PAGINA = '14.64', SCRIPT_NECESSARIO = '14.59';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
@@ -4948,6 +4949,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
       return;
     }
     var paginaPrima = STATO.pagina;                                    // v12.17
+    if ((paginaPrima === 'calendario' || paginaPrima === 'divise') && paginaPrima !== id) agendaCompatta();   // 14.64
     if (paginaPrima === 'home' && id !== 'home') STATO.homeY = window.scrollY;   // 13.83: tornando in Home si riparte da qui
     if (paginaPrima === 'impostazioni' && id !== 'impostazioni') { STATO.notifChiama = false; suonoZitto(); if (!STATO.novGiro || STATO.novGiro === 'impostazioni') novTolta('impostazioni'); STATO.novGiro = ''; }   // 14.19
     STATO.pagina = id;
@@ -9763,6 +9765,18 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     document.body.appendChild(velo);
     setTimeout(function () { annulla.focus(); }, 30);
   }
+  // 14.64 (Rossana, 31/12, 18:35): il Calendario si apre sempre in vista compatta. La vista estesa vale finché si resta nella pagina; uscendo, o
+  // riaprendo l'app dopo mezz'ora (su iPhone resta in memoria per giorni), si riparte compatti.
+  function agendaCompatta() { STATO.agendaEstesa = false; STATO.agendaAperti = {}; }
+  (function () {
+    var via = 0;
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState !== 'visible') { via = Date.now(); return; }
+      if (!via || Date.now() - via < 30 * 60000 || !STATO.agendaEstesa) return;
+      agendaCompatta();
+      var b = document.querySelector('#contenuto .ag-vista button'); if (b) b.click();
+    });
+  })();
   // Vista compatta / vista estesa (v10.10: due icone al posto di "Espandi tutto / Nascondi tutto"; vale finché l'app resta aperta)
   function pulsanteEspandi() {
     var gruppo = el('div', { classe: 'ag-vista', role: 'group', 'aria-label': 'Vista degli appuntamenti' });
