@@ -11,14 +11,15 @@ const MOD=['lun',11,'Campo Scuola: modulo',B,1],CAP=['mer',20,'Campo Scuola: cap
 const mese=()=>{let h='';for(let i=0;i<35;i++){const n=i-3;h+=n<1||n>31?'<span></span>':`<span class="${n<7?'nx-vac':[7,11,20].includes(n)?'nx-on':''}" style="--c:${n==20?R:B}">${n}${n==7?'<em></em>':n==11||n==20?'<i class="nx-c"></i>':''}</span>`}return h};
 const sett=()=>['lun','mar','mer','gio','ven','sab','dom'].map((g,i)=>`<div class="nx-w"><b>${11+i}</b><span style="--c:${B}">${i?'':'<i class="nx-c"></i>Campo Scuola: modulo'}</span></div>`).join('');
 const PROG=[['12:30','Uscita senza mensa'],['13:00','Uscita con mensa'],['16:00','Rientro già vestiti'],['16:30','Spettacolo']];
+/* 14.78 (Rossana, 2/1/2027): meno attesa a scena finita; movimenti e 1,5 s per leggere come prima. t = durata senza quell'1,5 s */
 const CALENDARIO=[
- {t:6000,h:'Il calendario è nuovo',k:'Il calendario',p:'Con il quadratino: una cosa da fare. Senza quadratino: un appuntamento.',
+ {t:4500,h:'Il calendario è nuovo',k:'Il calendario',p:'Con il quadratino: una cosa da fare. Senza quadratino: un appuntamento.',
   v:()=>`<div class="nv-q"><h3>Appuntamento</h3>${riga(...TOR,'',0)}<h3 class="nx-h">Da fare</h3>${riga(...MOD,'',1)+riga(...CAP,'',2)}</div>`},
  {t:7500,h:'Fatto? Tocca il quadratino',ps:'La spunta è solo vostra: ognuno ha le sue. È un promemoria, gli altri non la vedono.',p:'La spunta vale per tutta la famiglia. È solo un promemoria: non firma e non paga al posto vostro.',
   v:()=>`<div class="nv-q"><h3>Da fare</h3>${riga(...CAP,'b')}${riga(...MOD,'a')}<h3 class="nx-h">Fatte oggi</h3><div class="nx-f"><i class="nx-fq">${si}</i>Campo Scuola: modulo</div><i class="nx-dito"></i></div>`},
- {t:8500,h:'Non partecipate? Un tocco solo',p:"«Non aderiamo» spegne tutte le cose da fare di quell'evento. L'appuntamento resta, in grigio. Se cambiate idea, tutto torna.",
+ {t:7500,h:'Non partecipate? Un tocco solo',p:"«Non aderiamo» spegne tutte le cose da fare di quell'evento. L'appuntamento resta, in grigio. Se cambiate idea, tutto torna.",
   v:()=>`<div class="nv-q">${riga('apr',14,'Campo Scuola',B,0,'gita')}<h3 class="nx-h">Fatte oggi</h3><div class="nx-f"><i class="nx-fq no">–</i>Campo Scuola · non aderiamo</div><div class="nx-g">${riga('gen',11,'Campo Scuola: modulo',B,1)}<div class="nx-no"><b>Non aderiamo</b></div>${riga('gen',20,'Campo Scuola: caparra',R,1)}</div><i class="nx-dito"></i></div>`},
- {t:7500,h:'Tanti orari, un appuntamento solo',p:'Toccate la giornata: dentro trovate tutto il programma, ora per ora.',
+ {t:6000,h:'Tanti orari, un appuntamento solo',p:'Toccate la giornata: dentro trovate tutto il programma, ora per ora.',
   v:()=>`<div class="nv-q"><div class="nx-r" style="--c:${B}"><span class="nx-d">gio<b>17</b></span><div class="nx-ev">Spettacolo di Natale<div class="nx-ap"><div>${PROG.map((x,i)=>`<div class="nx-pg" style="--i:${i}">${x[0]}<i></i><span>${x[1]}</span></div>`).join('')}</div></div></div></div><i class="nx-dito"></i></div>`},
  {t:7500,h:'Quattro modi per guardarlo',p:"Ogni cosa da fare compare una volta sola, nell'ultimo giorno utile.",a:'Apri il calendario',
   v:()=>`<div class="nv-q"><div class="nx-p4"><i></i><span>Prossimi</span><span>Giorno</span><span>Settimana</span><span>Mese</span></div><div class="nx-vs">
@@ -37,13 +38,13 @@ const FRASI=PZ(64)+tx(20,92,'Tommaso ne mangia 3:')+tx(20,120,'ha mangiato','#15
 const TIT=tx(20,32,'Le frazioni','#1f5f99',19,900);
 const mini=`<svg viewBox="0 0 100 124"><rect width="100" height="124" fill="#fff"/><path d="M12 17h40" stroke="#1f5f99" stroke-width="7" stroke-linecap="round"/><path class="nx-l nx-g1" pathLength="1" d="M12 38h62" stroke="#ffe135" stroke-width="13" stroke-linecap="round"/><path d="M12 38h70M12 55h74M12 72h52" stroke="#9fb0c3" stroke-width="4" stroke-linecap="round"/><path class="nx-l nx-g2" pathLength="1" d="M12 102c6-14 11-14 11-3s6 9 9-2 8-8 8 0 6 8 11-2 8-6 9 0 6 5 11-2" fill="none" stroke="#1a4fc4" stroke-width="4" stroke-linecap="round"/></svg>`;
 const LIBRI=[
- {t:7500,h:'Si studia sul libro',p:'Evidenziate, sottolineate, cerchiate. La pagina vera sotto resta sempre pulita.',
+ {t:6500,h:'Si studia sul libro',p:'Evidenziate, sottolineate, cerchiate. La pagina vera sotto resta sempre pulita.',
   v:()=>`<div class="nv-q">${foglio(TIT+'<path class="nx-l nx-g1" pathLength="1" d="M16 59H264" stroke="#ffe135" stroke-width="19"/>'+FRASI+'<path class="nx-l nx-g2" pathLength="1" d="M150 101c-26-2-47 5-47 14s18 15 43 15 41-6 41-15-16-15-44-13" fill="none" stroke="#d02a2a" stroke-width="3" stroke-linecap="round"/>',142)}<div class="nx-col"><i style="background:#ffe135"></i><i style="background:#a8f0a0"></i><i style="background:#ffb8d6"></i><i style="background:#a6e0ff"></i><i class="nx-arco">+</i></div></div>`},
  {t:7500,h:'Toccate e scrivete',p:'La scritta prende la misura dello spazio. Con le due A la fate più piccola o più grande.',
   v:()=>`<div class="nv-q">${foglio(tx(20,34,'Quante fette sono rimaste?')+'<text x="24" y="106" fill="#1a4fc4" font-size="21" font-weight="600">Sono rimaste cinque fette</text><rect class="nx-batti" x="20" y="82" width="292" height="30" fill="#fff"/><path d="M20 112H300" stroke="#7d8ea3" stroke-width="2.500" stroke-dasharray="1 7" stroke-linecap="round"/>'+tx(20,162,'In cifre:')+'<rect x="92" y="142" width="30" height="30" rx="6" fill="#fff" stroke="#1f5f99" stroke-width="2"/><text class="nx-cinque" x="107" y="164" text-anchor="middle" fill="#1a4fc4" font-size="20" font-weight="700">5</text>',188)}<div class="nx-aa"><b>A</b><b>A</b></div><i class="nx-dito"></i></div>`},
- {t:7500,h:'Si salva da solo',p:'Lo ritrovate su telefono e tablet. Le vostre annotazioni le vedete solo voi.',
+ {t:6000,h:'Si salva da solo',p:'Lo ritrovate su telefono e tablet. Le vostre annotazioni le vedete solo voi.',
   v:()=>`<div class="nv-q nx-due"><div class="nx-tel">${mini}</div><svg class="nx-fr" viewBox="0 0 40 24"><path d="M3 12h32M27 4l8 8-8 8" fill="none" stroke="#c99212" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="nx-tab">${mini}</div><span class="nx-salv">${si}Salvato</span></div>`},
- {t:7500,h:'Stampate come volete',p:'Con le annotazioni o con la pagina pulita, una pagina o tante insieme.',a:'Comincia',
+ {t:5500,h:'Stampate come volete',p:'Con le annotazioni o con la pagina pulita, una pagina o tante insieme.',a:'Comincia',
   v:()=>`<div class="nv-q nx-st"><div class="nx-sf nx-sa">${fogl(1)}<b>Con annotazioni</b></div><div class="nx-sf nx-sb">${fogl(0)}<b>Pagina pulita</b></div><i class="nx-dito"></i></div>`}];
 
 /* 14.10 (Rossana, 26/12, 12:42): le schermate si aprono dal «?» come un foglio accartocciato che si distende, e chiudendosi ci tornano dentro.
@@ -77,14 +78,14 @@ const MS=d=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hi
 /* la stessa icona della Home (scuola.js, icona()) */
 const METEO=(()=>{const B='stroke="#5b3a1e" stroke-width="1.500" stroke-linejoin="round" stroke-linecap="round"';return `<svg class="nx-mi" viewBox="0 0 64 64" aria-hidden="true">${[...Array(12)].map((_,i)=>`<path transform="rotate(${i*30} 25 25)" d="M22.600 11.500L25 ${i%2?7:4.5}L27.400 11.500z" fill="${i%2?'#f7c948':'#f2a52e'}" stroke="#5b3a1e" stroke-linejoin="round"/>`).join('')}<circle cx="25" cy="25" r="11.500" fill="#fbd04e" ${B}/><g stroke="#2f7fc1" stroke-width="2.600" stroke-linecap="round"><path d="M25 49l-1.500 4M33 49l-1.500 4"/></g><path d="M22 47.500a7.800 7.800 0 0 1-.6-15.500 10.200 10.200 0 0 1 18.800-4.200 8.200 8.200 0 0 1 10.500 8.200 5.900 5.900 0 0 1-1.200 11.500z" fill="#e3eff8" ${B}/><circle cx="50" cy="50" r="12.500" fill="#f5cf5c" stroke="#c99212" stroke-width="1.500"/><path d="M46.500 44v12L56 50z" fill="#5c3a00"/></svg>`})();
 const SCUOLA_VIVA=[
- {t:7500,h:'La scuola è viva',p:"Cambia con l'ora e con il tempo vero: se fuori piove, piove anche lì.",
+ {t:7000,h:'La scuola è viva',p:"Cambia con l'ora e con il tempo vero: se fuori piove, piove anche lì.",
   v:()=>quattro(['mattina','sera','pioggia','neve'],['Giorno','Sera','Pioggia','Neve'])},
- {t:7500,h:'Segue la giornata',p:"Dall'entrata all'uscita. E poi le gite e le feste, nel loro giorno.",
+ {t:7000,h:'Segue la giornata',p:"Dall'entrata all'uscita. E poi le gite e le feste, nel loro giorno.",
   v:()=>quattro(['entrata','mensa','gita','festa'],['Entrata','Mensa','Gite','Feste'])},
  /* 14.42 (Rossana, 30/12, 07:47): il pulsante del meteo in Home */
  {t:7500,h:'Che tempo farà?',p:'Toccate il sole in Home: la giornata corre fino a mezzanotte. Dalle 17, anche domani.',
   v:()=>`<div class="nv-q nx-mt"><div class="nx-ms">${sce('mattina')}${sce('pioggia','style="--a:3.300s"')}${sce('sera','style="--a:4.700s"')}${METEO}</div><div class="nx-mb"><div><b class="nx-mo"><i>08:00</i><i style="--a:3.300s">13:00</i><i style="--a:4.700s">20:00</i></b><div class="nx-mp"><span style="flex:4;background:#cfeafb">${MS('<circle cx="12" cy="12" r="5" fill="#f2a900"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.200 4.200l2 2M17.800 17.800l2 2M4.200 19.800l2-2M17.800 6.200l2-2" stroke="#f2a900" stroke-width="2.200" stroke-linecap="round"/>')}</span><span style="flex:4;background:#456f9c">${MS('<path d="M7 14a5 5 0 0 1 0-10 6 6 0 0 1 11 2 4 4 0 0 1 0 8z" fill="#fff"/><path d="M7.500 17l-2 5M12.500 17l-2 5M17.500 17l-2 5" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/>')}</span><span style="flex:4;background:#2b3d78">${MS('<path d="M9 5l1.600 4.400L15 11l-4.400 1.600L9 17l-1.600-4.400L3 11l4.400-1.600zM18 3l.8 2.200L21 6l-2.200.8L18 9l-.8-2.200L15 6l2.200-.8zM18 14l.8 2.200L21 17l-2.200.8L18 20l-.8-2.200L15 17l2.200-.8z" fill="#ffe9a6"/>')}</span><u></u></div></div></div><i class="nx-dito"></i></div>`},
- {t:8500,h:'I ricordi restano',p:'Toccate la scuola in Home, poi una giornata: la rivedete.',a:'Guarda la scuola',
+ {t:7000,h:'I ricordi restano',p:'Toccate la scuola in Home, poi una giornata: la rivedete.',a:'Guarda la scuola',
   v:()=>`<div class="nv-q nx-qu nx-qr">${sce('mattina')}<b class="nx-ri">I ricordi</b><div class="nx-po"><h3>La nostra 4a</h3><div>${RICORDI}</div></div>${sce('perugia','data-p')}<i class="nx-dito"></i><i class="nx-dito nx-d2"></i></div>`}];
 const cmp='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.300 20a1.900 1.900 0 0 0 3.400 0"/></svg>';
 const ntf=(a,b,i=0)=>`<div class="nx-nt" style="--i:${i}"><img src="${STEMMA}" alt=""><span><b>${a}</b>${b}</span></div>`;
@@ -92,9 +93,9 @@ const inter=(n,i)=>`<div class="nx-in" style="--i:${i}"><span class="nx-cm">${cm
 const NOTIFICHE=[
  {t:7500,h:'Si accendono con un tocco',p:"Qui, nelle Impostazioni. Su iPhone aprite l'app dalla sua icona, non da Safari.",
   v:()=>`<div class="nv-q nx-ac"><div class="nx-ho">${'<i></i>'.repeat(5)}<span><img src="${STEMMA}" alt="">4a</span>${'<i></i>'.repeat(2)}</div><div class="nx-im"><h3>Notifiche su questo telefono</h3>${inter('Colloqui',0)}${inter('Dalla rappresentante',1)}</div><i class="nx-dito"></i><i class="nx-dito nx-d2"></i><i class="nx-dito nx-d3"></i></div>`},
- {t:8500,h:'Che cosa arriva',ps:'Le notifiche delle informazioni che la rappresentante sceglie di inviarvi.',p:'<span class="nx-el">Le notifiche dei vostri colloqui</span><span class="nx-el">Le notifiche delle informazioni che la rappresentante sceglie di inviarvi</span>',
+ {t:7500,h:'Che cosa arriva',ps:'Le notifiche delle informazioni che la rappresentante sceglie di inviarvi.',p:'<span class="nx-el">Le notifiche dei vostri colloqui</span><span class="nx-el">Le notifiche delle informazioni che la rappresentante sceglie di inviarvi</span>',
   v:()=>`<div class="nv-q nx-bl">${ntf('Colloquio tra 30 minuti','Alle 16:30, a scuola',0)+ntf('Nuovo documento','Orario del campo scuola',1)+ntf('Nuovo appuntamento','Riunione · gio 14 gennaio',2)+ntf('Manca il tuo voto','Quando fare la festa?',3)}</div>`},
- {t:7500,h:'Un tocco e siete lì',p:"L'app si apre sulla pagina giusta: niente da cercare.",a:'Ho capito',
+ {t:6500,h:'Un tocco e siete lì',p:"L'app si apre sulla pagina giusta: niente da cercare.",a:'Ho capito',
   v:()=>`<div class="nv-q nx-bl nx-ap2">${ntf('Nuovo documento','Orario del campo scuola')}<div class="nx-pa"><h3><img src="${DOCU}" alt="">Documenti</h3><div class="nx-do nx-qi"><b>27<small>dic</small></b>Orario del campo scuola</div><div class="nx-do"><b>17<small>dic</small></b>Vacanze di Natale</div><div class="nx-do"><b>10<small>dic</small></b>Consiglio di classe</div></div><i class="nx-dito"></i></div>`}];
 const TEMI={calendario:['s',CALENDARIO],libri:['l',LIBRI,'Come si studia sul libro'],scuola:['v',SCUOLA_VIVA,'La scuola è viva'],notifiche:['n',NOTIFICHE,'Le notifiche']};
 /* fine() = chiusa in qualunque modo; apri() = toccato «Apri il calendario» */
@@ -353,7 +354,7 @@ const stile=document.createElement('style');stile.textContent=`/* righe del cale
 @keyframes nvV{0%{opacity:0}12%,90%{opacity:1}100%{opacity:0}}
 .nv.nx-fermo *{animation-play-state:paused!important}
 @media(max-height:640px){.nv h2{font-size:23px;margin-top:0}.nv p{font-size:15.5px}.nv .nx-s5 p,.nv .nx-s3 p,.nv .nx-s4 p{min-height:0}.nv>.nv-x{margin-top:0}}
-@media(max-width:350px){.nx-s4 .nv-q{height:232px}.nx-p4 span{font-size:12.5px}.nv-q{padding:10px}.nx-r{gap:6px}.nv .nx-aa{top:42px}.nv .nx-aa b{line-height:32px}.nv .nx-due{gap:8px}.nv .nx-tel{width:74px}.nv .nx-tab{width:118px}}
+@media(max-width:350px){.nv .nx-s4 .nv-q{height:252px}.nv .nx-p4 span{font-size:12.5px}.nv-q{padding:10px}.nx-r{gap:6px}.nv .nx-aa{top:42px}.nv .nx-aa b{line-height:32px}.nv .nx-due{gap:8px}.nv .nx-tel{width:74px}.nv .nx-tab{width:118px}}
 @media(prefers-reduced-motion:reduce){.nv,.nv *{animation:none!important;transition:none!important}}
 `;document.head.appendChild(stile);
 window.NOVITA=novita;

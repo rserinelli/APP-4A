@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- pagina 14.78 · 2 gennaio 2027 (Rossana, 08:15): SCHERMATE DEL «?» PIÙ SVELTE (Calendario, Libri, La scuola è viva, Notifiche): meno attesa quando la scena è finita, movimenti invariati (scuola/novita.js). «Novità!» non cambia. Script invariati. -->
 <!-- pagina 14.72 · 1 gennaio 2027 (Rossana, 14:14 e 14:23): METEO, accanto al tempo la PROBABILITÀ DI PIOGGIA dal 20% e sotto IL VENTO con il nome, la freccia e i km/h (scuola/scuola.js, scuola/scuola.css). Serve lo script 14.72. -->
 <!-- pagina 14.70 · 1 gennaio 2027 (Rossana, 10:53): CON NOMI UGUALI «N. COGNOME» PER TUTTI (F. Rossi, non Francesco) nei colloqui della maestra (Prossimi 7 giorni, agenda, avvisi, messaggio alla rappresentante) e nelle note della Contabilità. Serve lo script 14.70. -->
 <!-- pagina 14.68 · 1 gennaio 2027 (Rossana, 10:06: «devo poter aggiungere n allegati»): ALLEGATI SENZA LIMITE per ogni spesa e versamento, anche più file insieme con «PDF o foto»; la graffetta dice quanti sono. Serve lo script 14.68. -->
@@ -4336,7 +4337,7 @@ body .hf-r.sc-h.urgente { padding: 4px 8px; }
     if (msgPrima) mostraLogin(msgPrima); else mostraLogin();
   }
 
-  var VERSIONE_PAGINA = '14.72', SCRIPT_NECESSARIO = '14.72';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
+  var VERSIONE_PAGINA = '14.78', SCRIPT_NECESSARIO = '14.72';   // v13.83: sondaggi di Rossana e delle rappresentanti a una schermata (scuola/), lampo oro una volta sola, in Home si torna dov'era
   function versioneMaggiore(a, b) {                                                     // true se a >= b ("11.16" >= "11.9")
     var x = String(a || '').split('.'), y = String(b || '').split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
